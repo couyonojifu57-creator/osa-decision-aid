@@ -344,30 +344,30 @@
   .lede{max-width:none}
   table.wt tbody th{width:auto}
   @media(max-width:600px){ table.wt thead th:first-child, table.wt tbody th{width:auto} .stack tbody th{white-space:normal} }
-  @media(min-width:1000px){
-    .app,.bottomnav,footer.disclaimer{max-width:1180px}
-    main{padding:24px 28px 28px}
-    .topbar{padding:14px 28px 10px}
-    .bottomnav{padding-left:28px;padding-right:28px}
-    .bottomnav .btn{flex:0 0 220px}
-    .bottomnav{justify-content:space-between}
-    .step>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:start}
-    .step>div>*{margin:0!important}
-    .step>div>.eyebrow{justify-self:start}
-    .step>div>.eyebrow,.step>div>h2,.step>div>.lede,.step>div>.reassure,.step>div>.hero,.step>div>.group-label,.step>div>.wide,.step>div>.cover{grid-column:1/-1}
-    .step>div>.lede{margin-top:-8px!important}
-    .hero img{max-height:150px}
-    .tx-card.sub{margin-left:0}
-    .self-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-    .rank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .faq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
-    .faq-cols .faq-group:first-of-type{margin-top:14px}
-    table.cert{min-width:0}
-    .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
-    .cover-top{padding:44px 36px 36px}
-    .cover-note{grid-column:1/-1}
-    .seg button{flex:0 1 160px}
-  }
+  /* PC版（html.pc） */
+    html.pc .app,html.pc .bottomnav,html.pc footer.disclaimer{max-width:1180px}
+    html.pc main{padding:24px 28px 28px}
+    html.pc .topbar{padding:14px 28px 10px}
+    html.pc .bottomnav{padding-left:28px;padding-right:28px}
+    html.pc .bottomnav .btn{flex:0 0 220px}
+    html.pc .bottomnav{justify-content:space-between}
+    html.pc .step>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:start}
+    html.pc .step>div>*{margin:0!important}
+    html.pc .step>div>.eyebrow{justify-self:start}
+    html.pc .step>div>.eyebrow,html.pc .step>div>h2,html.pc .step>div>.lede,html.pc .step>div>.reassure,html.pc .step>div>.hero,html.pc .step>div>.group-label,html.pc .step>div>.wide,html.pc .step>div>.cover{grid-column:1/-1}
+    html.pc .step>div>.lede{margin-top:-8px!important}
+    html.pc .hero img{max-height:150px}
+    html.pc .tx-card.sub{margin-left:0}
+    html.pc .self-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    html.pc .rank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    html.pc .faq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+    html.pc .faq-cols .faq-group:first-of-type{margin-top:14px}
+    html.pc table.cert{min-width:0}
+    html.pc .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+    html.pc .cover-top{padding:44px 36px 36px}
+    html.pc .cover-note{grid-column:1/-1}
+    html.pc .seg button{flex:0 1 160px}
+  
   .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
   .res{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:14px;padding:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
   .res:hover{border-color:var(--accent)}
@@ -378,64 +378,70 @@
   /* ===== PC版（横長） / スマホ版の切り替え ===== */
   .pc-only{display:none!important}
   .sidenav{display:none}
-  @media(min-width:1000px){
-    .pc-only{display:block!important}
-    table.pc-only{display:table!important}
-    .md.pc-only{display:grid!important}
-    .selfcard{display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:24px;align-items:start}
-    .selfcard>h3,.selfcard>p{grid-column:1}
-    .selfcard>.hero{grid-column:2;grid-row:1/span 2;margin:0;box-shadow:none;padding:6px}
-    .selfcard>.hero img{max-height:120px}
-    .selfcard>.self-list{grid-column:1/-1;margin-top:12px}
-    .bmi-box{max-width:820px}
-    .sp-only{display:none!important}
-    br.sp{display:none}
-    .app{max-width:1400px;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:8px}
-    .proto-banner,.topbar{grid-column:1/-1}
-    .topbar .progress-track{display:none}
-    .topbar .brand{margin-bottom:0}
-    main{grid-column:2;grid-row:3}
-    .bottomnav{grid-column:1/-1;grid-row:4}
-    .sidenav{display:flex;flex-direction:column;gap:6px;grid-column:1;grid-row:3;position:sticky;top:76px;align-self:start;padding:24px 0 24px 24px}
-    .sidenav button{white-space:nowrap;display:flex;align-items:center;gap:10px;text-align:left;border:none;background:none;font:inherit;font-size:15px;color:var(--ink-soft);padding:10px 12px;border-radius:12px;cursor:pointer;min-height:44px}
-    .sidenav button i{flex:0 0 12px;height:12px;border-radius:50%;background:var(--c);opacity:.45}
-    .sidenav button.on{background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font-weight:700}
-    .sidenav button.on i{opacity:1}
-    .sidenav button:focus-visible{outline:2px solid var(--accent)}
-    .bottomnav{max-width:none;padding-left:282px}
-    footer.disclaimer{max-width:1400px;padding-left:282px}
-    .hills{max-width:1400px;margin-left:auto;margin-right:auto}
+  /* PC版（html.pc） */
+    html.pc .pc-only{display:block!important}
+    html.pc table.pc-only{display:table!important}
+    html.pc .md.pc-only{display:grid!important}
+    html.pc .selfcard{display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:24px;align-items:start}
+    html.pc .selfcard>h3,html.pc .selfcard>p{grid-column:1}
+    html.pc .selfcard>.hero{grid-column:2;grid-row:1/span 2;margin:0;box-shadow:none;padding:6px}
+    html.pc .selfcard>.hero img{max-height:120px}
+    html.pc .selfcard>.self-list{grid-column:1/-1;margin-top:12px}
+    html.pc .bmi-box{max-width:820px}
+    html.pc .sp-only{display:none!important}
+    html.pc br.sp{display:none}
+    html.pc .app{max-width:1400px;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:8px}
+    html.pc .proto-banner,html.pc .topbar{grid-column:1/-1}
+    html.pc .topbar .progress-track{display:none}
+    html.pc .topbar .brand{margin-bottom:0}
+    html.pc main{grid-column:2;grid-row:3}
+    html.pc .bottomnav{grid-column:1/-1;grid-row:4}
+    html.pc .sidenav{display:flex;flex-direction:column;gap:6px;grid-column:1;grid-row:3;position:sticky;top:76px;align-self:start;padding:24px 0 24px 24px}
+    html.pc .sidenav button{white-space:nowrap;display:flex;align-items:center;gap:10px;text-align:left;border:none;background:none;font:inherit;font-size:15px;color:var(--ink-soft);padding:10px 12px;border-radius:12px;cursor:pointer;min-height:44px}
+    html.pc .sidenav button i{flex:0 0 12px;height:12px;border-radius:50%;background:var(--c);opacity:.45}
+    html.pc .sidenav button.on{background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font-weight:700}
+    html.pc .sidenav button.on i{opacity:1}
+    html.pc .sidenav button:focus-visible{outline:2px solid var(--accent)}
+    html.pc .bottomnav{max-width:none;padding-left:282px}
+    html.pc footer.disclaimer{max-width:1400px;padding-left:282px}
+    html.pc .hills{max-width:1400px;margin-left:auto;margin-right:auto}
     /* 治療法：一覧＋詳細 */
-    .md{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
-    .md-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
-    .md-list .grp{font-size:13px;font-weight:700;color:var(--gold);margin:8px 4px 0}
-    .md-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-left:6px solid var(--tc);background:var(--surface);border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;text-align:left;color:var(--ink);min-height:60px}
-    .md-item .ill{width:64px;height:46px;flex:0 0 64px}
-    .md-item b{display:block;font-size:14.5px;line-height:1.35}
-    .md-item small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-    .md-item.on{background:color-mix(in srgb,var(--tc) 12%,var(--surface));box-shadow:var(--shadow)}
-    .md-item:focus-visible{outline:2px solid var(--accent)}
-    .tx-wide{margin:0}
-    .tx-wide .tx-head .ill{width:140px;height:100px;flex:0 0 140px}
-    .tx-wide .tx-title{font-size:20px}
-    .tx-wide .tx-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;padding:18px 20px}
-    .tx-wide .tx-row{grid-template-columns:52px minmax(0,1fr)}
-    .tx-wide .tx-row:nth-child(1){grid-column:1;grid-row:1}
-    .tx-wide .tx-row:nth-child(2){grid-column:1;grid-row:2/span 2}
-    .tx-wide .tx-row:nth-child(3){grid-column:2;grid-row:1}
-    .tx-wide .tx-row:nth-child(4){grid-column:2;grid-row:2}
-    .tx-wide .tx-row:nth-child(5){grid-column:2;grid-row:3}
-    .tx-wide details.flow{grid-column:1/-1}
-    .tx-wide .flow-list{flex-direction:row;gap:10px}
-    .tx-wide .flow-stage{flex:1 1 0;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:10px}
-    .tx-wide .flow-stage::before{display:none}
+    html.pc .md{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+    html.pc .md-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
+    html.pc .md-list .grp{font-size:13px;font-weight:700;color:var(--gold);margin:8px 4px 0}
+    html.pc .md-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-left:6px solid var(--tc);background:var(--surface);border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;text-align:left;color:var(--ink);min-height:60px}
+    html.pc .md-item .ill{width:64px;height:46px;flex:0 0 64px}
+    html.pc .md-item b{display:block;font-size:14.5px;line-height:1.35}
+    html.pc .md-item small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+    html.pc .md-item.on{background:color-mix(in srgb,var(--tc) 12%,var(--surface));box-shadow:var(--shadow)}
+    html.pc .md-item:focus-visible{outline:2px solid var(--accent)}
+    html.pc .tx-wide{margin:0}
+    html.pc .tx-wide .tx-head .ill{width:140px;height:100px;flex:0 0 140px}
+    html.pc .tx-wide .tx-title{font-size:20px}
+    html.pc .tx-wide .tx-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;padding:18px 20px}
+    html.pc .tx-wide .tx-row{grid-template-columns:52px minmax(0,1fr)}
+    html.pc .tx-wide .tx-row:nth-child(1){grid-column:1;grid-row:1}
+    html.pc .tx-wide .tx-row:nth-child(2){grid-column:1;grid-row:2/span 2}
+    html.pc .tx-wide .tx-row:nth-child(3){grid-column:2;grid-row:1}
+    html.pc .tx-wide .tx-row:nth-child(4){grid-column:2;grid-row:2}
+    html.pc .tx-wide .tx-row:nth-child(5){grid-column:2;grid-row:3}
+    html.pc .tx-wide details.flow{grid-column:1/-1}
+    html.pc .tx-wide .flow-list{flex-direction:row;gap:10px}
+    html.pc .tx-wide .flow-stage{flex:1 1 0;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:10px}
+    html.pc .tx-wide .flow-stage::before{display:none}
     /* 比較表 */
-    table.ov th, table.ov td{padding:10px 8px}
-    table.ov tbody th{white-space:nowrap}
-    table.ov tbody th span{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--tc)}
-    table.ov td small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
-    table.wt thead th{white-space:nowrap}
-  }
+    html.pc table.ov th,html.pc table.ov td{padding:10px 8px}
+    html.pc table.ov tbody th{white-space:nowrap}
+    html.pc table.ov tbody th span{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--tc)}
+    html.pc table.ov td small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+    html.pc table.wt thead th{white-space:nowrap}
+  
+  /* 表示切り替えボタン（画面が広いときだけ出す） */
+  .viewtoggle{display:none}
+  html.wide .viewtoggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font:inherit;font-size:13.5px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:36px}
+  html.wide .viewtoggle:hover{border-color:var(--accent);color:var(--ink)}
+  html.wide .viewtoggle:focus-visible{outline:2px solid var(--accent)}
+  html.wide .topbar .brand .right{display:flex;align-items:center;gap:14px}
   .print-only{display:none}
   @media print{
     .proto-banner,.topbar,.bottomnav,footer.disclaimer,.hero,.no-print,details.calc{display:none!important}
@@ -444,14 +450,15 @@
     .print-only{display:block}
   }
   @media(max-width:420px){.rank-top{grid-template-columns:auto 56px minmax(0,1fr);}.rank .ill{width:56px;height:44px}.rank-score{grid-column:1/-1;text-align:left}.rank-score small{display:inline;margin-left:6px}}
-</style></head><body>
+</style><script>(function(){var mq=matchMedia("(min-width:1000px)");function a(){var sp=false;try{sp=localStorage.getItem("osa-da-view")==="sp"}catch(e){}document.documentElement.classList.toggle("pc",mq.matches&&!sp);document.documentElement.classList.toggle("wide",mq.matches);}a();mq.addEventListener("change",a);window.__applyView=a;})();</script>
+</head><body>
 
 <div class="app">
   <div class="proto-banner">研究用試作版　入力した内容はこの端末の中だけに保存され、外部には送信されません。</div>
   <div class="topbar">
     <div class="brand">
       <div class="name serif">治療法を一緒に選ぶための手引き</div>
-      <div class="step-label" id="stepLabel">ステップ 1 / 5</div>
+      <div class="right"><button type="button" class="viewtoggle" id="viewToggle"></button><div class="step-label" id="stepLabel">ステップ 1 / 5</div></div>
     </div>
     <div class="progress-track" id="progressTrack"></div>
   </div>
@@ -1126,5 +1133,6 @@
   render();
 }
 </script>
+<script>(function(){var b=document.getElementById("viewToggle");function lbl(){b.textContent=document.documentElement.classList.contains("pc")?"📱 スマホ版で見る":"💻 PC版で見る";}lbl();b.addEventListener("click",function(){var toSp=document.documentElement.classList.contains("pc");try{localStorage.setItem("osa-da-view",toSp?"sp":"pc")}catch(e){}window.__applyView();lbl();window.scrollTo({top:0});});matchMedia("(min-width:1000px)").addEventListener("change",lbl);})();</script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!rl){rl=true;location.reload();}});}</script>
 </body></html>
