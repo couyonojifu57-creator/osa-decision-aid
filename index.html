@@ -406,6 +406,9 @@
     html.pc footer.disclaimer{max-width:1400px;padding-left:282px}
     html.pc .hills{max-width:1400px;margin-left:auto;margin-right:auto}
     /* 治療法：一覧＋詳細 */
+    html.pc .app{align-content:start}
+    html.pc .res{flex-direction:column;text-align:center;justify-content:flex-start}
+    html.pc .res img{width:120px;height:120px;flex:0 0 auto}
     html.pc .md{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
     html.pc .md-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
     html.pc .md-list .grp{font-size:13px;font-weight:700;color:var(--gold);margin:8px 4px 0}
@@ -949,7 +952,7 @@
     w.appendChild(reassureBox("治療法を決めるのは、あなた一人の役目ではありません。このまとめを持って、医療者と一緒に考えていきましょう。気になることは何でも聞いてください。"));
 
     w.appendChild(rankCard());
-    const sc=el("div","card");
+    const sc=el("div","card wide");
     sc.appendChild(el("h3",null,"チェックした症状"));
     const checked=[...SYMPTOMS_SLEEP.filter((_,i)=>state.symptomsSleep[i]),...SYMPTOMS_WAKE.filter((_,i)=>state.symptomsWake[i])];
     sc.appendChild(block(checked.length?pillRow(checked.map(t=>({text:t}))):el("div","empty-note","チェックした症状はありません")));
@@ -958,7 +961,12 @@
     sc.appendChild(noteArea("医療者に相談したいこと","questions","例：費用の負担や、途中で治療法を変更できるか聞きたい"));
     w.appendChild(sc);
 
-    const sv=el("div","card no-print"); sv.appendChild(el("h3",null,"診察に持っていく"));
+
+    const cp=el("div","card wide"); cp.appendChild(el("h3",null,"CPAP・ゼップバウンドで治療を続ける方へ"));
+    cp.appendChild(el("p",null,"CPAP療法・薬の治療（ゼップバウンド）は、続けながら定期的に状態を確認していく治療です。使用時間や体重を記録できる「治療継続手帳」も用意しています。"));
+    const a=document.createElement("a"); a.href="techo/"; a.textContent="治療継続手帳をひらく →"; a.style.fontWeight="700";
+    cp.appendChild(a); w.appendChild(cp);
+    const sv=el("div","card wide no-print"); sv.appendChild(el("h3",null,"診察に持っていく"));
     sv.appendChild(el("p",null,"この画面を診察で医療者に見せるか、印刷（PDF保存）して持っていきましょう。入力した内容はこの端末の中だけに保存されています。"));
     const br=el("div","seg");
     const pb=el("button",null,"印刷・PDFにする"); pb.type="button"; pb.addEventListener("click",()=>{ try{ window.print(); }catch(e){} });
@@ -968,11 +976,6 @@
     cb.addEventListener("click",()=>{ if(cf.hidden){ cf.hidden=false; cb.textContent="本当に消す"; return; } clearAll(); });
     const sb=el("div","save-state idle",lastSaveResult?`この端末に保存しました（${lastSaveResult}）`:"「この端末に保存」を押すと、次に開いたときも続きから使えます。"); sb.id="saveStateBox"; sv.appendChild(sb);
     w.appendChild(sv);
-
-    const cp=el("div","card"); cp.appendChild(el("h3",null,"CPAP・ゼップバウンドで治療を続ける方へ"));
-    cp.appendChild(el("p",null,"CPAP療法・薬の治療（ゼップバウンド）は、続けながら定期的に状態を確認していく治療です。使用時間や体重を記録できる「治療継続手帳」も用意しています。"));
-    const a=document.createElement("a"); a.href="techo/"; a.textContent="治療継続手帳をひらく →"; a.style.fontWeight="700";
-    cp.appendChild(a); w.appendChild(cp);
     w.appendChild(resourcesCard());
     return frag(w);
   }
