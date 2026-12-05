@@ -1,5 +1,5 @@
 // 電波がなくても開けるように、アプリのファイルを端末に保存しておく
-const CACHE = "osa-da-v7";
+const CACHE = "osa-da-v8";
 const FILES = ["./", "index.html", "techo/", "techo/index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "qr/video.svg", "qr/booklet.svg", "qr/site.svg", "qr/app.svg", "img/airway.webp", "img/c_art.webp", "img/c_hill.webp", "img/cpap.webp", "img/diet.webp", "img/drug.webp", "img/hgns.webp", "img/howto.webp", "img/oa.webp", "img/position.webp", "img/self.webp", "img/surgery.webp", "img/talk.webp"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

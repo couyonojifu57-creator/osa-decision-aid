@@ -363,9 +363,15 @@
     html.pc .faq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
     html.pc .faq-cols .faq-group:first-of-type{margin-top:14px}
     html.pc table.cert{min-width:0}
-    html.pc .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
-    html.pc .cover-top{padding:44px 36px 36px}
-    html.pc .cover-note{grid-column:1/-1}
+    html.pc .cover{display:block}
+    html.pc .cover-art{display:none}
+    html.pc .cover-top{background:#fff url(img/c_wide.webp) right bottom/cover no-repeat;aspect-ratio:2200/891;min-height:400px;padding:60px 64px 40px}
+    html.pc .cover-top>*{max-width:520px;position:relative;z-index:1}
+    html.pc .cover-top::before{left:32px;top:32px;width:280px;height:300px}
+    html.pc .cover-top::after{left:324px;right:auto;top:32px;width:280px;height:300px}
+    html.pc .cover h1{font-size:42px;white-space:nowrap}
+    html.pc .cover .sub{font-size:26px;white-space:nowrap}
+    html.pc .cover .lead{font-size:17px;white-space:nowrap;text-shadow:0 0 6px #fff,0 0 6px #fff}
     html.pc .seg button{flex:0 1 160px}
   
   .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
