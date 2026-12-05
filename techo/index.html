@@ -1,0 +1,394 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>治療継続手帳</title>
+<meta name="theme-color" content="#274A61">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2439; --ink-soft:#3A4160; --muted:#636B85;
+    --paper:#F4F6FB; --surface:#FFFFFF; --surface-2:#EEF1F8; --line:#DCE1EE;
+    --accent:#3C6E8F; --accent-deep:#274A61; --accent-soft:#DCEAF0;
+    --good:#3F7D5C; --good-soft:#DFEEE6; --warn:#9A6A12; --warn-soft:#F5E9D2; --caution:#A15A3A; --caution-soft:#F3E4DA;
+    --cpap:#3E7CC4; --drug:#14958A;
+    --shadow: 0 1px 2px rgba(30,36,57,0.06), 0 8px 24px rgba(30,36,57,0.08);
+    --radius: 16px; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#EAEDF6; --ink-soft:#C9CFE2; --muted:#9AA1BE; --paper:#12162A; --surface:#1A2036; --surface-2:#212944; --line:#2C3454;
+      --accent:#7FB4D8; --accent-deep:#BFE0F2; --accent-soft:#233245;
+      --good:#7FCBA4; --good-soft:#1E3327; --warn:#E0B15E; --warn-soft:#3A2E18; --caution:#D99074; --caution-soft:#3A2620;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35); color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  h1,h2,h3,.serif{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;}
+  [hidden]{display:none!important}
+  .app{max-width:640px;margin:0 auto;min-height:100vh;}
+  .proto-banner{background:var(--caution-soft);color:var(--caution);font-size:13px;font-weight:700;padding:8px 16px;text-align:center;border-bottom:1px solid var(--line);}
+  header.top{padding:18px 18px 8px;display:flex;gap:14px;align-items:center;}
+  header.top .ill{flex:0 0 96px;height:72px;background:#fff;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  header.top .ill img{max-width:100%;max-height:100%}
+  header.top h1{font-size:24px;font-weight:700;margin:0 0 4px;}
+  header.top p{font-size:14px;color:var(--muted);margin:0;line-height:1.7;}
+  .back{display:inline-block;margin:10px 18px 0;font-size:14px;font-weight:700;color:var(--accent);}
+  .reassure{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:14px 18px 0;font-size:14px;line-height:1.75;color:var(--accent-deep);}
+  main{padding:16px 18px 40px;display:flex;flex-direction:column;gap:16px;}
+  .card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--tc,var(--accent));border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+  .track-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .track-head .ill{width:84px;height:62px;flex:0 0 84px;background:#fff;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .track-head .ill img{max-width:100%;max-height:100%}
+  .track-title{font-size:17px;font-weight:700;color:var(--tc);}
+  .track-sub{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .card h3{font-size:15px;margin:16px 0 8px;font-weight:700;color:var(--ink-soft);}
+  .setup-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:6px;}
+  .field{display:flex;flex-direction:column;gap:4px;flex:1 1 130px;}
+  .field label{font-size:13px;color:var(--muted);}
+  .field input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit;min-height:44px}
+  .field input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  .btn{padding:11px 16px;min-height:44px;border-radius:10px;border:none;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--accent-deep);color:var(--paper);white-space:nowrap;}
+  .btn.secondary{background:var(--surface-2);color:var(--ink-soft);}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .alert{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.7;margin-bottom:10px;}
+  .alert.good{background:var(--good-soft);color:var(--good);}
+  .alert.warn{background:var(--warn-soft);color:var(--warn);}
+  .alert.caution{background:var(--caution-soft);color:var(--caution);}
+  .alert .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;margin-top:7px;background:currentColor;}
+  .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .stat{flex:1 1 110px;background:var(--surface-2);border-radius:12px;padding:9px 11px;}
+  .stat .num{font-family:"Shippori Mincho",serif;font-size:19px;font-weight:700;color:var(--tc,var(--accent-deep));white-space:nowrap}
+  .stat .lbl{font-size:13px;color:var(--muted);margin-top:1px;line-height:1.4;}
+  .chart-wrap{overflow-x:auto;}
+  .chart-caption{font-size:13px;color:var(--muted);margin-top:4px;}
+  .empty-note{font-size:14px;color:var(--muted);}
+  .save-toast{font-size:14px;margin-top:6px;color:var(--good);}
+  details.more{margin-top:12px;font-size:14px;}
+  details.more summary{cursor:pointer;color:var(--accent-deep);font-weight:700;min-height:32px}
+  .goal-block{margin-bottom:12px;}
+  .goal-label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink-soft);margin-bottom:5px;flex-wrap:wrap}
+  .goal-label b{color:var(--tc);}
+  .progress-track2{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;}
+  .progress-fill2{height:100%;border-radius:5px;background:var(--tc);transition:width .3s;}
+  .progress-fill2.done{background:var(--good);}
+  .linkbtn{font-size:13px;color:var(--muted);background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;font-family:inherit;}
+  footer.disclaimer{max-width:640px;margin:0 auto;padding:6px 18px 30px;font-size:13px;color:var(--muted);line-height:1.8;}
+  footer summary{cursor:pointer;font-weight:700;color:var(--accent-deep);}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 18px;}
+  @media print{
+    .proto-banner,.reassure,.btn,.setup-row,footer.disclaimer,.tools,.back,details.more{display:none!important}
+    body{background:#fff}
+    .card{box-shadow:none;break-inside:avoid}
+  }
+</style></head><body>
+<div class="app">
+  <div class="proto-banner">研究用試作版　記録はこの端末の中だけに保存され、外部には送信されません。</div>
+  <a class="back" href="../">← 治療法を一緒に選ぶための手引きへ</a>
+  <header class="top">
+    <div class="ill"><img src="../img/talk.webp" alt=""></div>
+    <div><h1 class="serif">治療継続手帳</h1>
+    <p>CPAP・ゼップバウンドの記録を、次の診察に持っていく手帳です。</p></div>
+  </header>
+  <div class="reassure">記録をつけるのはご自身のためですが、判断はひとりで抱えなくて大丈夫です。この画面をそのまま次の診察で見せながら、医療者と一緒に確認しましょう。</div>
+  <main id="main"></main>
+  <div class="tools">
+    <button class="btn secondary" id="btnPrint" type="button">印刷・PDFにする</button>
+    <button class="btn secondary" id="btnClear" type="button">記録をすべて消す</button>
+  </div>
+  <p id="clearNote" class="empty-note" style="margin:8px 18px" hidden>消すと元に戻せません。もう一度押すと消去します。</p>
+</div>
+<footer class="disclaimer">
+  <details>
+    <summary>この手帳について</summary>
+    <p>アラートの基準は以下の一次資料に基づきます。<br>
+    ・CPAP：一晩4時間以上・全治療期間の7割以上の使用が治療効果の目安（「治療法を一緒に選ぶための手引き」CPAP療法FAQより）。1日平均使用時間1時間未満が3か月連続すると、在宅持続陽圧呼吸療法指導管理料が算定不可（厚生労働省 診療報酬点数表 C107-2、令和8年度改定／CPAP療法開始から3か月以内の患者は対象外）。<br>
+    ・ゼップバウンド（チルゼパチド）：投与3〜4か月で減量傾向がなければ中止を検討。2か月に1回以上の栄養指導。投与開始6〜7か月を目安にPSGでOSAS重症度を再評価し、改善が乏しければ中止。最大投与期間52週（厚生労働省「最適使用推進ガイドライン チルゼパチド〜閉塞性睡眠時無呼吸症候群〜」令和8年5月）。<br>
+    アラートは診断や治療方針の判断ではなく、医療者との会話のきっかけを示すものです。数値の解釈・継続の可否は医療者が判断します。<br>
+    記録はこの端末のブラウザの中だけに保存されます。ブラウザのデータを消去したり、別の端末で開いたりすると表示されません。</p>
+  </details>
+</footer>
+
+<script>
+{
+  "use strict";
+  const KEY="osa-techo-v1";
+  const state={
+    settings:{cpapStartDate:"",zepboundStartDate:"",lastNutritionDate:"",zepboundGoalWeight:""},
+    cpapLogs:[], cpapSummary:null, zepboundLogs:[]
+  };
+  function load(){
+    try{
+      const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(!d) return;
+      const s=d.settings||{};
+      ["cpapStartDate","zepboundStartDate","lastNutritionDate"].forEach(k=>{ if(typeof s[k]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s[k])) state.settings[k]=s[k]; });
+      const g=parseFloat(s.zepboundGoalWeight); if(g>0) state.settings.zepboundGoalWeight=g;
+      if(Array.isArray(d.cpapLogs)) state.cpapLogs=d.cpapLogs.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&isFinite(x.hours)).map(x=>({date:x.date,hours:+x.hours}));
+      if(Array.isArray(d.zepboundLogs)) state.zepboundLogs=d.zepboundLogs.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&isFinite(x.weight)).map(x=>({date:x.date,weight:+x.weight}));
+      const c=d.cpapSummary;
+      if(c&&isFinite(c.goodNights)&&isFinite(c.windowDays)) state.cpapSummary={date:/^\d{4}-\d{2}-\d{2}$/.test(c.date)?c.date:"",goodNights:+c.goodNights,windowDays:+c.windowDays,avgHours:isFinite(c.avgHours)&&c.avgHours!==null?+c.avgHours:null};
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); return true; }catch(e){ return false; }
+  }
+  const byDate=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0;
+
+  function el(tag,cls,html){ const n=document.createElement(tag); if(cls) n.className=cls; if(html!==undefined) n.innerHTML=html; return n; }
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function today(){ const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+  function toDate(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+  function daysBetween(a,b){ return Math.round((toDate(b)-toDate(a))/86400000); }
+  function weeksBetween(a,b){ return daysBetween(a,b)/7; }
+
+  const main=document.getElementById("main");
+  function render(){
+    state.cpapLogs.sort(byDate); state.zepboundLogs.sort(byDate);
+    main.innerHTML="";
+    main.appendChild(cpapCard());
+    main.appendChild(zepboundCard());
+  }
+
+  function head(card,img,title,sub){
+    const h=el("div","track-head");
+    h.appendChild(el("div","ill",`<img src="${img}" alt="">`));
+    const tw=document.createElement("div");
+    tw.appendChild(el("div","track-title",title)); tw.appendChild(el("div","track-sub",sub));
+    h.appendChild(tw); card.appendChild(h);
+  }
+
+  /* ================= CPAP ================= */
+  const CPAP_GOAL_NIGHTS=21, CPAP_GOAL_WINDOW=30, CPAP_GOAL_HOURS=4;
+  function cpapCard(){
+    const card=el("div","card"); card.style.setProperty("--tc","var(--cpap)");
+    head(card,"../img/cpap.webp","CPAP療法","月1回程度、通院の前後に機器や管理アプリの「まとめ画面」の数値を記録します");
+    if(!state.settings.cpapStartDate){ card.appendChild(startDateSetup("cpapStartDate","CPAPを開始した日")); return card; }
+    card.appendChild(startedLine("cpapStartDate","開始日"));
+    card.appendChild(cpapGoalProgress());
+    card.appendChild(cpapAlerts());
+    card.appendChild(cpapStats());
+    card.appendChild(cpapSummaryForm());
+    const d=el("details","more"); d.appendChild(el("summary",null,"晩ごとに記録してグラフも見る（任意）"));
+    const inner=el("div"); inner.style.marginTop="10px";
+    inner.appendChild(cpapChart());
+    inner.appendChild(logForm("","使用時間 (時間)",0,24,0.5,(date,val)=>{ state.cpapLogs.push({date,hours:val}); const ok=save(); render(); return ok; }));
+    d.appendChild(inner); card.appendChild(d);
+    return card;
+  }
+  function cpapSummaryForm(){
+    const wrap=el("div");
+    wrap.appendChild(el("h3",null,"まとめ画面の数値を記録する"));
+    wrap.appendChild(el("p","empty-note","機器や管理アプリの「直近30日のうち〇晩」「平均使用時間」などの表示を見て入力してください。"));
+    const row=el("div","setup-row");
+    const mk=(label,type,attrs)=>{ const f=el("div","field",`<label>${label}</label>`); const i=document.createElement("input"); i.type=type; Object.assign(i,attrs); f.appendChild(i); row.appendChild(f); return i; };
+    const dI=mk("日付","date",{value:today()});
+    const nI=mk("4時間以上使えた晩の数","number",{min:0,max:90,step:1,inputMode:"numeric"});
+    const wI=mk("集計日数","number",{min:1,max:90,step:1,inputMode:"numeric",value:30});
+    const aI=mk("平均使用時間（任意）","number",{min:0,max:24,step:0.1,inputMode:"decimal"});
+    const btn=el("button","btn","記録する"); row.appendChild(btn);
+    wrap.appendChild(row);
+    const toast=el("div","save-toast",""); wrap.appendChild(toast);
+    btn.addEventListener("click",()=>{
+      const gn=parseInt(nI.value,10), wd=parseInt(wI.value,10), av=aI.value===""?null:parseFloat(aI.value);
+      if(isNaN(gn)||isNaN(wd)||wd<=0||gn>wd||(av!==null&&(isNaN(av)||av<0||av>24))){ toast.style.color="var(--caution)"; toast.textContent="数値を確認してください"; return; }
+      state.cpapSummary={date:dI.value||today(),goodNights:gn,windowDays:wd,avgHours:av};
+      const ok=save(); render();
+      if(!ok) alertNoSave();
+    });
+    return wrap;
+  }
+  function cpapMonthlyAverages(){
+    const by={}; state.cpapLogs.forEach(l=>{ const k=l.date.slice(0,7); (by[k]=by[k]||[]).push(l.hours); });
+    return Object.keys(by).sort().map(k=>({month:k,avg:by[k].reduce((a,b)=>a+b,0)/by[k].length,n:by[k].length}));
+  }
+  function cpapGoalProgress(){
+    const wrap=el("div","goal-block");
+    let gn,wd,lab="";
+    if(state.cpapSummary){ gn=state.cpapSummary.goodNights; wd=state.cpapSummary.windowDays||CPAP_GOAL_WINDOW; if(state.cpapSummary.date) lab=`（${state.cpapSummary.date}時点）`; }
+    else { gn=state.cpapLogs.filter(l=>daysBetween(l.date,today())<=CPAP_GOAL_WINDOW&&l.hours>=CPAP_GOAL_HOURS).length; wd=CPAP_GOAL_WINDOW; }
+    const goal=Math.ceil(wd*0.7);
+    const pct=Math.min(100,Math.round(gn/goal*100));
+    wrap.appendChild(el("div","goal-label",`<span>目標：直近${wd}日で${CPAP_GOAL_HOURS}時間以上の夜 ${goal}晩以上（7割）${lab}</span><b>${gn}/${goal}晩</b>`));
+    const t=el("div","progress-track2"); const f=el("div","progress-fill2"+(pct>=100?" done":"")); f.style.width=pct+"%"; t.appendChild(f); wrap.appendChild(t);
+    return wrap;
+  }
+  function cpapAlerts(){
+    const wrap=el("div");
+    const s=state.cpapSummary;
+    if(s&&s.date&&daysBetween(s.date,today())>35) wrap.appendChild(alertBox("warn",`前回の記録から${daysBetween(s.date,today())}日経過しています。月1回を目安に、次のまとめ画面を記録しましょう。`));
+    if(s&&typeof s.avgHours==="number"){
+      if(s.avgHours<1) wrap.appendChild(alertBox("caution","直近のまとめ画面では1日平均使用時間が1時間未満でした。この状態が3か月続くと在宅持続陽圧呼吸療法指導管理料が算定不可となる基準に該当する可能性があります。次の診察で必ず相談してください。"));
+      else if(s.avgHours<4) wrap.appendChild(alertBox("warn","直近のまとめ画面では1日平均使用時間が4時間未満でした。治療効果の目安（4時間以上）には届いていません。"));
+      else wrap.appendChild(alertBox("good","直近のまとめ画面では1日平均4時間以上を保っています。"));
+      return wrap;
+    }
+    if(state.cpapLogs.length===0&&!s){ wrap.appendChild(alertBox("warn","まだ記録がありません。CPAPのまとめ画面の数値を記録しましょう。")); return wrap; }
+    const cur=today().slice(0,7);
+    const done=cpapMonthlyAverages().filter(m=>m.month!==cur), last3=done.slice(-3), low=last3.filter(m=>m.avg<1);
+    if(last3.length===3&&low.length===3) wrap.appendChild(alertBox("caution","直近3か月とも1日平均使用時間が1時間未満です。在宅持続陽圧呼吸療法指導管理料が算定不可となる基準に該当する可能性があります。次の診察で必ず相談してください。"));
+    else if(low.length>=1) wrap.appendChild(alertBox("warn",`直近${last3.length}か月中${low.length}か月、1日平均使用時間が1時間未満でした。このまま続くと3か月連続で算定基準に影響する可能性があります。`));
+    else if(done.length>0) wrap.appendChild(alertBox("good","直近の月は1日平均1時間以上を保っています。"));
+    return wrap;
+  }
+  function cpapStats(){
+    const wrap=el("div","stat-row"), s=state.cpapSummary;
+    if(s){
+      const pct=s.windowDays?Math.round(s.goodNights/s.windowDays*100):null;
+      wrap.appendChild(statTile(typeof s.avgHours==="number"?s.avgHours.toFixed(1)+"時間":"―",`直近${s.windowDays}日 平均使用時間`));
+      wrap.appendChild(statTile(pct!==null?pct+"%":"―","4時間以上使えた晩の割合"));
+      wrap.appendChild(statTile(s.date||"―","まとめの日付"));
+      return wrap;
+    }
+    const l30=state.cpapLogs.filter(l=>daysBetween(l.date,today())<=30);
+    const avg=l30.length?l30.reduce((a,b)=>a+b.hours,0)/l30.length:null;
+    const o4=l30.length?l30.filter(l=>l.hours>=4).length/l30.length*100:null;
+    wrap.appendChild(statTile(avg!==null?avg.toFixed(1)+"時間":"―","直近30日 平均使用時間"));
+    wrap.appendChild(statTile(o4!==null?Math.round(o4)+"%":"―","4時間以上使えた晩の割合"));
+    wrap.appendChild(statTile(state.cpapLogs.length+"回","記録した回数"));
+    return wrap;
+  }
+  function cpapChart(){
+    const wrap=el("div","chart-wrap");
+    const d=state.cpapLogs.filter(l=>daysBetween(l.date,today())<=30).slice(-30);
+    if(d.length<2){ wrap.appendChild(el("div","empty-note","晩ごとに記録すると、ここに直近30日の使用時間グラフが表示されます。")); return wrap; }
+    const w=Math.max(d.length*16,300),h=130,pL=30,pB=16,pT=10,maxV=Math.max(8,...d.map(l=>l.hours));
+    const x=i=>pL+i*((w-pL-10)/Math.max(d.length-1,1)), y=v=>pT+(h-pT-pB)*(1-v/maxV);
+    let svg=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="CPAP使用時間の推移">`;
+    [1,4].forEach(r=>{ svg+=`<line x1="${pL}" y1="${y(r)}" x2="${w-8}" y2="${y(r)}" stroke="var(--line)" stroke-dasharray="3,3"/><text x="${pL-4}" y="${y(r)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${r}h</text>`; });
+    d.forEach((l,i)=>{ const by=y(l.hours); const c=l.hours<1?"var(--caution)":l.hours<4?"var(--warn)":"var(--good)"; svg+=`<rect x="${x(i)-5}" y="${by}" width="10" height="${(h-pB)-by}" rx="2" fill="${c}"/>`; });
+    svg+=`<line x1="${pL}" y1="${h-pB}" x2="${w-8}" y2="${h-pB}" stroke="var(--line)"/></svg>`;
+    wrap.appendChild(el("div",null,svg));
+    wrap.appendChild(el("div","chart-caption","点線：1時間（算定基準）／4時間（治療効果の目安）。緑＝4時間以上、黄＝1〜4時間、赤＝1時間未満"));
+    return wrap;
+  }
+
+  /* ================= Zepbound ================= */
+  function zepboundCard(){
+    const card=el("div","card"); card.style.setProperty("--tc","var(--drug)");
+    head(card,"../img/drug.webp","薬の治療（ゼップバウンド）","体重と、受診・栄養指導の目安を記録します");
+    if(!state.settings.zepboundStartDate){ card.appendChild(startDateSetup("zepboundStartDate","投与を開始した日")); return card; }
+    card.appendChild(startedLine("zepboundStartDate","投与開始日"));
+    card.appendChild(zepGoalSetup());
+    card.appendChild(zepGoalProgress());
+    card.appendChild(zepAlerts());
+    card.appendChild(zepStats());
+    card.appendChild(zepChart());
+    card.appendChild(logForm("体重を記録する","体重 (kg)",30,250,0.1,(date,val)=>{ state.zepboundLogs.push({date,weight:val}); const ok=save(); render(); return ok; }));
+    card.appendChild(nutritionRow());
+    return card;
+  }
+  function zepGoalSetup(){
+    const wrap=el("div");
+    if(state.settings.zepboundGoalWeight){
+      const p=el("div",null,`目標体重：<b style="color:var(--tc)">${state.settings.zepboundGoalWeight}kg</b>　`); p.style.cssText="font-size:14px;color:var(--muted);margin-bottom:8px";
+      const b=el("button","linkbtn","変更する"); b.type="button"; b.addEventListener("click",()=>{ state.settings.zepboundGoalWeight=""; save(); render(); });
+      p.appendChild(b); wrap.appendChild(p); return wrap;
+    }
+    const row=el("div","setup-row");
+    const f=el("div","field","<label>目標体重 (kg)　※医療者と相談して決めた値</label>");
+    const i=document.createElement("input"); i.type="number"; i.min=30; i.max=250; i.step=0.1; i.inputMode="decimal"; f.appendChild(i); row.appendChild(f);
+    const b=el("button","btn secondary","設定する");
+    b.addEventListener("click",()=>{ const v=parseFloat(i.value); if(isNaN(v)) return; state.settings.zepboundGoalWeight=v; save(); render(); });
+    row.appendChild(b); wrap.appendChild(row); return wrap;
+  }
+  function zepGoalProgress(){
+    const goal=parseFloat(state.settings.zepboundGoalWeight), L=state.zepboundLogs;
+    if(!goal||!L.length) return el("div");
+    const base=L[0].weight, last=L[L.length-1].weight, tot=base-goal, wrap=el("div","goal-block");
+    if(tot<=0){ wrap.appendChild(el("div","goal-label","<span>目標体重が最初の記録以上に設定されています</span>")); return wrap; }
+    const pct=Math.max(0,Math.min(100,Math.round((base-last)/tot*100)));
+    wrap.appendChild(el("div","goal-label",`<span>目標体重 ${goal}kg まで</span><b>${pct}%（残り${Math.max(0,last-goal).toFixed(1)}kg）</b>`));
+    const t=el("div","progress-track2"); const f=el("div","progress-fill2"+(pct>=100?" done":"")); f.style.width=pct+"%"; t.appendChild(f); wrap.appendChild(t);
+    return wrap;
+  }
+  function zepAlerts(){
+    const wrap=el("div"), wks=weeksBetween(state.settings.zepboundStartDate,today()), L=state.zepboundLogs;
+    if(wks>=52) wrap.appendChild(alertBox("caution","投与開始から52週（最大投与期間の目安）を過ぎています。投与終了を医療者と確認してください。"));
+    else if(wks>=26) wrap.appendChild(alertBox("warn","投与開始から6〜7か月が目安のPSG再評価の時期に入っています。次の診察でPSG検査の予定を相談しましょう（費用面も含めて）。"));
+    if(L.length>=2){
+      const ch=(L[L.length-1].weight-L[0].weight)/L[0].weight*100;
+      if(wks>=13&&ch>-1) wrap.appendChild(alertBox("warn",`投与開始から${Math.floor(wks)}週経過し、体重の減少が${ch.toFixed(1)}%とわずかです。3〜4か月で減量傾向がない場合は中止を検討する基準があるため、医療者に相談しましょう。`));
+      else if(ch<=-1) wrap.appendChild(alertBox("good",`最初の記録から${Math.abs(ch).toFixed(1)}%減量しています。`));
+    }
+    if(state.settings.lastNutritionDate){
+      if(daysBetween(state.settings.lastNutritionDate,today())>60) wrap.appendChild(alertBox("warn","前回の栄養指導から2か月以上経過しています。2か月に1回以上の栄養指導が目安です。"));
+    } else wrap.appendChild(alertBox("warn","栄養指導を受けた日をまだ記録していません。下の「栄養指導」欄から記録できます。"));
+    if(!wrap.children.length) wrap.appendChild(alertBox("good","現在、特に気になるアラートはありません。"));
+    return wrap;
+  }
+  function zepStats(){
+    const wrap=el("div","stat-row"), L=state.zepboundLogs;
+    const wks=Math.max(0,Math.floor(weeksBetween(state.settings.zepboundStartDate,today())));
+    const last=L.length?L[L.length-1].weight:null, ch=L.length>=2?(L[L.length-1].weight-L[0].weight)/L[0].weight*100:null;
+    wrap.appendChild(statTile(wks+"週目","投与開始からの経過"));
+    wrap.appendChild(statTile(last!==null?last+"kg":"―","最新の体重"));
+    wrap.appendChild(statTile(ch!==null?ch.toFixed(1)+"%":"―","最初の記録からの変化"));
+    return wrap;
+  }
+  function zepChart(){
+    const wrap=el("div","chart-wrap"), L=state.zepboundLogs;
+    if(L.length<2){ wrap.appendChild(el("div","empty-note","2回以上記録すると、ここに体重の推移グラフが表示されます。")); return wrap; }
+    const w=Math.max(L.length*44,300),h=130,pL=44,pB=16,pT=12;
+    const vs=L.map(l=>l.weight), mn=Math.min(...vs), mx=Math.max(...vs), rg=Math.max(mx-mn,1);
+    const x=i=>pL+i*((w-pL-10)/Math.max(L.length-1,1)), y=v=>pT+(h-pT-pB)*(1-(v-mn)/rg);
+    let svg=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="体重の推移"><polyline points="${L.map((l,i)=>`${x(i)},${y(l.weight)}`).join(" ")}" fill="none" stroke="var(--tc)" stroke-width="2.5"/>`;
+    L.forEach((l,i)=>{ svg+=`<circle cx="${x(i)}" cy="${y(l.weight)}" r="3.5" fill="var(--tc)"/>`; });
+    svg+=`<text x="${pL-4}" y="${y(mx)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${mx}kg</text><text x="${pL-4}" y="${y(mn)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${mn}kg</text><line x1="${pL}" y1="${h-pB}" x2="${w-8}" y2="${h-pB}" stroke="var(--line)"/></svg>`;
+    wrap.appendChild(el("div",null,svg)); wrap.appendChild(el("div","chart-caption","記録した体重の推移"));
+    return wrap;
+  }
+  function nutritionRow(){
+    const wrap=el("div"); wrap.appendChild(el("h3",null,"栄養指導"));
+    const row=el("div","setup-row");
+    const f=el("div","field","<label>最後に栄養指導を受けた日</label>");
+    const i=document.createElement("input"); i.type="date"; i.value=state.settings.lastNutritionDate||""; f.appendChild(i); row.appendChild(f);
+    const b=el("button","btn secondary","記録する");
+    b.addEventListener("click",()=>{ state.settings.lastNutritionDate=i.value||today(); save(); render(); });
+    row.appendChild(b); wrap.appendChild(row); return wrap;
+  }
+
+  /* ================= shared ================= */
+  function startDateSetup(key,label){
+    const wrap=el("div","setup-row");
+    const f=el("div","field",`<label>${label}</label>`);
+    const i=document.createElement("input"); i.type="date"; i.value=state.settings[key]||today(); f.appendChild(i); wrap.appendChild(f);
+    const b=el("button","btn","設定する");
+    b.addEventListener("click",()=>{ state.settings[key]=i.value||today(); save(); render(); });
+    wrap.appendChild(b); return wrap;
+  }
+  function startedLine(key,label){
+    const p=el("div",null,`${label}：${state.settings[key]}　`); p.style.cssText="font-size:14px;color:var(--muted);margin-bottom:10px";
+    const b=el("button","linkbtn","変更する"); b.type="button"; b.addEventListener("click",()=>{ state.settings[key]=""; save(); render(); });
+    p.appendChild(b); return p;
+  }
+  function alertBox(level,text){ const b=el("div","alert "+level); b.appendChild(el("span","dot")); b.appendChild(el("span",null,text)); return b; }
+  function statTile(num,label){ return el("div","stat",`<div class="num">${num}</div><div class="lbl">${label}</div>`); }
+  function alertNoSave(){ main.prepend(alertBox("caution","この端末に保存できませんでした。ブラウザの設定（プライベートモードなど）を確認してください。")); }
+  function logForm(title,label,min,max,step,onSave){
+    const wrap=el("div"); if(title) wrap.appendChild(el("h3",null,title));
+    const row=el("div","setup-row");
+    const dF=el("div","field","<label>日付</label>"); const dI=document.createElement("input"); dI.type="date"; dI.value=today(); dF.appendChild(dI); row.appendChild(dF);
+    const vF=el("div","field",`<label>${label}</label>`); const vI=document.createElement("input"); vI.type="number"; vI.min=min; vI.max=max; vI.step=step; vI.inputMode="decimal"; vF.appendChild(vI); row.appendChild(vF);
+    const b=el("button","btn","記録する"); row.appendChild(b); wrap.appendChild(row);
+    const t=el("div","save-toast",""); wrap.appendChild(t);
+    b.addEventListener("click",()=>{
+      const v=parseFloat(vI.value);
+      if(isNaN(v)||v<min||v>max){ t.textContent="数値を確認してください"; t.style.color="var(--caution)"; return; }
+      if(!onSave(dI.value||today(),v)) alertNoSave();
+    });
+    return wrap;
+  }
+
+  document.getElementById("btnPrint").addEventListener("click",()=>{ try{ window.print(); }catch(e){} });
+  const bc=document.getElementById("btnClear"), cn=document.getElementById("clearNote");
+  bc.addEventListener("click",()=>{ if(cn.hidden){ cn.hidden=false; bc.textContent="本当に消す"; return; } try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); });
+
+  load(); render();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("../sw.js").catch(()=>{});}</script>
+</body></html>
