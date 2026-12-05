@@ -332,6 +332,48 @@
   .howto{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
   .howto li{display:flex;align-items:center;gap:12px;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--surface-2);}
   .howto b{flex:0 0 auto;font-size:13px;color:#fff;border-radius:999px;padding:3px 10px;}
+  body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;}
+  h1,h2,h3,h4,summary,.tx-title,.rank-name,.res b{text-wrap:balance;}
+  table.wt{table-layout:fixed}
+  table.wt thead th{white-space:nowrap;line-height:1.45;vertical-align:bottom}
+  table.wt thead th:first-child, table.wt tbody th{width:24%;white-space:normal}
+  table.cert thead th{white-space:nowrap}
+
+  /* ===== 画面の広さに合わせたレイアウト ===== */
+  .step h2{font-size:clamp(22px,2.4vw,28px)}
+  .lede{max-width:none}
+  table.wt tbody th{width:auto}
+  @media(max-width:600px){ table.wt thead th:first-child, table.wt tbody th{width:auto} .stack tbody th{white-space:normal} }
+  @media(min-width:900px){
+    .app,.bottomnav,footer.disclaimer{max-width:1180px}
+    main{padding:24px 28px 28px}
+    .topbar{padding:14px 28px 10px}
+    .bottomnav{padding-left:28px;padding-right:28px}
+    .bottomnav .btn{flex:0 0 220px}
+    .bottomnav{justify-content:space-between}
+    .step>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:start}
+    .step>div>*{margin:0!important}
+    .step>div>.eyebrow{justify-self:start}
+    .step>div>.eyebrow,.step>div>h2,.step>div>.lede,.step>div>.reassure,.step>div>.hero,.step>div>.group-label,.step>div>.wide,.step>div>.cover{grid-column:1/-1}
+    .step>div>.lede{margin-top:-8px!important}
+    .hero img{max-height:150px}
+    .tx-card.sub{margin-left:0}
+    .self-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .rank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .faq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+    .faq-cols .faq-group:first-of-type{margin-top:14px}
+    table.cert{min-width:0}
+    .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+    .cover-top{padding:44px 36px 36px}
+    .cover-note{grid-column:1/-1}
+    .seg button{flex:0 1 160px}
+  }
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
+  .res{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:14px;padding:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+  .res:hover{border-color:var(--accent)}
+  .res img{width:96px;height:96px;flex:0 0 96px;background:#fff;border-radius:8px;padding:4px}
+  .res b{display:block;font-size:15px;color:var(--accent-deep);margin-bottom:2px}
+  .res span{font-size:13px;color:var(--muted);line-height:1.5}
   .print-only{display:none}
   @media print{
     .proto-banner,.topbar,.bottomnav,footer.disclaimer,.hero,.no-print,details.calc{display:none!important}
@@ -491,7 +533,7 @@
   const FAQ_COLOR={"CPAP療法":TC.cpap,"生活改善＋薬の治療":TC.drug,"生活改善＋手術":TC.surgery,"舌下神経電気刺激療法":TC.hgns,"OA療法":TC.oa,"体位療法":TC.position};
 
   const WEIGHT_COMPARE = {
-    head:["","3. 生活改善","3－2 生活改善＋薬の治療","3－3 生活改善＋手術"],
+    head:["","3. 生活改善","3－2 生活改善<br>＋薬の治療","3－3 生活改善<br>＋手術"],
     rows:[
       ["体重減少の目安（研究結果より）","2年で約5kg","1年で約18〜20%","1年で約30%"],
       ["続ける期間","ずっと続ける","最大52週（約1年）","手術は1回。その後も栄養補助と通院が続く"],
@@ -624,7 +666,7 @@
     info.appendChild(el("p",null,"約半分の人が高血圧も有しており、この疾患が高血圧の原因になることがわかっています。高血圧が続くと心血管系の機能に影響を及ぼし、重篤になると心臓や脳の血管が詰まったり破れたりして、生命にもかかわります。また、糖尿病とは肥満や加齢といった共通のリスクファクターを抱えており、あわせ持つ人が多く、この疾患が糖尿病の原因となっている可能性が指摘されています。"));
     w.appendChild(info);
 
-    const m=el("div","card"); m.appendChild(el("h3",null,"ここまでのまとめ"));
+    const m=el("div","card wide"); m.appendChild(el("h3",null,"ここまでのまとめ"));
     m.appendChild(noteArea("感じたことや考えたこと、疑問などをメモしておきましょう","step1","例：家族にいびきを指摘されている。血圧も高めと言われた"));
     w.appendChild(m);
     return frag(w);
@@ -644,7 +686,7 @@
     w.appendChild(el("h2",null,"治療の選択肢"));
     w.appendChild(el("p","lede","対処療法が中心ですが、適切な治療法を選択することで、症状を軽減させることができます。放っておくと、質の良い睡眠を維持できず、日中に疲労が残り、集中力が低下して生活の質が下がり、事故等も起こしやすくなります。気づかないうちに血圧が上がり、心血管系の機能にも影響が生じることがあります。"));
 
-    const self=el("div","card");
+    const self=el("div","card wide");
     self.appendChild(el("h3",null,"まず、自分でできる対処法"));
     self.appendChild(el("div","hero",'<img src="img/self.webp" alt="体操と散歩をする人">'));
     self.appendChild(el("p",null,"肥満（体重）のほか、飲酒、喫煙、運動といった生活習慣が気道の開閉に影響し、睡眠中の呼吸のしやすさにも影響することがわかっています。"));
@@ -655,7 +697,7 @@
      .forEach(([b,s])=>sl.appendChild(el("div","self-item",`<b>${b}</b><span>${s}</span>`)));
     self.appendChild(sl); w.appendChild(self);
 
-    const bmiCard=el("div","card");
+    const bmiCard=el("div","card wide");
     bmiCard.appendChild(el("h3",null,"参考：ご自身のBMIを計算してみましょう"));
     bmiCard.appendChild(el("p",null,"BMI ＝ 体重(kg) ÷ {身長(m) × 身長(m)}　※25以上は肥満。薬の治療の目安は27以上、手術の目安は35以上（条件により32以上）です。"));
     const box=el("div","bmi-box");
@@ -678,7 +720,7 @@
       w.appendChild(txCard(tx));
     });
 
-    const m=el("div","card"); m.appendChild(el("h3",null,"ここまでのまとめ"));
+    const m=el("div","card wide"); m.appendChild(el("h3",null,"ここまでのまとめ"));
     m.appendChild(noteArea("治療について感じたことや考えたこと、疑問などをメモしておきましょう","step2","例：手術は避けたい。薬の治療の対象になるか聞きたい"));
     w.appendChild(m);
     return frag(w);
@@ -707,12 +749,12 @@
     return card;
   }
   function weightCompareCard(){
-    const c=el("div","card");
+    const c=el("div","card wide");
     c.appendChild(el("h3",null,"減量のための3つの方法をくらべる"));
     c.appendChild(el("p",null,"減量のための治療は生活改善が基本で、十分に減量できない場合に、生活改善に加えて薬や手術を検討します。体重の減り方や続ける期間、やめたときのこと、費用が大きく異なります。"));
     const h=WEIGHT_COMPARE.head;
     let t='<table class="wt stack"><thead><tr>'+h.map(x=>`<th>${x}</th>`).join("")+'</tr></thead><tbody>';
-    WEIGHT_COMPARE.rows.forEach(r=>{ t+=`<tr><th>${r[0]}</th>`+r.slice(1).map((v,i)=>`<td data-l="${h[i+1]}">${v}</td>`).join("")+'</tr>'; });
+    WEIGHT_COMPARE.rows.forEach(r=>{ t+=`<tr><th>${r[0]}</th>`+r.slice(1).map((v,i)=>`<td data-l="${h[i+1].replace(/<br>/g,"")}">${v}</td>`).join("")+'</tr>'; });
     t+='</tbody></table>';
     c.appendChild(el("div",null,t));
     c.appendChild(el("p","note-s","※数値は対象の方が異なる研究からの目安です。費用は、加入している保険や年齢・所得によって異なります。最新の金額は医療機関で確認してください。"));
@@ -725,12 +767,11 @@
     w.appendChild(el("div","eyebrow",'<span class="dot"></span>STEP 3 ・ 比較する'));
     w.appendChild(el("h2",null,"各選択肢の特徴や長所・短所を比べる"));
     w.appendChild(el("p","lede","治療の選択肢には、それぞれ長所と短所があります。7つの治療法を並べて比較してみます。"));
-    w.appendChild(hero("img/howto.webp","手引きを読み、書き込みながら話し合いの準備をする様子"));
 
-    const cc=el("div","card");
+    const cc=el("div","card wide");
     cc.appendChild(el("h3",null,"長所：効果の確信の大きさ"));
     cc.appendChild(el("p","note-s","■は、臨床研究のデータをもとに計算された、その治療法の効果の推定値に対する確信の大きさです。塗りつぶしのないところは、臨床研究のデータが十分にそろっておらず、推定できなかったことを示します。表は横にスクロールできます。"));
-    let t='<div class="scroll"><table class="cert"><thead><tr><th></th>'+TREATMENTS.map(x=>`<th style="--tc:${x.color}">${illBox(x.img,"")}${x.short}</th>`).join("")+'</tr></thead><tbody>';
+    let t='<div class="scroll"><table class="cert"><thead><tr><th></th>'+TREATMENTS.map(x=>`<th style="--tc:${x.color}">${illBox(x.img,"")}${x.short.replace("＋","<br>＋")}</th>`).join("")+'</tr></thead><tbody>';
     OUTCOMES.forEach((o,i)=>{ t+=`<tr><th>${o}</th>`+TREATMENTS.map(x=>`<td>${sq(x.cert[i])}</td>`).join("")+'</tr>'; });
     t+='</tbody></table></div>';
     cc.appendChild(el("div",null,t));
@@ -753,11 +794,12 @@
     TREATMENTS.forEach(tx=>{ const it=el("div","compare-item"); it.style.setProperty("--tc",tx.color); it.appendChild(el("div","compare-name",tx.name)); it.appendChild(el("div","compare-text caution",tx.cons)); cons.appendChild(it); });
     w.appendChild(cons);
 
-    const fq=el("div","card"); fq.appendChild(el("h3",null,"よくある質問と回答"));
+    const fq=el("div","card wide"); fq.appendChild(el("h3",null,"よくある質問と回答"));
     fq.appendChild(el("p","note-s","具体的にイメージしにくいところを、治療法ごとにまとめました。質問を押すと回答が開きます。"));
-    FAQ.forEach(g=>{
-      const fg=el("div","faq-group",g.g); fg.style.setProperty("--tc",FAQ_COLOR[g.g]); fq.appendChild(fg);
-      g.items.forEach(([q,a])=>{ const d=document.createElement("details"); d.className="faq"; d.appendChild(el("summary",null,q)); d.appendChild(el("p",null,a)); fq.appendChild(d); });
+    const fcols=el("div","faq-cols"); fq.appendChild(fcols);
+    FAQ.forEach(g=>{ const gw=el("div"); fcols.appendChild(gw);
+      const fg=el("div","faq-group",g.g); fg.style.setProperty("--tc",FAQ_COLOR[g.g]); gw.appendChild(fg);
+      g.items.forEach(([q,a])=>{ const d=document.createElement("details"); d.className="faq"; d.appendChild(el("summary",null,q)); d.appendChild(el("p",null,a)); gw.appendChild(d); });
     });
     w.appendChild(fq);
     return frag(w);
@@ -831,6 +873,7 @@
     cp.appendChild(el("p",null,"CPAP療法・薬の治療（ゼップバウンド）は、続けながら定期的に状態を確認していく治療です。使用時間や体重を記録できる「治療継続手帳」も用意しています。"));
     const a=document.createElement("a"); a.href="techo/"; a.textContent="治療継続手帳をひらく →"; a.style.fontWeight="700";
     cp.appendChild(a); w.appendChild(cp);
+    w.appendChild(resourcesCard());
     return frag(w);
   }
   function currentBMI(){ const ht=parseFloat(state.bmi.height)/100, kg=parseFloat(state.bmi.weight); return (ht>0&&kg>0)?kg/(ht*ht):null; }
@@ -853,7 +896,7 @@
     return {tx,plus,minus,score,flags:fitFlags(tx)};
   }
   function rankCard(){
-    const card=el("div","card");
+    const card=el("div","card wide");
     card.appendChild(el("h3",null,"あなたが優先していること"));
     const imp=rankTop(IMPORTANCE_ITEMS,state.importance), con=rankTop(CONCERN_ITEMS,state.concern);
     if(!imp.length&&!con.length){ card.appendChild(el("div","empty-note","STEP 4で★をつけると、ここにあなたの優先順位と、それに照らした治療法の並びが表示されます。")); return card; }
@@ -916,6 +959,21 @@
   function pillRow(items){ const r=el("div","pill-row"); items.forEach(it=>{ const p=el("span","pill"+(it.top?" top":"")); p.textContent=it.text; r.appendChild(p); }); return r; }
   function block(n){ const b=el("div","summary-block"); b.appendChild(n); return b; }
 
+  const RESOURCES=[
+    {qr:"qr/video.svg", href:"https://www.youtube.com/watch?v=xAW9FfrSav0", t:"動画で見る", d:"手引きの内容を動画で紹介しています（YouTube）"},
+    {qr:"qr/booklet.svg", href:"https://kango-net.luke.ac.jp/nursing/kenkyu/sas_202501.pdf", t:"冊子（PDF）", d:"印刷して書き込める冊子版（2025年1月版）"},
+    {qr:"qr/site.svg", href:"https://kango-net.luke.ac.jp/nursing/kenkyu/post_21.html", t:"手引きの紹介サイト", d:"聖路加国際大学のWebサイトで手引きを紹介しています"},
+    {qr:"qr/app.svg", href:"https://couyonojifu57-creator.github.io/osa-decision-aid/", t:"このWeb版", d:"スマホで開くときはこのQRを読み取ってください"}
+  ];
+  function resourcesCard(){
+    const c=el("div","card wide");
+    c.appendChild(el("h3",null,"動画・冊子もあわせてどうぞ"));
+    const g=el("div","res-grid");
+    RESOURCES.forEach(r=>{ const a=el("a","res",`<img src="${r.qr}" alt="${r.t}のQRコード"><div><b>${r.t}</b><span>${r.d}</span></div>`); a.href=r.href; a.target="_blank"; a.rel="noopener"; g.appendChild(a); });
+    c.appendChild(g);
+    c.appendChild(el("p","note-s","※冊子（PDF）は2025年1月版です。このWeb版は、減量のための手術や舌下神経電気刺激療法を加えた改訂版（2026年11月）の内容にもとづいています。"));
+    return c;
+  }
   function renderCover(){
     const w=document.createDocumentFragment();
     const c=el("div","cover");
@@ -930,6 +988,7 @@
     u.appendChild(ol);
     u.insertAdjacentHTML("beforeend",'<div class="hero" style="margin:14px 0 0;box-shadow:none"><img src="img/howto.webp" alt="手引きをよく読み、書き込みながら話し合いの準備をする様子"></div>');
     w.appendChild(u);
+    w.appendChild(resourcesCard());
     return frag(w);
   }
   const STEP_RENDERERS={0:renderCover,1:renderStep1,2:renderStep2,3:renderStep3,4:renderStep4,5:renderStep5};

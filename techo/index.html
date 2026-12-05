@@ -129,6 +129,15 @@
   .reassure{background:var(--accent-soft);color:var(--ink)}
   .app{position:relative}
   .app::before{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--teal-line) 0 50%,var(--pink-line) 50% 100%);}
+  body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;}
+  h1,h2,h3,h4,summary,.tx-title,.rank-name,.res b{text-wrap:balance;}
+  @media(min-width:900px){
+    .app,footer.disclaimer{max-width:1180px}
+    main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;padding:20px 28px 32px}
+    header.top,.reassure,.tools{margin-left:28px;margin-right:28px}
+    header.top{padding-left:0;padding-right:0}
+    .back{margin-left:28px}
+  }
   @media print{
     .proto-banner,.reassure,.btn,.setup-row,footer.disclaimer,.tools,.back,details.more{display:none!important}
     body{background:#fff}
