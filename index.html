@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1E2439; --ink-soft:#3A4160; --muted:#636B85; --paper:#F4F6FB; --surface:#FFFFFF; --surface-2:#EEF1F8; --line:#DCE1EE;
@@ -287,6 +287,51 @@
   .rank.dim{opacity:.72;}
   details.calc{margin-top:12px;font-size:13.5px;color:var(--ink-soft);}
   details.calc summary{cursor:pointer;font-weight:700;color:var(--sc);}
+
+  /* ===== 冊子の表紙の世界観：生成りの紙・白いページ・水彩・丸ゴシック ===== */
+  :root{
+    --ink:#2E3557; --ink-soft:#474D6B; --muted:#7B7366; --paper:#F6EEE6; --surface:#FFFFFF; --surface-2:#F8F2EA; --line:#EADFD3;
+    --accent:#3E9688; --accent-deep:#2B7368; --accent-soft:#DFF1EC; --gold:#A3804F; --gold-soft:#F5EBDC;
+    --teal-line:#7CC6B8; --pink-line:#F2B3C4;
+    --shadow:0 1px 2px rgba(120,95,60,.06),0 10px 26px rgba(120,95,60,.09);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F1ECE4; --ink-soft:#D8D1C6; --muted:#ABA293; --paper:#1F1C19; --surface:#2A2622; --surface-2:#332E29; --line:#433C35;
+      --accent:#7ACBBE; --accent-deep:#A6E0D6; --accent-soft:#233A36; --gold:#D8B27A; --gold-soft:#3A3024;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F1ECE4; --ink-soft:#D8D1C6; --muted:#ABA293; --paper:#1F1C19; --surface:#2A2622; --surface-2:#332E29; --line:#433C35;
+    --accent:#7ACBBE; --accent-deep:#A6E0D6; --accent-soft:#233A36; --gold:#D8B27A; --gold-soft:#3A3024;
+  }
+  body, h1, h2, h3, .serif, .stat .num, .rank-no{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;}
+  h1,h2,h3{font-weight:700;}
+  .app{background:transparent;}
+  .topbar{background:var(--surface);border-bottom:none;position:sticky;}
+  .topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--teal-line) 0 50%,var(--pink-line) 50% 100%);}
+  .topbar .brand .name{color:var(--gold);}
+  .proto-banner{background:var(--gold-soft);color:var(--gold);}
+  .btn-primary{background:var(--accent-deep);color:#fff;}
+  :root[data-theme="dark"] .btn-primary{color:#1F1C19}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-primary{color:#1F1C19}}
+  .bottomnav{background:var(--surface);}
+  .hills{height:clamp(60px,14vw,110px);background:url(img/c_hill.webp) center bottom/cover no-repeat;margin-top:10px;}
+  /* 表紙 */
+  .cover{background:#fff;color:#2E3557;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative;}
+  .cover-top{position:relative;padding:34px 26px 18px;}
+  .cover-top::before,.cover-top::after{content:"";position:absolute;top:14px;height:72%;width:46%;border-top:2px solid;}
+  .cover-top::before{left:14px;border-left:2px solid;border-color:#7CC6B8;}
+  .cover-top::after{right:14px;border-right:2px solid;border-color:#F2B3C4;}
+  .cover .en{font-size:14px;color:#6FB8AA;font-weight:700;margin:0 0 10px;letter-spacing:.01em}
+  .cover h1{font-size:clamp(26px,6.4vw,38px);line-height:1.25;color:#A3804F;margin:0 0 10px;}
+  .cover .sub{font-size:clamp(18px,4.4vw,24px);color:#6FB8AA;font-weight:700;margin:0 0 18px;}
+  .cover .lead{font-size:16px;line-height:1.9;margin:0;}
+  .cover-art{display:block;width:100%;height:auto;}
+  .cover-note{font-size:13px;line-height:1.7;color:#5B6078;padding:12px 22px 18px;background:#fff;}
+  .howto{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  .howto li{display:flex;align-items:center;gap:12px;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--surface-2);}
+  .howto b{flex:0 0 auto;font-size:13px;color:#fff;border-radius:999px;padding:3px 10px;}
   .print-only{display:none}
   @media print{
     .proto-banner,.topbar,.bottomnav,footer.disclaimer,.hero,.no-print,details.calc{display:none!important}
@@ -313,6 +358,7 @@
   </div>
 </div>
 
+<div class="hills" aria-hidden="true"></div>
 <footer class="disclaimer">
   <p>※ここに掲載された情報は、医療者と話し合いながら治療法を選ぶ際の手引きとなるものであり、医療者のアドバイスの代わりになるものではありません。</p>
   <p>その他の治療について：閉塞性睡眠時無呼吸症候群には、他にも「耳鼻咽喉科的手術」「顎顔面形成術」といった、手術によって息の通り道を広げて根治をめざす治療法もあります。インターネット等で見かけたその他の治療法についても、もっと知りたい場合は医療者にお声かけください。</p>
@@ -494,7 +540,7 @@
 
   /* ---------- state ---------- */
   const state = {
-    step:1,
+    step:0,
     symptomsSleep:new Array(SYMPTOMS_SLEEP.length).fill(false),
     symptomsWake:new Array(SYMPTOMS_WAKE.length).fill(false),
     importance:new Array(IMPORTANCE_ITEMS.length).fill(0),
@@ -526,10 +572,12 @@
   }
 
   function render(){
-    stepLabel.textContent = `ステップ ${state.step} / ${TOTAL_STEPS}`;
+    stepLabel.textContent = state.step===0 ? "表紙" : `ステップ ${state.step} / ${TOTAL_STEPS}`;
+    progressTrack.style.visibility = state.step===0 ? "hidden" : "visible";
     [...progressTrack.children].forEach((seg,i)=>{ seg.classList.remove("done","current"); if(i<state.step-1) seg.classList.add("done"); else if(i===state.step-1) seg.classList.add("current"); });
-    btnBack.disabled = state.step===1;
-    btnNext.textContent = state.step===TOTAL_STEPS ? "この端末に保存" : "次へ";
+    btnBack.disabled = state.step===0;
+    btnBack.style.display = state.step===0 ? "none" : "";
+    btnNext.textContent = state.step===0 ? "はじめる" : state.step===TOTAL_STEPS ? "この端末に保存" : "次へ";
     main.dataset.step=state.step;
     main.innerHTML="";
     const s=el("div","step"); s.appendChild(STEP_RENDERERS[state.step]()); main.appendChild(s);
@@ -868,8 +916,24 @@
   function pillRow(items){ const r=el("div","pill-row"); items.forEach(it=>{ const p=el("span","pill"+(it.top?" top":"")); p.textContent=it.text; r.appendChild(p); }); return r; }
   function block(n){ const b=el("div","summary-block"); b.appendChild(n); return b; }
 
-  const STEP_RENDERERS={1:renderStep1,2:renderStep2,3:renderStep3,4:renderStep4,5:renderStep5};
-  btnBack.addEventListener("click",()=>{ if(state.step>1){ state.step--; render(); window.scrollTo({top:0,behavior:"smooth"}); } });
+  function renderCover(){
+    const w=document.createDocumentFragment();
+    const c=el("div","cover");
+    c.innerHTML='<div class="cover-top"><p class="en">Decision Aid for Obstructive Sleep Apnea</p><h1>治療法を一緒に<br>選ぶための手引き</h1><p class="sub">閉塞性睡眠時無呼吸症候群</p><p class="lead">閉塞性睡眠時無呼吸症候群の特徴を知って<br>自分にあった治療法を選びましょう</p></div><img class="cover-art" src="img/c_art.webp" alt="水彩の吹き出しと緑の丘のイラスト"><div class="cover-note">この手引きは、2023年改訂版循環器領域における睡眠呼吸障害の診断・治療に関するガイドライン／睡眠時無呼吸症候群（SAS）の診療ガイドライン2020／最適使用推進ガイドライン チルゼパチド〜閉塞性睡眠時無呼吸症候群〜にもとづいて作成されています。</div>';
+    w.appendChild(c);
+    const u=el("div","card"); u.style.marginTop="16px";
+    u.appendChild(el("h3",null,"この手引きの使い方"));
+    u.appendChild(el("p",null,"「閉塞性睡眠時無呼吸症候群」と診断された方が、医療者と話し合いながら自分にあった治療法を選ぶためのものです。ステップ1から順に進むと、医療者との話し合いにむけた準備ができます。"));
+    const cols=["#B07A3A","#2F8F82","#B8890F","#B9566F","#4A6F9C"];
+    const ol=el("ol","howto");
+    ["閉塞性睡眠時無呼吸症候群について知る","治療の選択肢について知る","各選択肢の特徴や長所・短所を比べる","治療に関する自分の考えを整理する","医療者と話し合うための準備をする"].forEach((t,i)=>{ const li=el("li",null,`<b style="background:${cols[i]}">ステップ${i+1}</b><span>${t}</span>`); ol.appendChild(li); });
+    u.appendChild(ol);
+    u.insertAdjacentHTML("beforeend",'<div class="hero" style="margin:14px 0 0;box-shadow:none"><img src="img/howto.webp" alt="手引きをよく読み、書き込みながら話し合いの準備をする様子"></div>');
+    w.appendChild(u);
+    return frag(w);
+  }
+  const STEP_RENDERERS={0:renderCover,1:renderStep1,2:renderStep2,3:renderStep3,4:renderStep4,5:renderStep5};
+  btnBack.addEventListener("click",()=>{ if(state.step>0){ state.step--; render(); window.scrollTo({top:0,behavior:"smooth"}); } });
   btnNext.addEventListener("click",()=>{ if(state.step<TOTAL_STEPS){ state.step++; render(); window.scrollTo({top:0,behavior:"smooth"}); } else doSave(); });
   btnNext.addEventListener("click",()=>persist());
 
@@ -883,7 +947,7 @@
       const raw=localStorage.getItem(KEY); if(!raw) return;
       const d=JSON.parse(raw), s=d.state||{};
       const fit=(src,len,def)=>Array.isArray(src)&&src.length===len?src:new Array(len).fill(def);
-      state.step=Math.min(TOTAL_STEPS,Math.max(1,parseInt(s.step,10)||1));
+      state.step=Math.min(TOTAL_STEPS,Math.max(0,parseInt(s.step,10)||0));
       state.symptomsSleep=fit(s.symptomsSleep,SYMPTOMS_SLEEP.length,false).map(Boolean);
       state.symptomsWake=fit(s.symptomsWake,SYMPTOMS_WAKE.length,false).map(Boolean);
       state.importance=fit(s.importance,IMPORTANCE_ITEMS.length,0).map(v=>Math.max(0,Math.min(6,parseInt(v,10)||0)));

@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1E2439; --ink-soft:#3A4160; --muted:#636B85;
@@ -80,6 +80,55 @@
   footer.disclaimer{max-width:640px;margin:0 auto;padding:6px 18px 30px;font-size:13px;color:var(--muted);line-height:1.8;}
   footer summary{cursor:pointer;font-weight:700;color:var(--accent-deep);}
   .tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 18px;}
+
+  /* ===== 冊子の表紙の世界観：生成りの紙・白いページ・水彩・丸ゴシック ===== */
+  :root{
+    --ink:#2E3557; --ink-soft:#474D6B; --muted:#7B7366; --paper:#F6EEE6; --surface:#FFFFFF; --surface-2:#F8F2EA; --line:#EADFD3;
+    --accent:#3E9688; --accent-deep:#2B7368; --accent-soft:#DFF1EC; --gold:#A3804F; --gold-soft:#F5EBDC;
+    --teal-line:#7CC6B8; --pink-line:#F2B3C4;
+    --shadow:0 1px 2px rgba(120,95,60,.06),0 10px 26px rgba(120,95,60,.09);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F1ECE4; --ink-soft:#D8D1C6; --muted:#ABA293; --paper:#1F1C19; --surface:#2A2622; --surface-2:#332E29; --line:#433C35;
+      --accent:#7ACBBE; --accent-deep:#A6E0D6; --accent-soft:#233A36; --gold:#D8B27A; --gold-soft:#3A3024;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F1ECE4; --ink-soft:#D8D1C6; --muted:#ABA293; --paper:#1F1C19; --surface:#2A2622; --surface-2:#332E29; --line:#433C35;
+    --accent:#7ACBBE; --accent-deep:#A6E0D6; --accent-soft:#233A36; --gold:#D8B27A; --gold-soft:#3A3024;
+  }
+  body, h1, h2, h3, .serif, .stat .num, .rank-no{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;}
+  h1,h2,h3{font-weight:700;}
+  .app{background:transparent;}
+  .topbar{background:var(--surface);border-bottom:none;position:sticky;}
+  .topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--teal-line) 0 50%,var(--pink-line) 50% 100%);}
+  .topbar .brand .name{color:var(--gold);}
+  .proto-banner{background:var(--gold-soft);color:var(--gold);}
+  .btn-primary{background:var(--accent-deep);color:#fff;}
+  :root[data-theme="dark"] .btn-primary{color:#1F1C19}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-primary{color:#1F1C19}}
+  .bottomnav{background:var(--surface);}
+  .hills{height:clamp(60px,14vw,110px);background:url(../img/c_hill.webp) center bottom/cover no-repeat;margin-top:10px;}
+  /* 表紙 */
+  .cover{background:#fff;color:#2E3557;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative;}
+  .cover-top{position:relative;padding:34px 26px 18px;}
+  .cover-top::before,.cover-top::after{content:"";position:absolute;top:14px;height:72%;width:46%;border-top:2px solid;}
+  .cover-top::before{left:14px;border-left:2px solid;border-color:#7CC6B8;}
+  .cover-top::after{right:14px;border-right:2px solid;border-color:#F2B3C4;}
+  .cover .en{font-size:14px;color:#6FB8AA;font-weight:700;margin:0 0 10px;letter-spacing:.01em}
+  .cover h1{font-size:clamp(26px,6.4vw,38px);line-height:1.25;color:#A3804F;margin:0 0 10px;}
+  .cover .sub{font-size:clamp(18px,4.4vw,24px);color:#6FB8AA;font-weight:700;margin:0 0 18px;}
+  .cover .lead{font-size:16px;line-height:1.9;margin:0;}
+  .cover-art{display:block;width:100%;height:auto;}
+  .cover-note{font-size:13px;line-height:1.7;color:#5B6078;padding:12px 22px 18px;background:#fff;}
+  .howto{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  .howto li{display:flex;align-items:center;gap:12px;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--surface-2);}
+  .howto b{flex:0 0 auto;font-size:13px;color:#fff;border-radius:999px;padding:3px 10px;}
+  header.top h1{color:var(--gold)}
+  .reassure{background:var(--accent-soft);color:var(--ink)}
+  .app{position:relative}
+  .app::before{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--teal-line) 0 50%,var(--pink-line) 50% 100%);}
   @media print{
     .proto-banner,.reassure,.btn,.setup-row,footer.disclaimer,.tools,.back,details.more{display:none!important}
     body{background:#fff}
@@ -102,6 +151,7 @@
   </div>
   <p id="clearNote" class="empty-note" style="margin:8px 18px" hidden>消すと元に戻せません。もう一度押すと消去します。</p>
 </div>
+<div class="hills" aria-hidden="true"></div>
 <footer class="disclaimer">
   <details>
     <summary>この手帳について</summary>
