@@ -348,16 +348,16 @@
     html.pc .bottomnav{padding-left:28px;padding-right:28px}
     html.pc .bottomnav .btn{flex:0 0 220px}
     html.pc .bottomnav{justify-content:space-between}
-    html.pc .step>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:start}
+    html.pc .step>div{display:flex;flex-direction:column;gap:18px;align-items:stretch}
     html.pc .step>div>*{margin:0!important}
-    html.pc .step>div>.eyebrow{justify-self:start}
+    html.pc .step>div>.eyebrow{align-self:flex-start}
     html.pc .step>div>.eyebrow,html.pc .step>div>h2,html.pc .step>div>.lede,html.pc .step>div>.reassure,html.pc .step>div>.hero,html.pc .step>div>.group-label,html.pc .step>div>.wide,html.pc .step>div>.cover{grid-column:1/-1}
     html.pc .step>div>.lede{margin-top:-8px!important}
     html.pc .hero img{max-height:150px}
     html.pc .tx-card.sub{margin-left:0}
     html.pc .self-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-    html.pc .rank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    html.pc .faq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+    html.pc .rank-list{display:flex;flex-direction:column;gap:12px}
+    html.pc .faq-cols{display:block}
     html.pc .faq-cols .faq-group:first-of-type{margin-top:14px}
     html.pc table.cert{min-width:0}
     html.pc .cover{display:block}
@@ -365,6 +365,8 @@
     html.pc .cover-top{background:#fff url(img/c_wide.webp) right bottom/cover no-repeat;aspect-ratio:2200/891;min-height:400px;padding:60px 64px 40px}
     html.pc .cover-top>*{position:relative;z-index:1;text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 3px #fff}
     html.pc .cover-top br{display:none}
+    html.pc .rate-item{display:grid;grid-template-columns:24em auto;justify-content:start;align-items:center;column-gap:16px;padding-top:6px;padding-bottom:6px}
+    html.pc .rate-label{margin:0}
     html.pc .cover-top{background-position:40% bottom;min-height:360px}
     html.pc .howcard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:28px;align-items:center}
     html.pc .howcard>h3,html.pc .howcard>p{grid-column:1/-1}
