@@ -337,7 +337,8 @@
   .howto{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
   .howto li{display:flex;align-items:center;gap:12px;font-size:16px;padding:10px 12px;border-radius:12px;background:var(--surface-2);}
   .howto b{flex:0 0 auto;font-size:13px;color:#fff;border-radius:999px;padding:3px 10px;}
-  body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;}
+  body{line-break:strict;}
+  h1,h2,h3,h4,summary,.tx-tag,.pill,.flag,button,.md-item,.compare-name,.cost-name,.res b,.rank-name,.field-label,label{word-break:auto-phrase}
   h1,h2,h3,h4,summary,.tx-title,.rank-name,.res b{text-wrap:balance;}
   table.wt{table-layout:fixed}
   table.wt thead th{white-space:nowrap;line-height:1.45;vertical-align:bottom}
@@ -516,6 +517,7 @@
   .phr{word-break:keep-all;overflow-wrap:anywhere}
   br.sb{display:none}
   html.pc br.sb{display:inline}
+  html.pc body{word-break:auto-phrase}
   html.pc main p,html.pc main li,html.pc .reassure{text-wrap:wrap}
   html.pc .card p.phr{max-width:none}
   .txlink{all:unset;cursor:pointer;display:inline-flex;flex-direction:inherit;align-items:center;gap:inherit;color:inherit;font:inherit;border-radius:8px}
@@ -563,7 +565,7 @@
   .langlink{flex:0 0 auto;line-height:1.4;padding:4px 12px}
   /* 文章は行末までしっかり使う（行末をそろえる処理で右が空くのを防ぐ）。見出しは balance のまま */
   main p,main li,main .reassure,main .tx-row,main .note-s,footer p{text-wrap:wrap}
-  html.nophrase body{word-break:keep-all;overflow-wrap:break-word}
+  html.nophrase :is(h1,h2,h3,h4,summary,.tx-tag,.pill,.flag,button,.md-item,.compare-name,.cost-name,.res b,.rank-name,.field-label,label){word-break:keep-all;overflow-wrap:break-word}
   .nobr{display:inline-block}
   .res{flex-direction:column;text-align:center}
   .res img{width:110px;height:110px;flex:0 0 auto}
@@ -861,7 +863,7 @@
     function phraseWrap(root){
       const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
         if(n.nodeValue.length<6||!/[぀-ヿ一-鿿]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-        const e=n.parentElement; if(!e||e.closest("script,style,textarea,.phr")) return NodeFilter.FILTER_REJECT;
+        const e=n.parentElement; if(!e||e.closest("script,style,textarea,.phr")||!e.closest("h1,h2,h3,h4,summary,.tx-tag,.pill,.flag,button,.md-item,.compare-name,.cost-name,.res b,.rank-name,.field-label,label")) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT; }});
       const list=[]; while(tw.nextNode()) list.push(tw.currentNode);
       list.forEach(n=>{
