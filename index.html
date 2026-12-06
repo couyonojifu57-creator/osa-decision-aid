@@ -555,6 +555,9 @@
   html.pc .cert-legend>span{flex-direction:column;gap:6px;font-size:15px;text-align:center}
   .cert-notes{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:16px;color:var(--ink-soft);line-height:1.7}
   html.pc .cert-notes{font-size:17px}
+  .langlink{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-size:13.5px;padding:6px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .langlink:hover{color:var(--ink)}
+  .topbar .brand .right{display:flex;align-items:center;gap:10px}
 </style><script>(function(){var mq=matchMedia("(min-width:1000px)");function a(){var sp=false;try{sp=localStorage.getItem("osa-da-view")==="sp"}catch(e){}document.documentElement.classList.toggle("pc",mq.matches&&!sp);document.documentElement.classList.toggle("wide",mq.matches);}a();mq.addEventListener("change",a);window.__applyView=a;})();</script>
 </head><body>
 
@@ -563,7 +566,7 @@
   <div class="topbar">
     <div class="brand">
       <div class="name serif">治療法を一緒に選ぶための手引き</div>
-      <div class="right"><button type="button" class="viewtoggle" id="viewToggle"></button><div class="step-label" id="stepLabel">ステップ 1 / 5</div></div>
+      <div class="right"><a class="langlink" href="en/" hreflang="en" lang="en">English</a><button type="button" class="viewtoggle" id="viewToggle"></button><div class="step-label" id="stepLabel">ステップ 1 / 5</div></div>
     </div>
     <div class="progress-track" id="progressTrack"></div>
   </div>

@@ -1,0 +1,1282 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><base href="../"><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Choosing Treatment Together: A Guide for Obstructive Sleep Apnea</title>
+<meta name="theme-color" content="#274A61">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2439; --ink-soft:#3A4160; --muted:#636B85; --paper:#F4F6FB; --surface:#FFFFFF; --surface-2:#EEF1F8; --line:#DCE1EE;
+    --accent:#3C6E8F; --accent-deep:#274A61; --accent-soft:#DCEAF0; --gold:#B98A3D; --gold-soft:#F4E9D6;
+    --good:#397153; --good-soft:#DFEEE6; --caution:#985537; --caution-soft:#F3E4DA; --star-off:#99A8CB; --star-on:#B07631;
+    --sq-on:#5085CB;
+    --shadow: 0 1px 2px rgba(30,36,57,0.06), 0 8px 24px rgba(30,36,57,0.08);
+    --radius: 16px; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#EAEDF6; --ink-soft:#C9CFE2; --muted:#9AA1BE; --paper:#12162A; --surface:#1A2036; --surface-2:#212944; --line:#2C3454;
+      --accent:#7FB4D8; --accent-deep:#BFE0F2; --accent-soft:#233245; --gold:#D9A75A; --gold-soft:#3A2E1C;
+      --good:#7FCBA4; --good-soft:#1E3327; --caution:#D99074; --caution-soft:#3A2620; --star-off:#31384F; --star-on:#D9A75A; --sq-on:#7FB4D8;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35); color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#EAEDF6; --ink-soft:#C9CFE2; --muted:#9AA1BE; --paper:#12162A; --surface:#1A2036; --surface-2:#212944; --line:#2C3454;
+    --accent:#7FB4D8; --accent-deep:#BFE0F2; --accent-soft:#233245; --gold:#D9A75A; --gold-soft:#3A2E1C;
+    --good:#7FCBA4; --good-soft:#1E3327; --caution:#D99074; --caution-soft:#3A2620; --star-off:#31384F; --star-on:#D9A75A; --sq-on:#7FB4D8;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35); color-scheme:dark;
+  }
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  h1,h2,h3,.serif{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;}
+  h1,h2,h3{text-wrap:balance;}
+  a{color:var(--accent);}
+  [hidden]{display:none!important}
+
+  .app{max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);}
+  .proto-banner{background:var(--caution-soft);color:var(--caution);font-size:13px;font-weight:700;padding:8px 16px;text-align:center;border-bottom:1px solid var(--line);}
+  .topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding:14px 18px 10px;border-bottom:1px solid var(--line);}
+  .topbar .brand{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;}
+  .topbar .brand .name{font-size:15px;font-weight:700;line-height:1.4;}
+  .topbar .brand .step-label{font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums;padding-top:2px;}
+  .progress-track{display:flex;gap:5px;}
+  .progress-seg{flex:1;height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden;position:relative;}
+  .progress-seg::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.4,0,.2,1);}
+  .progress-seg.done::after{transform:scaleX(1);}
+  .progress-seg.current::after{transform:scaleX(1);background:var(--gold);}
+
+  main{flex:1;padding:20px 18px 24px;}
+  .step{animation:rise .35s ease both;}
+  @media (prefers-reduced-motion: reduce){.step{animation:none;}}
+  @keyframes rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .eyebrow{font-size:13px;font-weight:700;color:var(--accent-deep);display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .step h2{font-size:23px;font-weight:600;margin:0 0 4px;}
+  .step .lede{font-size:16px;color:var(--muted);margin:0 0 18px;line-height:1.75;}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px;}
+  .card h3{font-size:16px;margin:0 0 10px;font-weight:600;}
+  .card h4{font-size:14px;margin:14px 0 6px;color:var(--accent-deep);}
+  .card p{font-size:16px;line-height:1.8;color:var(--ink-soft);margin:0 0 8px;}
+  .card p:last-child{margin-bottom:0;}
+  .note-s{font-size:14.5px!important;color:var(--muted)!important;line-height:1.7!important;}
+
+  .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;}
+  .stat{flex:1 1 120px;background:var(--surface-2);border-radius:12px;padding:10px 12px;}
+  .stat .num{font-family:"Shippori Mincho",serif;font-size:20px;font-weight:700;color:var(--accent-deep);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .stat .lbl{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4;}
+
+  .check-grid{display:flex;flex-direction:column;gap:8px;}
+  .check-item{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;user-select:none;transition:background .15s,border-color .15s;min-height:44px;}
+  .check-item:hover{background:var(--surface-2);}
+  .check-item input{position:absolute;opacity:0;width:1px;height:1px;}
+  .check-box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex:0 0 20px;margin-top:2px;position:relative;background:var(--surface);}
+  .check-item input:checked + .check-box{background:var(--accent);border-color:var(--accent);}
+  .check-item input:checked + .check-box::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:rotate(40deg);}
+  .check-item input:focus-visible + .check-box{outline:2px solid var(--gold);outline-offset:2px;}
+  .check-text{font-size:16px;line-height:1.6;}
+  .check-item.checked{border-color:var(--accent);background:var(--accent-soft);}
+  .subhead{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px;}
+  .subhead:first-child{margin-top:0;}
+
+  .self-list{display:flex;flex-direction:column;gap:10px;}
+  .self-item{background:var(--surface-2);border-radius:12px;padding:10px 12px;}
+  .self-item b{display:block;font-size:14.5px;color:var(--accent-deep);margin-bottom:2px;}
+  .self-item span{font-size:14px;line-height:1.7;color:var(--ink-soft);}
+
+  .bmi-box{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
+  .bmi-field{display:flex;flex-direction:column;gap:4px;flex:1 1 100px;}
+  .bmi-field label{font-size:13px;color:var(--muted);}
+  .bmi-field input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit;}
+  .bmi-field input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  .bmi-result{flex:1 1 160px;background:var(--accent-soft);border-radius:10px;padding:9px 12px;font-size:14px;color:var(--accent-deep);font-weight:700;min-height:44px;display:flex;align-items:center;font-variant-numeric:tabular-nums;line-height:1.5;}
+
+  .group-label{font-size:13px;font-weight:700;color:var(--gold);margin:22px 0 10px;display:flex;align-items:center;gap:8px;}
+  .group-label::after{content:"";flex:1;height:1px;background:var(--line);}
+  .tx-card{border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;}
+  .tx-card.sub{margin-left:14px;}
+  .tx-head{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface-2);}
+  .tx-icon{width:38px;height:38px;flex:0 0 38px;color:var(--accent-deep);}
+  .tx-icon svg{width:100%;height:100%;display:block;}
+  .tx-title{font-size:16px;font-weight:700;}
+  .tx-tag{font-size:13px;color:var(--muted);margin-top:1px;}
+  .tx-body{padding:14px 16px;}
+  .tx-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.75;margin-bottom:9px;align-items:baseline;}
+  .tx-row:last-child{margin-bottom:0;}
+  .tx-row .k{color:var(--muted);font-weight:700;font-size:14px;}
+  .tx-row .v{color:var(--ink-soft);}
+  .tx-row .v ul{margin:4px 0 0;padding-left:1.2em;}
+  .tx-row.good .v{color:var(--good);}
+  .tx-row.caution .v{color:var(--caution);}
+
+  details.flow{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;}
+  details.flow summary, details.faq summary{cursor:pointer;font-size:15.5px;font-weight:700;color:var(--accent-deep);list-style:none;min-height:28px;}
+  details.flow summary::-webkit-details-marker, details.faq summary::-webkit-details-marker{display:none;}
+  details.flow summary::before, details.faq summary::before{content:"▸ ";color:var(--gold);}
+  details.flow[open] summary::before, details.faq[open] summary::before{content:"▾ ";}
+  .flow-list{display:flex;flex-direction:column;margin-top:10px;}
+  .flow-stage{display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;position:relative;}
+  .flow-stage:not(:last-child)::before{content:"";position:absolute;left:11px;top:22px;bottom:-2px;width:2px;background:var(--line);}
+  .flow-num{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+  .flow-text{font-size:14px;line-height:1.65;color:var(--ink-soft);padding-top:2px;}
+  .flow-caveat{font-size:13px;color:var(--muted);margin-top:6px;}
+
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.wt{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;}
+  table.wt th, table.wt td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:left;}
+  table.wt thead th{background:var(--gold-soft);color:var(--ink);font-weight:700;}
+  table.wt tbody th{color:var(--muted);font-weight:700;white-space:nowrap;}
+  @media(max-width:600px){
+    .stack thead{display:none}
+    .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+    .stack th, .stack td{display:flow-root;border:0!important;padding:3px 0!important}
+    .stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--gold)}
+    .stack tbody th{font-size:14px;color:var(--accent-deep)}
+  }
+
+  table.cert{border-collapse:collapse;font-size:14.5px;min-width:560px;width:100%;}
+  table.cert th, table.cert td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:center;}
+  table.cert thead th{font-size:14px;line-height:1.35;color:var(--ink);font-weight:700;vertical-align:bottom;}
+  table.cert tbody th{text-align:left;font-weight:500;color:var(--ink-soft);white-space:nowrap;position:sticky;left:0;background:var(--surface);}
+  table.cert tbody tr:nth-child(odd) td, table.cert tbody tr:nth-child(odd) th{background:var(--surface-2);}
+  .sq{display:inline-flex;gap:2px;}
+  .sq i{width:9px;height:9px;border:1px solid var(--sq-on);border-radius:2px;display:block;}
+  .sq i.on{background:var(--sq-on);}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink-soft);margin:12px 0 4px;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+
+  .cost-list{display:flex;flex-direction:column;}
+  .cost-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .cost-item:last-child{border-bottom:none;}
+  .cost-name{font-size:14px;font-weight:700;}
+  .cost-amt{font-size:14px;font-weight:700;color:var(--accent-deep);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .cost-sub{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.6;}
+
+  .reassure{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:16.5px;line-height:1.8;color:var(--accent-deep);}
+  .reassure .ic{flex:0 0 24px;width:24px;height:24px;margin-top:2px}
+  .reassure .ic svg{width:100%;height:100%;display:block;}
+
+  .compare-item{padding:10px 0;border-bottom:1px solid var(--line);}
+  .compare-item:last-child{border-bottom:none;padding-bottom:0;}
+  .compare-name{font-size:13.5px;font-weight:700;color:var(--accent-deep);margin-bottom:3px;}
+  .compare-text{font-size:14px;line-height:1.75;color:var(--ink-soft);}
+  .compare-text.caution{color:var(--caution);}
+
+  details.faq{border-bottom:1px solid var(--line);padding:10px 0;}
+  details.faq:last-child{border-bottom:none;}
+  details.faq p{margin:8px 0 0!important;}
+  .faq-group{font-size:14.5px;font-weight:700;color:var(--gold);margin:14px 0 2px;}
+  .faq-group:first-of-type{margin-top:0;}
+
+  .rate-list{display:flex;flex-direction:column;gap:14px;}
+  .rate-item{padding-bottom:12px;border-bottom:1px solid var(--line);}
+  .rate-item:last-child{border-bottom:none;padding-bottom:0;}
+  .rate-label{font-size:16px;margin-bottom:6px;line-height:1.5;}
+  .stars{display:flex;gap:2px;flex-wrap:wrap;}
+  .star-btn{width:44px;height:44px;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .star-btn svg{width:28px;height:28px;fill:#fff;stroke:var(--star-off);stroke-width:1.6;stroke-linejoin:round;transition:fill .12s;}
+  .star-btn.on svg{fill:var(--star-on);stroke:var(--star-on);}
+  .star-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;}
+  .rate-scale-caption{display:flex;justify-content:space-between;width:264px;max-width:100%;font-size:14px;font-weight:700;color:var(--ink-soft);margin:4px 0 10px;}
+  .ratecard .field-label{margin-top:16px}
+  .rate-scale-caption{flex-wrap:wrap;row-gap:6px;width:300px;font-size:15px}
+  .rate-arrow{max-width:264px}
+  .ratecard .rate-label{font-size:18px;line-height:1.5;color:var(--ink)}
+  .ratecard>h3{font-size:19px;line-height:1.5}
+  .rate-arrow{flex:0 0 100%;position:relative;height:8px;margin:0 10px 0 4px;border-radius:4px;background:linear-gradient(90deg,var(--star-off),var(--star-on))}
+  .rate-arrow::after{content:"";position:absolute;right:-12px;top:50%;transform:translateY(-50%);border-left:14px solid var(--star-on);border-top:9px solid transparent;border-bottom:9px solid transparent}
+
+  textarea.note{width:100%;min-height:76px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:16px;padding:10px 12px;resize:vertical;line-height:1.6;}
+  textarea.note:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  .field-label{font-size:13.5px;font-weight:700;color:var(--ink-soft);margin:12px 0 6px;display:block;}
+
+  .summary-block{margin-bottom:14px;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .pill{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);}
+  .pill.top{background:var(--gold-soft);color:var(--gold);border-color:transparent;font-weight:700;}
+  .empty-note{font-size:13.5px;color:var(--muted);}
+  .match-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px;}
+  .match-row:last-child{border-bottom:none;padding-bottom:0;}
+  .match-head{display:flex;align-items:center;gap:8px;}
+  .match-icon{width:22px;height:22px;flex:0 0 22px;color:var(--accent-deep);}
+  .match-icon svg{width:100%;height:100%;}
+  .match-name{font-size:15px;font-weight:700;}
+  .match-concern .pill{background:var(--caution-soft);color:var(--caution);border-color:transparent;}
+
+  .save-state{font-size:14px;margin-top:14px;padding:10px 12px;border-radius:10px;}
+  .save-state.ok{background:var(--good-soft);color:var(--good);}
+  .save-state.err{background:var(--caution-soft);color:var(--caution);}
+  .save-state.idle{background:var(--surface-2);color:var(--muted);}
+  details.recent{margin-top:18px;font-size:13px;color:var(--muted);}
+  details.recent summary{cursor:pointer;font-weight:700;color:var(--accent-deep);}
+  details.recent ul{margin:8px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px;}
+  details.recent li{display:flex;justify-content:space-between;gap:10px;}
+
+  footer.disclaimer{max-width:640px;margin:0 auto;padding:18px 18px 28px;font-size:13px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);}
+  footer.disclaimer summary{cursor:pointer;font-weight:700;color:var(--ink-soft);margin-bottom:6px;}
+  footer.disclaimer ol{padding-left:1.4em;margin:6px 0;word-break:break-word;}
+
+  .bottomnav{position:sticky;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;max-width:640px;margin:0 auto;width:100%;}
+  .btn{flex:1;padding:13px 16px;border-radius:12px;border:none;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;min-height:48px;}
+  .btn:active{transform:scale(.98);}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .btn-primary{background:var(--accent-deep);color:var(--paper);}
+  .btn-secondary{background:var(--surface-2);color:var(--ink-soft);}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;}
+
+  /* ===== colour: 冊子のSTEPタブ色 ===== */
+  main[data-step="1"]{--sc:#885E2D;--sc-soft:#F3E8D7;}
+  main[data-step="2"]{--sc:#267268;--sc-soft:#D9EFEB;}
+  main[data-step="3"]{--sc:#82610B;--sc-soft:#F8EBC4;}
+  main[data-step="4"]{--sc:#A8465F;--sc-soft:#F6DDE2;}
+  main[data-step="5"]{--sc:#466993;--sc-soft:#DCE5F1;}
+  :root[data-theme="dark"] main{--sc-soft:#2A2F45;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) main{--sc-soft:#2A2F45;}}
+  .progress-seg:nth-child(1)::after{background:#C9A06A}
+  .progress-seg:nth-child(2)::after{background:#5FB3A6}
+  .progress-seg:nth-child(3)::after{background:#E0B83A}
+  .progress-seg:nth-child(4)::after{background:#DB8AA0}
+  .progress-seg:nth-child(5)::after{background:#7C9CC6}
+  .progress-seg.current{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--muted);}
+  .eyebrow{display:inline-flex;background:var(--sc-soft);color:var(--sc);padding:4px 12px;border-radius:999px;}
+  .eyebrow .dot{background:var(--sc);}
+  .step h2{border-bottom:3px solid var(--sc-soft);padding-bottom:6px;margin-bottom:10px;}
+  .card h3{color:var(--sc);}
+  .reassure{background:var(--sc-soft);color:var(--ink);}
+  .reassure .ic{color:var(--sc);}
+  .btn-primary{background:var(--accent-deep);}
+  .hero{background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:12px;margin:0 0 16px;display:flex;justify-content:center;box-shadow:var(--shadow);}
+  .hero img{max-height:190px;width:auto;max-width:100%;display:block;}
+  .hero img[src$="airway.webp"]{max-height:none;width:100%;max-width:760px;height:auto}
+  .ill{background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .ill img{display:block;max-width:100%;max-height:100%;}
+
+  /* treatment colours */
+  .tx-card{border-top:5px solid var(--tc);}
+  .tx-head{background:color-mix(in srgb, var(--tc) 14%, var(--surface));}
+  .tx-head .ill{width:96px;height:72px;flex:0 0 96px;border:1px solid color-mix(in srgb, var(--tc) 30%, transparent);}
+  .tx-title{color:var(--ink);}
+  .tx-tag{display:inline-block;background:var(--tc);color:#fff;border-radius:999px;padding:1px 9px;margin-top:4px;font-weight:700;font-size:12.5px;}
+  .compare-name{color:var(--tc,var(--accent-deep));}
+  .compare-name::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tc);margin-right:6px;vertical-align:0;}
+  table.cert thead .ill{width:52px;height:40px;margin:0 auto 4px;}
+  table.cert thead th{border-bottom:4px solid var(--tc,transparent);}
+  .faq-group{color:var(--tc,var(--gold));}
+
+  /* severity select */
+  .seg{display:flex;flex-wrap:wrap;gap:8px;}
+  .seg button{flex:1 1 90px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;}
+  .seg button.on{border-color:var(--sc);background:var(--sc-soft);color:var(--sc);}
+  .seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+  /* ranking */
+  .prio{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;}
+  .prio-item{display:flex;align-items:center;gap:10px;font-size:14.5px;}
+  .prio-num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--sc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .prio-item .stars-s{color:var(--star-on);letter-spacing:1px;white-space:nowrap;margin-left:auto;}
+  .rank-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+  .rank{border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:12px;background:var(--surface);}
+  .rank-top{display:grid;grid-template-columns:auto 72px minmax(0,1fr) auto;gap:10px;align-items:center;}
+  .rank-no{font-family:"Shippori Mincho",serif;font-size:26px;font-weight:700;color:var(--tc);width:34px;text-align:center;}
+  .rank .ill{width:72px;height:54px;}
+  .rank-name{font-size:15px;font-weight:700;line-height:1.4;}
+  .rank-score{font-size:20px;font-weight:700;color:var(--tc);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;}
+  .rank-score small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;}
+  .rank-bar{height:10px;border-radius:6px;background:var(--surface-2);margin:10px 0 6px;overflow:hidden;}
+  .rank-bar i{display:block;height:100%;background:var(--tc);border-radius:6px;transition:width .5s;}
+  .rank-why{font-size:13.5px;line-height:1.7;color:var(--ink-soft);}
+  .rank-why b{color:var(--good);}
+  .rank-why .minus{color:var(--caution);}
+  .flag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--caution);background:var(--caution-soft);border-radius:8px;padding:2px 8px;margin-top:6px;}
+  .rank.dim{opacity:.72;}
+  details.calc{margin-top:12px;font-size:13.5px;color:var(--ink-soft);}
+  details.calc summary{cursor:pointer;font-weight:700;color:var(--sc);}
+
+  /* ===== 冊子の表紙の世界観：生成りの紙・白いページ・水彩・丸ゴシック ===== */
+  :root{
+    --ink:#2E3557; --ink-soft:#3F445F; --muted:#6A6358; --paper:#F6EEE6; --surface:#FFFFFF; --surface-2:#F8F2EA; --line:#EADFD3;
+    --accent:#2E7066; --accent-deep:#246057; --accent-soft:#DFF1EC; --gold:#7D623D; --gold-soft:#F5EBDC;
+    --teal-line:#7CC6B8; --pink-line:#F2B3C4;
+    --shadow:0 1px 2px rgba(120,95,60,.06),0 10px 26px rgba(120,95,60,.09);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F1ECE4; --ink-soft:#D8D1C6; --muted:#ABA293; --paper:#1F1C19; --surface:#2A2622; --surface-2:#332E29; --line:#433C35;
+      --accent:#7ACBBE; --accent-deep:#A6E0D6; --accent-soft:#233A36; --gold:#D8B27A; --gold-soft:#3A3024;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F1ECE4; --ink-soft:#D8D1C6; --muted:#ABA293; --paper:#1F1C19; --surface:#2A2622; --surface-2:#332E29; --line:#433C35;
+    --accent:#7ACBBE; --accent-deep:#A6E0D6; --accent-soft:#233A36; --gold:#D8B27A; --gold-soft:#3A3024;
+  }
+  body, h1, h2, h3, .serif, .stat .num, .rank-no{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;}
+  h1,h2,h3{font-weight:700;}
+  .app{background:transparent;}
+  .topbar{background:var(--surface);border-bottom:none;position:sticky;}
+  .topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--teal-line) 0 50%,var(--pink-line) 50% 100%);}
+  .topbar .brand .name{color:var(--gold);}
+  .proto-banner{background:var(--gold-soft);color:var(--gold);}
+  .btn-primary{background:var(--accent-deep);color:#fff;}
+  :root[data-theme="dark"] .btn-primary{color:#1F1C19}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-primary{color:#1F1C19}}
+  .bottomnav{background:var(--surface);}
+  .hills{height:clamp(60px,14vw,110px);background:url(img/c_hill.webp) center bottom/cover no-repeat;margin-top:10px;}
+  /* 表紙 */
+  .cover{background:#fff;color:#2E3557;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative;}
+  .cover-top{position:relative;padding:34px 26px 18px;}
+  .cover .en{font-size:14px;color:#3A756A;font-weight:700;margin:0 0 10px;letter-spacing:.01em}
+  .cover h1{font-size:clamp(26px,6.4vw,38px);line-height:1.25;color:#7D623D;margin:0 0 10px;}
+  .cover .sub{font-size:clamp(18px,4.4vw,24px);color:#3A756A;font-weight:700;margin:0 0 18px;}
+  .cover .lead{font-size:16px;line-height:1.9;margin:0;}
+  .cover-art{display:block;width:100%;height:auto;}
+  .cover-note{font-size:13px;line-height:1.7;color:#5B6078;padding:12px 22px 18px;background:#fff;}
+  .howto{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  .howto li{display:flex;align-items:center;gap:12px;font-size:16px;padding:10px 12px;border-radius:12px;background:var(--surface-2);}
+  .howto b{flex:0 0 auto;font-size:13px;color:#fff;border-radius:999px;padding:3px 10px;}
+  body{word-break:auto-phrase;line-break:strict;text-wrap:pretty;}
+  h1,h2,h3,h4,summary,.tx-title,.rank-name,.res b{text-wrap:balance;}
+  table.wt{table-layout:fixed}
+  table.wt thead th{white-space:nowrap;line-height:1.45;vertical-align:bottom}
+  table.wt thead th:first-child, table.wt tbody th{width:24%;white-space:normal}
+  table.cert thead th{white-space:nowrap}
+
+  /* ===== 画面の広さに合わせたレイアウト ===== */
+  .step h2{font-size:clamp(22px,2.4vw,28px)}
+  .lede{max-width:none}
+  table.wt tbody th{width:auto}
+  @media(max-width:600px){ table.wt thead th:first-child, table.wt tbody th{width:auto} .stack tbody th{white-space:normal} }
+  /* PC版（html.pc） */
+    html.pc .app,html.pc .bottomnav,html.pc footer.disclaimer{max-width:1180px}
+    html.pc main{padding:24px 28px 28px}
+    html.pc .topbar{padding:14px 28px 10px}
+    html.pc .bottomnav{padding-left:28px;padding-right:28px}
+    html.pc .bottomnav .btn{flex:0 0 220px}
+    html.pc .bottomnav{justify-content:space-between}
+    html.pc .step>div{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+    html.pc .step>div>*{margin:0!important}
+    html.pc .step>div>.eyebrow{align-self:flex-start}
+    html.pc .step>div>.eyebrow,html.pc .step>div>h2,html.pc .step>div>.lede,html.pc .step>div>.reassure,html.pc .step>div>.hero,html.pc .step>div>.group-label,html.pc .step>div>.wide,html.pc .step>div>.cover{grid-column:1/-1}
+    html.pc .step>div>.lede{margin-top:-8px!important}
+    html.pc .hero img{max-height:150px}
+    html.pc .hero img[src$="airway.webp"]{max-height:none}
+    html.pc .tx-card.sub{margin-left:0}
+    html.pc .self-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    html.pc .rank-list{display:flex;flex-direction:column;gap:12px}
+    html.pc .faq-cols{display:block}
+    html.pc .faq-cols .faq-group:first-of-type{margin-top:14px}
+    html.pc table.cert{min-width:0}
+    html.pc .cover{display:block}
+    html.pc .cover-art{display:none}
+    html.pc .cover-top{background:#fff url(img/c_wide.webp) right bottom/cover no-repeat;aspect-ratio:2200/891;min-height:400px;padding:60px 64px 40px}
+    html.pc .cover-top>*{position:relative;z-index:1;text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 3px #fff}
+    html.pc .cover-top br{display:none}
+    html.pc .ratecard{max-width:820px;width:100%;align-self:center}
+    html.pc .rate-scale-caption{margin-left:436px}
+    html.pc .rate-item{display:grid;grid-template-columns:420px auto;justify-content:start;align-items:center;column-gap:16px;padding-top:6px;padding-bottom:6px}
+    html.pc .rate-label{margin:0}
+    html.pc .cover-top{background-position:40% bottom;min-height:360px}
+    html.pc .howcard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:28px;align-items:center}
+    html.pc .howcard>h3,html.pc .howcard>p{grid-column:1/-1}
+    html.pc .howcard>.howto{grid-column:1;margin:0}
+    html.pc .howcard>.hero{grid-column:2;margin:0!important}
+    html.pc .cover h1{font-size:clamp(30px,3vw,42px);white-space:nowrap}
+    html.pc .cover .sub{font-size:26px;white-space:nowrap}
+    html.pc .cover .lead{font-size:17px;white-space:nowrap;text-shadow:0 0 6px #fff,0 0 6px #fff}
+    html.pc .seg button{flex:0 1 160px}
+  
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
+  .res{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:14px;padding:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+  .res:hover{border-color:var(--accent)}
+  .res img{width:96px;height:96px;flex:0 0 96px;background:#fff;border-radius:8px;padding:4px}
+  .res b{display:block;font-size:15px;color:var(--accent-deep);margin-bottom:2px}
+  .res span{font-size:13px;color:var(--muted);line-height:1.5}
+
+  /* ===== PC版（横長） / スマホ版の切り替え ===== */
+  .pc-only{display:none!important}
+  .sidenav{display:none}
+  /* PC版（html.pc） */
+    html.pc .pc-only{display:block!important}
+    html.pc table.pc-only{display:table!important}
+    html.pc .md.pc-only{display:grid!important}
+    html.pc .selfcard{display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:24px;align-items:start}
+    html.pc .selfcard>h3,html.pc .selfcard>p{grid-column:1}
+    html.pc .selfcard>.hero{grid-column:2;grid-row:1/span 2;margin:0;box-shadow:none;padding:6px}
+    html.pc .selfcard>.hero img{max-height:120px}
+    html.pc .selfcard>.self-list{grid-column:1/-1;margin-top:12px}
+    html.pc .bmi-box{max-width:820px}
+    html.pc .sp-only{display:none!important}
+    html.pc br.sp{display:none}
+    html.pc .app{max-width:1400px;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:8px}
+    html.pc .proto-banner,html.pc .topbar{grid-column:1/-1}
+    html.pc .topbar .progress-track{display:none}
+    html.pc .topbar .brand{margin-bottom:0}
+    html.pc main{grid-column:2;grid-row:3}
+    html.pc .bottomnav{grid-column:1/-1;grid-row:4}
+    html.pc .sidenav{display:flex;flex-direction:column;gap:6px;grid-column:1;grid-row:3;position:sticky;top:76px;align-self:start;padding:24px 0 24px 24px}
+    html.pc .sidenav button{white-space:nowrap;display:flex;align-items:center;gap:10px;text-align:left;border:none;background:none;font:inherit;font-size:15px;color:var(--ink-soft);padding:10px 12px;border-radius:12px;cursor:pointer;min-height:44px}
+    html.pc .sidenav button i{flex:0 0 12px;height:12px;border-radius:50%;background:var(--c);opacity:.45}
+    html.pc .sidenav button.on{background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font-weight:700}
+    html.pc .sidenav button.on i{opacity:1}
+    html.pc .sidenav button:focus-visible{outline:2px solid var(--accent)}
+    html.pc .bottomnav{max-width:none;padding-left:282px}
+    html.pc footer.disclaimer{max-width:1400px;padding-left:282px}
+    html.pc .hills{max-width:1400px;margin-left:auto;margin-right:auto}
+    /* 治療法：一覧＋詳細 */
+    html.pc .app{align-content:start}
+    html.pc .res{flex-direction:column;text-align:center;justify-content:flex-start}
+    html.pc .res img{width:120px;height:120px;flex:0 0 auto}
+    html.pc .md{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+    html.pc .md-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
+    html.pc .md-list .grp{font-size:13px;font-weight:700;color:var(--gold);margin:8px 4px 0}
+    html.pc .md-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-left:6px solid var(--tc);background:var(--surface);border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;text-align:left;color:var(--ink);min-height:60px}
+    html.pc .md-item .ill{width:64px;height:46px;flex:0 0 64px}
+    html.pc .md-item b{display:block;font-size:14.5px;line-height:1.35}
+    html.pc .md-item small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+    html.pc .md-item.on{background:color-mix(in srgb,var(--tc) 12%,var(--surface));box-shadow:var(--shadow)}
+    html.pc .md-item:focus-visible{outline:2px solid var(--accent)}
+    html.pc .tx-wide{margin:0}
+    html.pc .tx-wide .tx-head .ill{width:140px;height:100px;flex:0 0 140px}
+    html.pc .tx-wide .tx-title{font-size:20px}
+    html.pc .tx-wide .tx-body{display:flex;flex-direction:column;gap:6px;padding:18px 22px}
+    html.pc .tx-wide .tx-row{grid-template-columns:64px minmax(0,1fr)}
+    html.pc .tx-wide details.flow{grid-column:1/-1}
+    html.pc .tx-wide .flow-list{flex-direction:row;gap:10px}
+    html.pc .tx-wide .flow-stage{flex:1 1 0;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:10px}
+    html.pc .tx-wide .flow-stage::before{display:none}
+    /* 比較表 */
+    html.pc table.ov th,html.pc table.ov td{padding:10px 8px}
+    html.pc table.ov tbody th{white-space:nowrap}
+    html.pc table.ov tbody th span{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--tc)}
+    html.pc table.ov td small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
+    html.pc table.wt thead th{white-space:nowrap}
+  
+  /* 表示切り替えボタン（画面が広いときだけ出す） */
+  .viewtoggle{display:none}
+  html.wide .viewtoggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font:inherit;font-size:13.5px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:36px}
+  html.wide .viewtoggle:hover{border-color:var(--accent);color:var(--ink)}
+  html.wide .viewtoggle:focus-visible{outline:2px solid var(--accent)}
+  html.wide .topbar .brand .right{display:flex;align-items:center;gap:14px}
+  .print-only{display:none}
+  @media print{
+    .proto-banner,.topbar,.bottomnav,footer.disclaimer,.hero,.no-print,details.calc{display:none!important}
+    body,.app{background:#fff}
+    .card,.rank{box-shadow:none;break-inside:avoid}
+    .print-only{display:block}
+    .app{min-height:0!important;display:block!important;max-width:none!important}
+    main{padding:0 4px!important}
+    .sidenav,.hills{display:none!important}
+    .step>div{display:flex!important;flex-direction:column}
+    .memo-card{order:99}
+  }
+  @media(max-width:420px){.rank-top{grid-template-columns:auto 56px minmax(0,1fr);}.rank .ill{width:56px;height:44px}.rank-score{grid-column:1/-1;text-align:left}.rank-score small{display:inline;margin-left:6px}}
+
+  /* ===== 文字の基準（2026-12-06 見直し）：本文16/17px・補足15px・ラベル14px以上、文章は1行約42字まで ===== */
+  .proto-banner,.topbar .brand .step-label,.eyebrow,.subhead,.stat .lbl,.bmi-field label,.flow-caveat,.cost-sub,.pill,.res span,.cover-note,.howto b{font-size:14px}
+  .tx-tag,.flag,.stack td::before,.md-item small,.flow-num{font-size:14px}
+  .rank-score small{font-size:13px}
+  .field-label{font-size:15px;color:var(--ink)}
+  .empty-note,.rank-why,details.calc,.compare-text,.compare-name,.flow-text,.self-item span,.card h4{font-size:15px}
+  .self-item b{font-size:16px}
+  .note-s{font-size:16px!important;color:var(--ink-soft)!important}
+  .legend{font-size:15.5px}
+  footer.disclaimer{font-size:14px}
+  .card h3{font-size:18px}
+  /* 治療色を文字に使う所は濃くしてコントラストを確保 */
+  .tx-tag{background:color-mix(in srgb,var(--tc) 62%,#000)}
+  .faq-group{color:var(--ink)}
+  .faq-group::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tc,var(--gold));margin-right:8px}
+  .compare-name{color:var(--ink)}
+  .rank-no{color:color-mix(in srgb,var(--tc) 70%,#000)}
+  .rank.dim{opacity:1;background:var(--surface-2)}
+  .prio{max-width:560px}
+  .prio-item{font-size:16px}
+  .prio-item .stars-s{font-size:17px}
+  .rank-name{font-size:17px}
+  html.pc .tx-wide .tx-row{font-size:16px}
+  html.pc .tx-wide .tx-row .k{font-size:14.5px}
+  /* PC：本文を一段大きく、文章の行長を制限 */
+  html.pc .step h2{font-size:30px}
+  html.pc .card h3{font-size:20px}
+  html.pc .card p,html.pc .step .lede,html.pc .reassure,html.pc .check-text,html.pc details.faq p,html.pc .tx-row,html.pc .howto li{font-size:17px}
+  html.pc details.flow summary,html.pc details.faq summary{font-size:16.5px}
+  html.pc table.wt{font-size:16px}
+  html.pc table.cert{font-size:16px}
+  html.pc table.cert thead th{font-size:15.5px}
+  html.pc table.ov td small{font-size:14.5px}
+  html.pc .note-s{font-size:17px!important}
+  html.pc .legend{font-size:16px}
+  html.pc .rank-why{font-size:16px}
+
+  :root[data-theme="dark"] main[data-step="1"]{--sc:#D9B27A}:root[data-theme="dark"] main[data-step="2"]{--sc:#6FC7B8}:root[data-theme="dark"] main[data-step="3"]{--sc:#E0C060}:root[data-theme="dark"] main[data-step="4"]{--sc:#E89AAE}:root[data-theme="dark"] main[data-step="5"]{--sc:#9DB8DE}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) main[data-step="1"]{--sc:#D9B27A}:root:not([data-theme="light"]) main[data-step="2"]{--sc:#6FC7B8}:root:not([data-theme="light"]) main[data-step="3"]{--sc:#E0C060}:root:not([data-theme="light"]) main[data-step="4"]{--sc:#E89AAE}:root:not([data-theme="light"]) main[data-step="5"]{--sc:#9DB8DE}}
+  .phr{word-break:keep-all;overflow-wrap:anywhere}
+  br.sb{display:none}
+  html.pc br.sb{display:none}
+  html.pc main p,html.pc main li,html.pc .reassure{text-wrap:wrap}
+  html.pc .card p.phr{max-width:none}
+  .txlink{all:unset;cursor:pointer;display:inline-flex;flex-direction:inherit;align-items:center;gap:inherit;color:inherit;font:inherit;border-radius:8px}
+  table.cert thead .txlink{flex-direction:column;gap:4px}
+  .txlink u{text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--tc,currentColor) 70%,transparent);text-underline-offset:4px;text-decoration-thickness:2px}
+  .txlink:hover u{text-decoration-style:solid}
+  .txlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .back3{position:fixed;right:16px;bottom:88px;z-index:30;border:none;border-radius:999px;background:var(--accent-deep);color:#fff;font:inherit;font-size:15px;font-weight:700;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+  .back3[hidden]{display:none}
+  @media print{.back3{display:none!important}}
+  /* 確信度の表：記号を大きく、セルの濃さでも確かさを示す */
+  .sq{gap:3px}
+  .sq i{width:12px;height:12px;border-width:1.5px}
+  html.pc .sq i{width:14px;height:14px}
+  table.cert{table-layout:fixed;width:auto;min-width:0}
+  table.cert thead th:first-child{width:11em}
+  table.cert thead th:not(:first-child){width:80px}
+  html.pc table.cert{width:100%}
+  html.pc table.cert thead th:first-child{width:12.5em}
+  html.pc table.cert thead th:not(:first-child){width:auto}
+  .cert-legend .sq{flex:0 0 auto}
+  .cert-legend b{white-space:nowrap}
+  table.cert thead th br.sp{display:inline}
+  table.cert td{padding:9px 6px}
+  table.cert td.lv4,.cert-legend>.lv4 .sq{background:color-mix(in srgb,var(--sq-on) 34%,var(--surface))!important}
+  table.cert td.lv3,.cert-legend>.lv3 .sq{background:color-mix(in srgb,var(--sq-on) 22%,var(--surface))!important}
+  table.cert td.lv2,.cert-legend>.lv2 .sq{background:color-mix(in srgb,var(--sq-on) 12%,var(--surface))!important}
+  table.cert td.lv1,.cert-legend>.lv1 .sq{background:color-mix(in srgb,var(--sq-on) 5%,var(--surface))!important}
+  table.cert td.lv0,.cert-legend>.lv0 .sq{background:var(--surface)!important}
+  table.cert td{border-left:2px solid var(--surface)}
+  .cert-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .cert-legend .sq{padding:5px 7px;border-radius:6px}
+  .cert-legend b{font-size:15px;color:var(--ink)}
+  @media(max-width:999px){.cert-legend b{flex:0 0 100%}}
+  .cert-legend>span{gap:8px;color:var(--ink);white-space:nowrap}
+  html.pc .cert-legend{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));align-items:center;gap:8px 10px}
+  html.pc .cert-legend>span{flex-direction:column;gap:6px;font-size:15px;text-align:center}
+  .cert-notes{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:16px;color:var(--ink-soft);line-height:1.7}
+  html.pc .cert-notes{font-size:17px}
+  .langlink{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-size:13.5px;padding:6px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .langlink:hover{color:var(--ink)}
+  .topbar .brand .right{display:flex;align-items:center;gap:10px}
+  table.cert thead th,table.cert tbody th,table.wt th,table.wt td{white-space:normal!important;overflow-wrap:break-word}
+  table.cert thead th:first-child{width:13em}
+  html.pc table.cert thead th:first-child{width:15em}
+  table.cert thead th:not(:first-child){width:96px}
+  html.pc table.cert thead th:not(:first-child){width:auto}
+  table.ov th .txlink{display:inline}
+</style><script>(function(){var mq=matchMedia("(min-width:1000px)");function a(){var sp=false;try{sp=localStorage.getItem("osa-da-view")==="sp"}catch(e){}document.documentElement.classList.toggle("pc",mq.matches&&!sp);document.documentElement.classList.toggle("wide",mq.matches);}a();mq.addEventListener("change",a);window.__applyView=a;})();</script>
+</head><body>
+
+<div class="app">
+  <div class="proto-banner">Research prototype. What you enter is saved only on this device and is never sent anywhere.</div>
+  <div class="topbar">
+    <div class="brand">
+      <div class="name serif">Choosing Treatment Together</div>
+      <div class="right"><a class="langlink" href="./" hreflang="ja" lang="ja">日本語</a><button type="button" class="viewtoggle" id="viewToggle"></button><div class="step-label" id="stepLabel">Step 1 / 5</div></div>
+    </div>
+    <div class="progress-track" id="progressTrack"></div>
+  </div>
+  <nav class="sidenav" id="sideNav" aria-label="Steps"></nav>
+  <main id="main"></main>
+  <div class="bottomnav">
+    <button class="btn btn-secondary" id="btnBack">Back</button>
+    <button class="btn btn-primary" id="btnNext">Next</button>
+  </div>
+</div>
+
+<div class="hills" aria-hidden="true"></div>
+<footer class="disclaimer">
+  <p>* The information here is a guide for choosing treatment together with your healthcare team. It does not replace advice from your healthcare team.</p>
+  <p>Other treatments: For obstructive sleep apnea there are also surgical treatments that widen the airway with the aim of a cure, such as ear, nose and throat (ENT) surgery and maxillofacial surgery. If you want to know more about these or other treatments you have seen online, please ask your healthcare team.</p>
+  <details class="about">
+    <summary>About this decision aid / References</summary>
+    <p>Source: “Choosing Treatment Together: A Guide (Obstructive Sleep Apnea)”, revised edition (November 2026, in Japanese)<br>
+    Developed by: Y. Aoki (Graduate School of Nursing Science, St. Luke’s International University) / Y. Fujino (Sleep Medical Center, Ehime University Hospital)<br>
+    Medical review: Y. Oka (Sleep Medical Center, Ehime University Hospital) / T. Kasai (Cardiovascular Biology and Medicine, Juntendo University Graduate School of Medicine) / Y. Takaesu (Neuropsychiatry, Graduate School of Medicine, University of the Ryukyus) / H. Nakayama (Sleep Medicine, Tokyo Medical University) / K. Mishima (Neuropsychiatry, Akita University Graduate School of Medicine)<br>
+    Based on the 2023 JCS guideline on sleep-disordered breathing in cardiovascular disease, the Clinical Practice Guideline for Sleep Apnea Syndrome (SAS) 2020, and the Optimal Use Promotion Guideline for tirzepatide (obstructive sleep apnea). Developed with a research grant from the Japan Academy of Nursing Science and JSPS KAKENHI (23H03201). No funding was received from any company.©2025 Y Aoki, Y Fujino</p>
+    <ol>
+      <li>Japanese Circulation Society. 2023 Guideline on the Diagnosis and Treatment of Sleep-Disordered Breathing in Cardiovascular Disease (in Japanese).</li>
+      <li>Clinical Practice Guideline for Sleep Apnea Syndrome (SAS) 2020 (in Japanese).</li>
+      <li>Ministry of Health, Labour and Welfare. Optimal Use Promotion Guideline: tirzepatide (Zepbound subcutaneous injection), obstructive sleep apnea. May 2026 (in Japanese).</li>
+      <li>Ramar K, et al. J Clin Sleep Med. 11, 773-827, 2015.</li>
+      <li>Carneiro-Barrera A, et al. Obes Rev. 20, 750-62, 2019.</li>
+      <li>Working group on requirements for hypoglossal nerve stimulation devices. Report. 2019 (in Japanese).</li>
+      <li>Strollo PJ Jr, et al. N Engl J Med. 370, 139-49, 2014.</li>
+      <li>Durbin S, et al. Coverage guidance: hypoglossal nerve stimulation for obstructive sleep apnea. Oregon HERC, 2026.</li>
+      <li>Ministry of Health, Labour and Welfare. Notes on the 2026 revision of medical fee calculation. K656-2 laparoscopic sleeve gastrectomy (in Japanese).</li>
+      <li>Saiki A, et al. Ann Gastroenterol Surg. 3, 638-47, 2019.</li>
+      <li>Greenburg DL, et al. Am J Med. 122, 535-42, 2009.</li>
+      <li>Dixon JB, et al. JAMA. 308, 1142-9, 2012.</li>
+      <li>Malhotra A, et al. N Engl J Med. 391, 1193-205, 2024.</li>
+      <li>Aronne LJ, et al. JAMA. 331, 38-48, 2024.</li>
+      <li>Kent D, et al. J Clin Sleep Med. 17, 2507-31, 2021.</li>
+    </ol>
+    <p>This page is a research prototype. What you enter is saved only on this device (in your browser) and is never sent anywhere. The content is based on the source guide (revised edition, November 2026). This English version is a translation of the Japanese original.</p>
+  </details>
+</footer>
+
+<script>
+{
+  "use strict";
+  const ICONS = {
+    cpap:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20c0-6 4-10 10-10s10 4 10 10"/><path d="M10 22c-2 0-3 1.5-3 3.5S8 29 10 29h6"/><rect x="16" y="20" width="16" height="12" rx="4"/><path d="M32 26h8"/><circle cx="42" cy="26" r="3"/></svg>',
+    oa:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20c0-4 3-7 7-7h18c4 0 7 3 7 7v2c0 3-2 5-5 5H13c-3 0-5-2-5-5v-2Z"/><path d="M8 27c0 4 3 7 7 7h18c4 0 7-3 7-7"/><path d="M14 20v3M20 20v3M26 20v3M32 20v3"/></svg>',
+    diet:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="30" width="32" height="8" rx="2"/><circle cx="24" cy="17" r="9"/><path d="M24 12v5l4 3"/></svg>',
+    drug:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 40 18"/><path d="M27 11l10 10-14.5 14.5a5 5 0 0 1-7.1 0v0a5 5 0 0 1 0-7.1L27 11Z"/><path d="M20 24l4 4"/></svg>',
+    surgery:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v8c0 3-6 5-6 13 0 8 6 14 14 14 6 0 10-4 10-9 0-6-6-7-8-12-1-3 0-6 0-8"/><path d="M24 16c3 2 3 6 2 9" stroke-dasharray="3 3"/></svg>',
+    position:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="16" ry="10"/><path d="M13 24c3-4 8-6 11-6s8 2 11 6"/><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"/></svg>',
+    hgns:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14c4-4 10-5 14-2 3 2 4 6 3 10"/><path d="M27 22c-2 3-6 4-9 3"/><rect x="28" y="30" width="12" height="9" rx="3"/><path d="M27 22c3 3 4 6 4 8"/><path d="M33 34h2"/></svg>',
+    talk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8l-2.5 2.2V12.5H5a2 2 0 0 1-2-2v-4Z"/><path d="M13 9.5h6a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v2.2L15.5 17.5H13a2 2 0 0 1-2-2v-2"/></svg>'
+  };
+
+  /* ---------- content (原典：2026年11月改訂版) ---------- */
+  const SYMPTOMS_SLEEP = [
+    "Waking up gasping or unable to breathe",
+    "Gasping (mouth breathing where a few deep breaths in and short breaths out are followed by a pause in breathing)",
+    "Snoring",
+    "Trouble sleeping (hard to fall asleep, waking at night, light sleep, etc.)",
+    "Being told by others that you stop breathing while asleep"
+  ];
+  const SYMPTOMS_WAKE = ["Feeling sleepy","Feeling tired","Poor attention / easily distracted","Not feeling rested on waking / morning headache"];
+
+  const OUTCOMES = ["Fewer apneas","Less daytime sleepiness","Lower blood pressure","Better cardiovascular status *1","Better glucose metabolism *2","Better blood lipids *3","Fewer traffic accidents","Better quality of life"];
+  const IMPORTANCE_ITEMS = ["No apneas during sleep","No daytime sleepiness","Stable blood pressure","Stable cardiovascular status","Stable glucose metabolism","Stable blood lipid balance","Living without accidents","Keeping my quality of life"];
+  const CONCERN_ITEMS = [
+    "Discomfort or dry mouth when wearing a mask","More or less saliva, or tooth/gum pain from a mouthpiece","Unstable blood pressure / heart and circulation",
+    "Feeling hungry","Having to exercise","Diarrhea, constipation or nausea from medication","Regaining weight","Cost","Having surgery or a hospital stay","Having a device implanted in my body"
+  ];
+
+  const TREATMENTS = [
+    { id:"cpap", icon:"cpap", group:"main", name:"1. CPAP therapy", short:"CPAP therapy", tag:"Moderate–severe · first choice",
+      overview:"You wear a mask over your nose while you sleep. Pressurized air is sent in to keep the airway open and prevent apneas. The doctor sets the pressure based on how treatment is going. You take the mask off when you wake up, and you have regular check-ups.",
+      target:"This is the first-choice treatment, considered effective for moderate to severe sleep apnea.", fit:"Moderate–Severe",
+      effect:"Breathing is maintained during sleep so you can sleep well, which can reduce daytime sleepiness. Improvements in blood pressure, cardiovascular status, glucose metabolism and blood lipids can also be expected. Better concentration, fewer problems such as traffic accidents, and a better overall quality of life can also be expected.",
+      caution:"You may feel discomfort from the mask, dryness or soreness in the nose or throat, or irritation of the skin or eyes. A different type of mask, adjusting the pressure, or humidification may help, so please tell us if anything bothers you.",
+      cons:"Possible mask discomfort, dry or sore nose/throat, skin or eye irritation",
+      cost:"about ¥5,000", costKind:"Monthly:", costNote:"Covered by health insurance (30% co-payment)",
+      cert:[4,4,4,4,3,3,2,2], concernLinks:[0,7],
+      flow:["Mask and pressure adjustment (a few clinic visits)","A period of getting used to it by using it every night","Regular check-ups to review how you are using it","Discuss continuing, adjusting or changing with your healthcare team"] },
+    { id:"oa", icon:"oa", group:"main", name:"2. OA therapy (oral appliance)", short:"OA therapy", tag:"Mild–moderate · when CPAP is not possible",
+      overview:"You wear a mouthpiece on your upper and lower teeth while you sleep, which moves your lower jaw slightly forward. Moving the lower jaw forward helps keep the throat open and makes breathing easier. You take the mouthpiece out when you wake up.",
+      target:"For people diagnosed with mild to moderate sleep apnea, or who cannot use CPAP. However, people with dentures, crowns, gum disease or jaw joint (TMJ) problems may not be able to have this treatment. You also need a dental examination to check the condition of your mouth.", fit:"Mild–moderate, when CPAP is not possible",
+      effect:"Breathing is maintained during sleep, and cardiovascular status may improve. A better overall quality of life can also be expected.",
+      caution:"Wearing the mouthpiece may cause more or less saliva, or pain in the teeth or gums. On waking, your bite, the muscles around your mouth, or your jaw may feel odd. Over the long term, teeth may move or your bite may change. If it is very uncomfortable, the OA can be remade or other treatments considered, so please tell us.",
+      cons:"Possible more/less saliva, tooth or gum pain, odd bite/muscles/jaw on waking. Teeth may move and the bite may change",
+      cost:"about ¥15,000", costKind:"When made:", costNote:"Covered by health insurance (30% co-payment)",
+      cert:[2,3,0,3,0,0,0,2], concernLinks:[1,7],
+      flow:["The doctor writes a referral letter to a dentist (with a referral, health insurance can be used)","Impressions of your teeth are taken and the amount of jaw advancement is set","The advancement is adjusted little by little as you use it","A sleep test checks whether apneas have decreased","Regular visits to the dentist and doctor (about 4 times a year)"] },
+    { id:"diet", icon:"diet", group:"weight", name:"3. Lifestyle changes for weight loss", short:"Lifestyle", tag:"Obesity, BMI 25 or higher",
+      overview:"Obesity is the biggest risk factor for this condition. This treatment aims to reduce weight by improving lifestyle habits, such as changing your diet and adding exercise.",
+      target:"For people with obesity. Obesity is defined as a BMI (weight divided by height squared) of 25 or higher.", fit:"Obesity, BMI 25 or higher",
+      effect:"Losing weight to a healthy weight may improve apneas during sleep. If you also have high blood pressure or abnormal blood lipids, these may improve too.",
+      caution:"When you start changing your diet you may feel hungry, or exercise may feel like a chore. Please tell us if anything bothers you.",
+      cons:"Diet changes may make you hungry. Exercise may feel like a chore",
+      cost:"None", costKind:"", costNote:"Clinic visit fees separate",
+      cert:[2,1,2,1,2,2,0,1], concernLinks:[3,4],
+      flow:["Start changing diet and exercise","Continue with guidance from a registered dietitian or others","Check your weight regularly","If you cannot lose enough weight, discuss medication or surgery while continuing lifestyle changes"] },
+    { id:"drug", icon:"drug", group:"weight", sub:true, name:"3-2 Lifestyle changes+medication", short:"Lifestyle+medication", tag:"Moderate–severe · BMI 27 or higher",
+      overview:"For people with obesity who cannot lose enough weight with lifestyle changes alone, this treatment is considered in addition to lifestyle changes. Once a week you inject yourself in the abdomen or thigh with a medicine that works like a hormone that increases the feeling of fullness. You continue working on your diet and exercise with a registered dietitian. It is available only at medical institutions with the necessary system, such as care by specialists and nutrition guidance by registered dietitians.",
+      target:"For people diagnosed with moderate to severe sleep apnea with a BMI of 27 or higher, who could not lose enough weight after 3 months or more of lifestyle changes with nutrition guidance from a registered dietitian. For a BMI of 27 to under 30, data on effectiveness and safety are limited, so the decision is made carefully.", fit:"Moderate–severe, BMI 27 or higher despite lifestyle changes",
+      effect:"Losing weight to a healthy weight may improve apneas during sleep. If you also have high blood pressure or abnormal blood lipids, these may improve too.",
+      caution:"Nausea, diarrhea, constipation or abdominal pain may occur, and rarely acute pancreatitis or gallstones. Please tell us if anything bothers you. Weight may come back after stopping. It cannot be used in some cases, such as during pregnancy.",
+      cons:"Possible digestive symptoms such as nausea, diarrhea or constipation. Weight may come back after stopping. Only at specialized institutions",
+      cost:"about ¥14,600/month", costKind:"Medication:", costNote:"At the maintenance dose (15 mg). About ¥150,000 for 1 year including the dose-increase period. Consultation fees not included",
+      cert:[3,2,0,1,0,0,0,0], concernLinks:[5,6,7],
+      flow:["Eligibility is checked (moderate or worse, BMI 27+, 3+ months of lifestyle changes with nutrition guidance)","Practice injecting at the hospital, then start weekly self-injection","Continue diet and exercise with guidance from a registered dietitian","Stopped early if weight or apneas do not improve","It can be used for up to 1 year (52 weeks). Weight tends to come back after stopping, so continue lifestyle changes"] },
+    { id:"surgery", icon:"surgery", group:"weight", sub:true, name:"3-3 Lifestyle changes+surgery", short:"Lifestyle+surgery", tag:"BMI 35 or higher (32+ in some cases)",
+      overview:"For people with obesity who cannot lose enough weight with lifestyle changes alone, this treatment is considered in addition to lifestyle changes. Most of the stomach is removed by laparoscopy (surgery through small holes in the abdomen), leaving a narrow tube. This reduces how much you can eat and leads to large weight loss. After surgery you continue diet and exercise changes and regular clinic visits.",
+      target:"For people with a BMI of 35 or higher who could not lose enough weight after 6 months or more of medical treatment (diet and exercise therapy, etc.). People with a BMI of 32 to under 35 may also be eligible if they have the following conditions.<ul><li>High blood pressure, dyslipidemia, or fatty liver not caused by alcohol</li><li>Diabetes with poorly controlled blood sugar</li></ul>", fit:"BMI 35 or higher with related conditions",
+      effect:"Large weight loss may improve apneas during sleep. If you also have high blood pressure or abnormal blood lipids, these may improve too.",
+      caution:"Surgery under general anesthesia and a hospital stay are needed, and complications (such as leakage from the staple line or bleeding) can occur. Acid reflux becomes more likely, and vitamin supplements and clinic visits continue for a long time. Apneas may remain, and CPAP may still be needed.",
+      cons:"Surgery and hospital stay needed. Reflux esophagitis may occur. Supplements and visits continue long-term",
+      cost:"about ¥100,000", costKind:"Month of surgery:", costNote:"Estimated out-of-pocket cost using the High-Cost Medical Expense Benefit (under 70, annual income about ¥3.7–7.7 million; system from August 2026)",
+      cert:[3,3,3,0,0,0,0,0], concernLinks:[6,7,8],
+      flow:["Confirm that 6+ months of medical treatment did not lead to enough weight loss","Check eligibility and whether the hospital offers this surgery","Laparoscopic surgery under general anesthesia and a hospital stay (length differs by hospital)","Vitamin supplements and regular visits (weight and other conditions checked about once a year)","Have a sleep test after surgery and continue CPAP if needed"] },
+    { id:"position", icon:"position", group:"main", name:"4. Positional therapy", short:"Positional therapy", tag:"Mild · when CPAP is not possible",
+      overview:"Sleeping on your back narrows the back of the throat more easily than sleeping on your side or front, so apneas happen more easily. This method keeps you from lying on your back during sleep, for example by sewing a pocket on the back of your nightwear and putting a tennis ball in it.",
+      target:"For people with mild sleep apnea, people who cannot use CPAP, and people who have fewer apneas on their side than on their back.", fit:"Mild, or when CPAP is not possible",
+      effect:"Sleeping in positions other than on your back may improve apneas during sleep.",
+      caution:"Methods and devices to avoid sleeping on your back are not established, so it is not clear whether it is an effective method. Please tell us if anything bothers you after starting this treatment.",
+      cons:"Methods and devices to avoid lying on your back are not established; effect is unclear",
+      cost:"None", costKind:"", costNote:"No items covered by insurance",
+      cert:[1,0,0,0,0,0,0,0], concernLinks:[],
+      flow:["Check from your sleep test whether apneas are milder on your side","Try ways to avoid lying on your back (tennis ball, etc.)","Check changes in your sleep and snoring","If it does not help much, discuss other treatments such as CPAP"] },
+    { id:"hgns", icon:"hgns", group:"main", name:"5. Hypoglossal nerve stimulation", short:"Hypoglossal nerve stim.", tag:"When CPAP is not possible",
+      overview:"This treatment implants a device in your body. The main unit and a breathing sensor are implanted in the chest, and an electrode on the nerve that moves the tongue (hypoglossal nerve). When you switch it on before sleep, the tongue moves forward as you breathe in, widening the back of the throat. Only a limited number of medical institutions offer this treatment so far.",
+      target:"For people who cannot tolerate or continue CPAP and who meet conditions such as 20 or more apneas/hypopneas per hour of sleep and a BMI under 30. Before surgery, tests such as looking at the back of the throat while you are asleep under medication check whether this treatment suits you.", fit:"When CPAP is not possible",
+      effect:"The number of apneas/hypopneas during sleep decreases, and daytime sleepiness also improves.",
+      caution:"Surgery under general anesthesia and a hospital stay are needed. About 1 month later, when the device is turned on, a short hospital stay is needed to adjust the stimulation strength, followed by regular visits. Wound pain or numbness, temporary tongue weakness, tongue pain or sores, and discomfort from the stimulation may occur. Please tell us if anything bothers you.",
+      cons:"Surgery and hospital stay needed. Regular visits needed. Few institutions offer it",
+      cost:"about ¥120,000", costKind:"Month of surgery:", costNote:"Estimated out-of-pocket cost using the High-Cost Medical Expense Benefit",
+      cert:[2,2,0,0,0,0,0,2], concernLinks:[7,8,9],
+      flow:["Check the conditions, and a test that looks at the back of the throat while asleep under medication","About 2 hours of surgery under general anesthesia and a hospital stay","Device turned on about 1 month later. Short hospital stay to adjust the stimulation during a sleep test","Visits once a month for 3 months after activation, then about every 3 months once stable","If it is not effective enough after 6 months, stopping and switching to another treatment is considered"] }
+  ];
+
+  const TC={cpap:"#3E7CC4",oa:"#8A5FC0",diet:"#4E9A3F",drug:"#14958A",surgery:"#D9674E",position:"#D08F12",hgns:"#4B5BB8"};
+  TREATMENTS.forEach(t=>{ t.color=TC[t.id]; t.img="img/"+t.id+".webp"; });
+  const FAQ_COLOR={"CPAP therapy":TC.cpap,"Lifestyle+medication":TC.drug,"Lifestyle+surgery":TC.surgery,"Hypoglossal nerve stimulation":TC.hgns,"OA therapy":TC.oa,"Positional therapy":TC.position};
+
+  const WEIGHT_COMPARE = {
+    head:["","3. Lifestyle changes","3-2 Lifestyle changes<br class=\"sp\">+medication","3-3 Lifestyle changes<br class=\"sp\">+surgery"],
+    rows:[
+      ["Expected weight loss (from studies)","About 5 kg over 2 years","About 18–20% in 1 year","About 30% in 1 year"],
+      ["How long","Ongoing","Up to 52 weeks (about 1 year)","One operation. Supplements and visits continue afterwards"],
+      ["Weight after stopping","—","Weight tends to come back (one report: 14.0% regained in 1 year)","Some people regain weight"],
+      ["Cost (estimate with 30% co-payment)","None (clinic visit fees separate)","Medication: about ¥14,600/month at the maintenance dose (15 mg). About ¥150,000 for 1 year including the dose-increase period","About ¥100,000 in the month of surgery (estimated out-of-pocket cost using the High-Cost Medical Expense Benefit)"],
+      ["Main burdens","Hunger; need to keep exercising","Weekly self-injection; possible nausea, diarrhea, etc.","Hospital stay and surgery under general anesthesia; possible complications; supplements"]
+    ]
+  };
+
+  const FAQ = [
+    {g:"CPAP therapy", items:[
+      ["Can I sleep with a mask on?","You will gradually get used to it and be able to sleep. If anything bothers you, please talk to the medical staff."],
+      ["Do I have to maintain the machine myself?","The machine is provided by the medical institution on the doctor’s prescription, and specialists maintain it. You wash and dry the accessories, such as the mask and hose, yourself."],
+      ["Can I take the machine on business trips?","For the treatment to be effective, the mask should be worn at least 4 hours a night on at least 70% of nights. For a trip of a few days, the effect should be maintained even if you take a break. There are also small, easy-to-carry machines."],
+      ["Is it an expensive treatment?","Health insurance covers consultations and the rental and maintenance of the machine. With a 30% co-payment, it costs about ¥5,000 a month."],
+      ["When can I stop using it?","A polysomnography (sleep study) is done to assess the number of apneas during sleep, and continuing or stopping is discussed with your healthcare team at times such as: (1) when the cause of sleep apnea has improved and you can sleep normally without CPAP; (2) when the drawbacks of CPAP outweigh its benefits (you will compare the benefits and drawbacks of CPAP for yourself again and consider carefully); (3) when it is difficult to continue CPAP and you choose another treatment."]
+    ]},
+    {g:"Lifestyle+medication", items:[
+      ["Can I inject myself?","You use a single-use injector with the needle already attached. After practicing at the hospital, you inject into your abdomen or thigh once a week on the same day. If you forget a dose and there are 3 or more days until the next scheduled day, inject as soon as you remember. Do not inject two doses at once."],
+      ["How long do I continue it?","It can be used for up to 1 year (52 weeks). While using it, you continue diet and exercise with guidance from a registered dietitian. If weight or apneas do not improve, it is stopped early. Weight tends to come back after stopping, so continuing lifestyle changes is important."],
+      ["What should I do if I have side effects?","In clinical trials, about 20% of people had nausea or diarrhea, and about 10–20% had constipation or vomiting. If it is hard for you, the dose may be adjusted, so please talk to the medical staff. If severe abdominal pain with vomiting continues, stop the injections and see a doctor right away."]
+    ]},
+    {g:"Lifestyle+surgery", items:[
+      ["Will surgery cure my apnea?","In a Japanese study, weight decreased by about 30% one year after surgery. Apneas can also be expected to decrease, but they often do not go away completely. You have a sleep test after surgery and continue CPAP if needed."],
+      ["How demanding are the hospital stay and surgery?","You have surgery through small holes in the abdomen (laparoscopic surgery) under general anesthesia and stay in hospital. Complications such as leakage from the staple line or bleeding can occur. The length of stay differs by hospital, so check in advance."],
+      ["How will my life change after surgery?","You can eat less at one time. Vitamin supplements and regular visits continue for a long time, with weight and other conditions checked about once a year. Acid reflux becomes more likely and some people regain weight, so you continue working on diet and exercise."]
+    ]},
+    {g:"Hypoglossal nerve stimulation", items:[
+      ["How much hospital time and how many visits are needed?","You have about 2 hours of surgery under general anesthesia and stay in hospital. About 1 month later, when the device is turned on, you stay in hospital for a short time to adjust the stimulation during a sleep test. After that, you visit once a month for 3 months after activation, then about every 3 months once stable."],
+      ["How do I use it each night?","Before sleep you switch it on with a hand-held remote, and switch it off when you wake up. It also stops automatically after a set time. You can adjust the stimulation strength with the remote within the range set by your doctor."],
+      ["What if it does not work well enough, or I want to stop?","If it is not effective enough after 6 months from activation, treatment is stopped and switching to another treatment is considered. Removing the device also requires surgery, so whether to remove it is decided after careful discussion with your doctor."],
+      ["How long does the battery last?","According to the manufacturer’s information for Japan, it is designed to last about 11 years. When the battery runs low, it is replaced by surgery."],
+      ["Is there anything to be careful about after the implant?","Always carry your implant card and show it when you visit other hospitals or dentists. Depending on the model, MRI scans may be possible under certain conditions, so ask your doctor in advance. Once the wound has healed there are no limits on daily life, but ask your doctor about strenuous exercise or work with large arm movements."]
+    ]},
+    {g:"OA therapy", items:[
+      ["Where is the mouthpiece made?","Your doctor writes a referral letter and it is made at a dentist. With a doctor’s referral, health insurance can be used. Note that health insurance cannot be used for treating snoring alone."],
+      ["What are the steps until it is ready, and how many visits are needed?","Impressions of your teeth are taken and the amount of jaw advancement is set. While you use it, the advancement is adjusted little by little according to the effect and any pain, and finally a sleep test checks whether apneas have decreased. After that you continue regular check-ups with the dentist and doctor, about 4 times a year."],
+      ["Does it affect my teeth or bite?","Changes in saliva, tooth pain and an odd bite in the morning when you start using it usually settle over time. With long-term use, teeth may move little by little and the bite may change, and this does not go back. It is checked regularly at the dentist."]
+    ]},
+    {g:"Positional therapy", items:[
+      ["Can I find out whether it suits me?","In about half of people with obstructive sleep apnea, apneas get worse when sleeping on their back. Treatment is started after checking from your sleep test whether apneas are milder on your side."],
+      ["What kind of tools are used?","Besides putting a tennis ball in the back of your nightwear, studies abroad have tried backpack-like devices worn on the back, special pillows, and devices that vibrate when you roll onto your back. However, it has not been established which is best."],
+      ["Can it replace CPAP?","For people with mild sleep apnea or who find CPAP difficult, it may be an alternative. Some reports say people used it for longer than CPAP, but apneas decrease less than with CPAP. Also, all studies were short, and the long-term effect is unknown."]
+    ]}
+  ];
+
+  /* ---------- state ---------- */
+  const state = {
+    step:0,
+    symptomsSleep:new Array(SYMPTOMS_SLEEP.length).fill(false),
+    symptomsWake:new Array(SYMPTOMS_WAKE.length).fill(false),
+    importance:new Array(IMPORTANCE_ITEMS.length).fill(0),
+    concern:new Array(CONCERN_ITEMS.length).fill(0),
+    notes:{ step1:"", step2:"", importanceOther:"", concernOther:"", symptomsHope:"", questions:"" },
+    bmi:{ height:"", weight:"" },
+    severity:""
+  };
+  const TOTAL_STEPS = 5;
+  const main = document.getElementById("main");
+  const stepLabel = document.getElementById("stepLabel");
+  const progressTrack = document.getElementById("progressTrack");
+  const btnBack = document.getElementById("btnBack");
+  const btnNext = document.getElementById("btnNext");
+  for(let i=0;i<TOTAL_STEPS;i++){ const s=document.createElement("div"); s.className="progress-seg"; progressTrack.appendChild(s); }
+
+  function el(tag, cls, html){ const n=document.createElement(tag); if(cls) n.className=cls; if(html!==undefined) n.innerHTML=html; return n; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function frag(node){ const d=document.createElement("div"); d.appendChild(node); return d; }
+  function sq(n){ let h='<span class="sq" aria-label="'+(n?["","Very little certainty","Limited certainty","Moderate certainty","Strong certainty"][n]:"No data")+'">'; for(let i=1;i<=4;i++) h+='<i class="'+(i<=n?"on":"")+'"></i>'; return h+'</span>'; }
+  function illBox(src,alt,cls){ return `<div class="ill ${cls||""}"><img src="${src}" alt="${alt||""}" loading="lazy"></div>`; }
+  function hero(src,alt){ return el("div","hero",`<img src="${src}" alt="${alt}">`); }
+  function reassureBox(text){ return el("div","reassure",`<span class="ic">${ICONS.talk}</span><span>${text}</span>`); }
+  function noteArea(label, key, ph){
+    const w=document.createDocumentFragment();
+    w.appendChild(el("label","field-label",label));
+    const t=document.createElement("textarea"); t.className="note"; t.value=state.notes[key]; t.placeholder=ph||"";
+    t.addEventListener("input",()=>state.notes[key]=t.value); w.appendChild(t); return w;
+  }
+
+  function render(){
+    stepLabel.textContent = state.step===0 ? "Cover" : `Step ${state.step} / ${TOTAL_STEPS}`;
+    progressTrack.style.visibility = state.step===0 ? "hidden" : "visible";
+    [...progressTrack.children].forEach((seg,i)=>{ seg.classList.remove("done","current"); if(i<state.step-1) seg.classList.add("done"); else if(i===state.step-1) seg.classList.add("current"); });
+    btnBack.disabled = state.step===0;
+    btnBack.style.display = state.step===0 ? "none" : "";
+    btnNext.textContent = state.step===0 ? "Start" : state.step===TOTAL_STEPS ? "Save on this device" : "Next";
+    main.dataset.step=state.step;
+    const sn=document.getElementById("sideNav"); sn.innerHTML="";
+    [["Cover","#7D623D"],["STEP 1  Learn","#C9A06A"],["STEP 2  Options","#5FB3A6"],["STEP 3  Compare","#E0B83A"],["STEP 4  Your priorities","#DB8AA0"],["STEP 5  Prepare to talk","#7C9CC6"]].forEach(([t,c],i)=>{
+      const b=el("button",i===state.step?"on":"",`<i></i><span>${t}</span>`); b.type="button"; b.style.setProperty("--c",c);
+      b.addEventListener("click",()=>{ state.step=i; persist(); render(); window.scrollTo({top:0}); }); sn.appendChild(b);
+    });
+    if(state.step!==2) from3=false; backPill.hidden=!(from3&&state.step===2);
+    main.innerHTML="";
+    const s=el("div","step"); s.appendChild(STEP_RENDERERS[state.step]()); main.appendChild(s);
+  }
+
+  /* 文の区切り（。）で改行：PC表示のみ有効（.sb は SP では非表示） */
+  function sentenceBreaks(root){
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+      if(!/。(?=[^」』）)\s])/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      const e=n.parentElement; if(!e||!e.closest("p,li,.reassure")||e.closest("table,button,label,textarea,.phr,.cover-note,.no-sb")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; }});
+    const list=[]; while(tw.nextNode()) list.push(tw.currentNode);
+    list.forEach(n=>{
+      const parts=n.nodeValue.split(/(?<=。)(?=[^」』）)\s])/), f=document.createDocumentFragment();
+      parts.forEach((t,i)=>{ if(i){ const b=document.createElement("br"); b.className="sb"; f.appendChild(b);} f.appendChild(document.createTextNode(t)); });
+      n.parentNode.replaceChild(f,n);
+    });
+  }
+  new MutationObserver(()=>sentenceBreaks(main)).observe(main,{childList:true,subtree:true});
+
+  /* ---------- Step 1 ---------- */
+  function renderStep1(){
+    const w=document.createDocumentFragment();
+    w.appendChild(el("div","eyebrow",'<span class="dot"></span>STEP 1 · Learn'));
+    w.appendChild(el("h2",null,"About obstructive sleep apnea"));
+    w.appendChild(el("p","lede","During sleep, the soft tissue at the back of the throat and the base of the tongue drop down and block the airway, so you cannot breathe."));
+    w.appendChild(hero("img/airway.webp","Diagram of the airway in a healthy person and in a person with obstructive sleep apnea (labels in Japanese)"));
+    w.appendChild(reassureBox("This guide is for people who have been diagnosed after an objective test such as polysomnography (a sleep study). It is not for deciding on your own. You take what you organize here and choose a treatment together with your healthcare team."));
+
+    const c=el("div","card");
+    c.appendChild(el("h3","phr","Common symptoms (select any that apply)"));
+    c.appendChild(el("div","subhead","While asleep"));
+    const g1=el("div","check-grid"); SYMPTOMS_SLEEP.forEach((t,i)=>g1.appendChild(makeCheckItem(t,state.symptomsSleep,i))); c.appendChild(g1);
+    c.appendChild(el("div","subhead","While awake"));
+    const g2=el("div","check-grid"); SYMPTOMS_WAKE.forEach((t,i)=>g2.appendChild(makeCheckItem(t,state.symptomsWake,i))); c.appendChild(g2);
+    w.appendChild(c);
+
+    const info=el("div","card");
+    info.appendChild(el("h3",null,"How is severity graded?"));
+    info.appendChild(el("p",null,"An objective test counts the number of apneas (breathing stops) and hypopneas (breathing becomes shallow) per hour of sleep, and severity is graded by the total."));
+    const sr=el("div","stat-row");
+    [["5–15 times","Mild"],["15–30 times","Moderate"],["30 or more","Severe"]].forEach(([n,l])=>sr.appendChild(el("div","stat",`<div class="num">${n}</div><div class="lbl">${l}</div>`)));
+    info.appendChild(sr);
+    info.appendChild(el("p","note-s","* It is important to first know your current condition. Ask your doctor which grade applies to you."));
+    info.appendChild(el("h4",null,"Severity your doctor told you (select if you know)"));
+    const seg=el("div","seg");
+    ["Mild","Moderate","Severe","Not sure"].forEach(v=>{
+      const b=el("button",state.severity===v?"on":""); b.type="button"; b.textContent=v;
+      b.addEventListener("click",()=>{ state.severity=(state.severity===v)?"":v; seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.textContent===state.severity)); });
+      seg.appendChild(b);
+    });
+    info.appendChild(seg);
+    info.appendChild(el("p","note-s","In STEP 5 this is used to check against the eligibility guide for each treatment."));
+    info.appendChild(el("h4",null,"Why does it happen?"));
+    info.appendChild(el("p",null,"The biggest risk factor is obesity. A 10% weight gain is said to increase the risk of developing this condition six-fold. It is more common in men than in women, and it is known to increase with age up to the 70s. The size of the jaw, the volume of the tongue, and the size of the tonsils are also thought to be related."));
+    info.appendChild(el("h4",null,"Is it rare?"));
+    info.appendChild(el("p",null,"Reports show that the proportion of people with moderate to severe sleep apnea increases with age: in their 50s, about 1 in 10 women and 1–2 in 10 men; at 70 and over, slightly more than 1 in 10 women and about 1 in 4 men (over 20%). It is by no means a rare condition."));
+    info.appendChild(el("h4",null,"What are the risks?"));
+    info.appendChild(el("p",null,"About half of people also have high blood pressure, and this condition is known to cause high blood pressure. Ongoing high blood pressure affects the heart and blood vessels, and in serious cases blood vessels in the heart or brain can become blocked or burst, which can be life-threatening. It also shares risk factors such as obesity and aging with diabetes, many people have both, and it has been suggested that this condition may contribute to diabetes."));
+    w.appendChild(info);
+
+    const m=el("div","card wide"); m.appendChild(el("h3",null,"Your notes so far"));
+    m.appendChild(noteArea("Write down what you felt, thought, or want to ask","step1","e.g. My family says I snore. I was told my blood pressure is a bit high"));
+    w.appendChild(m);
+    return frag(w);
+  }
+  function makeCheckItem(text, arr, idx){
+    const label=document.createElement("label"); label.className="check-item"+(arr[idx]?" checked":"");
+    const input=document.createElement("input"); input.type="checkbox"; input.checked=arr[idx];
+    input.addEventListener("change",()=>{ arr[idx]=input.checked; label.classList.toggle("checked",input.checked); });
+    label.appendChild(input); label.appendChild(el("span","check-box")); label.appendChild(el("span","check-text",text));
+    return label;
+  }
+
+  /* ---------- Step 2 ---------- */
+  function renderStep2(){
+    const w=document.createDocumentFragment();
+    w.appendChild(el("div","eyebrow",'<span class="dot"></span>STEP 2 · Options'));
+    w.appendChild(el("h2",null,"Treatment options"));
+    w.appendChild(el("p","lede","Treatment mainly manages symptoms, but choosing a suitable treatment can reduce them. If left untreated, you cannot keep good-quality sleep, tiredness remains during the day, concentration drops, quality of life goes down, and accidents become more likely. Blood pressure may rise without you noticing, and the heart and blood vessels may be affected."));
+
+    const self=el("div","card wide selfcard");
+    self.appendChild(el("h3",null,"First, things you can do yourself"));
+    self.appendChild(el("div","hero",'<img src="img/self.webp" alt="People exercising and walking">'));
+    self.appendChild(el("p",null,"Besides obesity (body weight), lifestyle habits such as drinking, smoking and exercise are known to affect how the airway opens and closes, and how easily you breathe during sleep."));
+    const sl=el("div","self-list");
+    [["Avoid alcohol before bed","Alcohol relaxes the muscles at the back of the throat and narrows the airway, so breathing stops more easily during sleep."],
+     ["Quit smoking","Smoking causes inflammation of the airway and is said to make breathing stop more easily during sleep. Smokers are also known to develop this condition more easily than non-smokers."],
+     ["Exercise moderately","Moderate exercise strengthens the muscles involved in breathing and can be expected to make breathing easier."]]
+     .forEach(([b,s])=>sl.appendChild(el("div","self-item",`<b>${b}</b><span>${s}</span>`)));
+    self.appendChild(sl); w.appendChild(self);
+
+    const bmiCard=el("div","card wide");
+    bmiCard.appendChild(el("h3",null,"Reference: calculate your BMI"));
+    bmiCard.appendChild(el("p",null,"BMI = weight (kg) ÷ {height (m) × height (m)} * 25 or higher is obesity. The guide for medication is 27 or higher, and for surgery 35 or higher (32+ in some cases)."));
+    const box=el("div","bmi-box");
+    const hF=el("div","bmi-field",'<label for="bmiH">Height (cm)</label>'); const hI=document.createElement("input"); hI.id="bmiH"; hI.type="number"; hI.inputMode="decimal"; hI.placeholder="165"; hI.value=state.bmi.height; hF.appendChild(hI);
+    const wF=el("div","bmi-field",'<label for="bmiW">Weight (kg)</label>'); const wI=document.createElement("input"); wI.id="bmiW"; wI.type="number"; wI.inputMode="decimal"; wI.placeholder="65"; wI.value=state.bmi.weight; wF.appendChild(wI);
+    const res=el("div","bmi-result","Your BMI will appear here");
+    function calc(){
+      state.bmi.height=hI.value; state.bmi.weight=wI.value;
+      const h=parseFloat(hI.value)/100, kg=parseFloat(wI.value);
+      if(h>0&&kg>0){ const b=kg/(h*h); res.textContent=`BMI ${b.toFixed(1)} (${b>=25?"25 or higher: obesity range":"under 25"})`; } else res.textContent="Your BMI will appear here";
+    }
+    hI.addEventListener("input",calc); wI.addEventListener("input",calc); calc();
+    box.appendChild(hF); box.appendChild(wF); box.appendChild(res); bmiCard.appendChild(box);
+    bmiCard.appendChild(el("p","note-s","e.g. height 165 cm, weight 65 kg ⇒ 65 ÷ (1.65 × 1.65) = 23.88"));
+    w.appendChild(bmiCard);
+
+    const sp=el("div","sp-only wide");
+    TREATMENTS.forEach(tx=>{
+      if(tx.id==="diet") sp.appendChild(el("div","group-label","Treatments for weight loss"));
+      if(tx.id==="position") { sp.appendChild(weightCompareCard()); sp.appendChild(el("div","group-label","Other treatments")); }
+      sp.appendChild(txCard(tx));
+    });
+    w.appendChild(sp);
+    w.appendChild(masterDetail());
+    const wc=weightCompareCard(); wc.classList.add("pc-only"); w.appendChild(wc);
+
+    const m=el("div","card wide"); m.appendChild(el("h3",null,"Your notes so far"));
+    m.appendChild(noteArea("Write down what you felt, thought, or want to ask about treatment","step2","e.g. I want to avoid surgery. I want to ask if I am eligible for medication"));
+    w.appendChild(m);
+    return frag(w);
+  }
+  function txCard(tx){
+    const card=el("div","tx-card"+(tx.sub?" sub":"")); card.dataset.tx=tx.id;
+    card.style.setProperty("--tc",tx.color);
+    const head=el("div","tx-head");
+    head.insertAdjacentHTML("beforeend",illBox(tx.img,tx.short+" illustration"));
+    const tw=document.createElement("div"); tw.appendChild(el("div","tx-title",tx.name)); tw.appendChild(el("div","tx-tag",tx.tag)); head.appendChild(tw);
+    card.appendChild(head);
+    const body=el("div","tx-body");
+    const row=(k,v,cls)=>{ const r=el("div","tx-row"+(cls?" "+cls:"")); r.appendChild(el("div","k",k)); r.appendChild(el("div","v",v)); return r; };
+    body.appendChild(row("About",tx.overview));
+    body.appendChild(row("For",tx.target));
+    body.appendChild(row("Effects",tx.effect,"good"));
+    body.appendChild(row("Drawbacks",tx.caution,"caution"));
+    body.appendChild(row("Cost",`${tx.costKind?tx.costKind+" ":""}${tx.cost}<br><span class="note-s">${tx.costNote}</span>`));
+    const d=document.createElement("details"); d.className="flow";
+    d.appendChild(el("summary",null,"If you choose this treatment, what happens next?"));
+    const fl=el("div","flow-list");
+    tx.flow.forEach((s,i)=>{ const st=el("div","flow-stage"); st.appendChild(el("div","flow-num",String(i+1))); st.appendChild(el("div","flow-text",s)); fl.appendChild(st); });
+    d.appendChild(fl);
+    d.appendChild(el("div","flow-caveat","* This is a general example. It differs by institution and by person. Please discuss the actual steps with your healthcare team."));
+    body.appendChild(d); card.appendChild(body);
+    return card;
+  }
+  let txSel=0, from3=false;
+  function goTx(i){
+    txSel=i; from3=true; state.step=2; persist(); render();
+    requestAnimationFrame(()=>{
+      const pc=document.documentElement.classList.contains("pc");
+      const t=pc?main.querySelector(".md"):main.querySelector('.sp-only [data-tx="'+TREATMENTS[i].id+'"]');
+      if(t){ const y=t.getBoundingClientRect().top+window.scrollY-(pc?90:80); window.scrollTo({top:Math.max(0,y)}); } else window.scrollTo({top:0});
+    });
+  }
+  const backPill=document.createElement("button"); backPill.type="button"; backPill.className="back3 no-print"; backPill.textContent="← Back to the STEP 3 comparison"; backPill.hidden=true;
+  backPill.addEventListener("click",()=>{ from3=false; state.step=3; persist(); render(); window.scrollTo({top:0}); });
+  document.body.appendChild(backPill);
+  main.addEventListener("click",e=>{ const b=e.target.closest("[data-goto]"); if(b) goTx(parseInt(b.dataset.goto,10)); });
+  function masterDetail(){
+    const md=el("div","md pc-only wide");
+    const list=el("div","md-list"), pane=el("div");
+    TREATMENTS.forEach((tx,i)=>{
+      if(tx.id==="diet") list.appendChild(el("div","grp","Treatments for weight loss"));
+      if(tx.id==="position") list.appendChild(el("div","grp","Other treatments"));
+      const b=el("button","md-item"+(i===txSel?" on":""),`${illBox(tx.img,"")}<span><b>${tx.name}</b><small>${tx.tag}</small></span>`);
+      b.type="button"; b.style.setProperty("--tc",tx.color);
+      b.addEventListener("click",()=>{ txSel=i; list.querySelectorAll(".md-item").forEach((x,j)=>x.classList.toggle("on",j===i)); show(); });
+      list.appendChild(b);
+    });
+    function show(){ pane.innerHTML=""; const c=txCard(TREATMENTS[txSel]); c.classList.add("tx-wide"); const f=c.querySelector("details.flow"); if(f) f.open=true; pane.appendChild(c); }
+    show();
+    md.appendChild(list); md.appendChild(pane);
+    return md;
+  }
+  function weightCompareCard(){
+    const c=el("div","card wide");
+    c.appendChild(el("h3",null,"Comparing the 3 approaches to weight loss"));
+    c.appendChild(el("p",null,"Lifestyle change is the basis of weight-loss treatment. If you cannot lose enough weight, medication or surgery is considered in addition to lifestyle changes. They differ greatly in how much weight is lost, how long they continue, what happens when you stop, and cost."));
+    const h=WEIGHT_COMPARE.head;
+    let t='<table class="wt stack"><thead><tr>'+h.map(x=>`<th>${x}</th>`).join("")+'</tr></thead><tbody>';
+    WEIGHT_COMPARE.rows.forEach(r=>{ t+=`<tr><th>${r[0]}</th>`+r.slice(1).map((v,i)=>`<td data-l="${h[i+1].replace(/<br[^>]*>/g,"")}">${v}</td>`).join("")+'</tr>'; });
+    t+='</tbody></table>';
+    c.appendChild(el("div",null,t));
+    c.appendChild(el("p","note-s","* Figures are estimates from studies with different participants. Costs differ by your insurance, age and income. Please check current amounts with your medical institution."));
+    return c;
+  }
+
+  /* ---------- Step 3 ---------- */
+  function renderStep3(){
+    const w=document.createDocumentFragment();
+    w.appendChild(el("div","eyebrow",'<span class="dot"></span>STEP 3 · Compare'));
+    w.appendChild(el("h2",null,"Compare the features, benefits and drawbacks of each option"));
+    w.appendChild(el("p","lede","Each treatment option has benefits and drawbacks. Here the 7 treatments are compared side by side. Tap a treatment name to see its explanation in STEP 2."));
+
+    const cc=el("div","card wide");
+    cc.appendChild(el("h3",null,"Benefits: certainty of the effect"));
+    cc.appendChild(el("p","note-s","■ shows how certain we are about the estimated effect of each treatment, based on clinical research data. Empty boxes mean there was not enough research data to make an estimate. You can scroll the table sideways."));
+    let t='<div class="scroll"><table class="cert"><thead><tr><th></th>'+TREATMENTS.map((x,i)=>`<th style="--tc:${x.color}"><button type="button" class="txlink" data-goto="${i}" title="See the STEP 2 explanation">${illBox(x.img,"")}<u>${x.short.replace("+",'<br class="sp">+')}</u></button></th>`).join("")+'</tr></thead><tbody>';
+    OUTCOMES.forEach((o,i)=>{ t+=`<tr><th>${o}</th>`+TREATMENTS.map(x=>`<td class="lv${x.cert[i]}">${sq(x.cert[i])}</td>`).join("")+'</tr>'; });
+    t+='</tbody></table></div>';
+    cc.appendChild(el("div",null,t));
+    cc.appendChild(el("div","legend cert-legend",`<b>Key</b><span class="lv4">${sq(4)}Strong certainty</span><span class="lv3">${sq(3)}Moderate certainty</span><span class="lv2">${sq(2)}Limited certainty</span><span class="lv1">${sq(1)}Very little certainty</span><span class="lv0">${sq(0)}No data</span>`));
+    cc.appendChild(el("ul","cert-notes","<li>*1 Improvement in test results related to cardiovascular disorders</li><li>*2 Improvement in blood sugar levels</li><li>*3 Improvement in blood lipid levels such as cholesterol and triglycerides</li>"));
+    w.appendChild(cc);
+
+    const ov=el("div","card wide pc-only"); ov.appendChild(el("h3",null,"Eligibility, cost and drawbacks"));
+    ov.appendChild(el("div",null,'<table class="wt ov"><thead><tr><th style="width:24%">Treatment</th><th style="width:19%">Eligibility (who it is for)</th><th style="width:22%">Cost (estimate with 30% co-payment)</th><th>Drawbacks</th></tr></thead><tbody>'+TREATMENTS.map((tx,i)=>`<tr style="--tc:${tx.color}"><th><span></span><button type="button" class="txlink" data-goto="${i}" title="See the STEP 2 explanation"><u>${tx.name.replace(" (oral appliance)","")}</u></button></th><td>${tx.fit}</td><td>${tx.costKind?tx.costKind+" ":""}${tx.cost}<small>${tx.costNote}</small></td><td>${tx.cons}</td></tr>`).join("")+'</tbody></table>'));
+    ov.appendChild(el("p","note-s","* Costs differ by your insurance, age and income. Please check current amounts with your medical institution."));
+    w.appendChild(ov);
+    const fit=el("div","card sp-only"); fit.appendChild(el("h3",null,"Eligibility (who it is for)"));
+    TREATMENTS.forEach((tx,i)=>{ const it=el("div","compare-item"); it.style.setProperty("--tc",tx.color); it.appendChild(el("div","compare-name",`<button type="button" class="txlink" data-goto="${i}"><u>${tx.name}</u></button>`)); it.appendChild(el("div","compare-text",tx.fit)); fit.appendChild(it); });
+    w.appendChild(fit);
+
+    const cost=el("div","card sp-only"); cost.appendChild(el("h3",null,"Estimated cost (30% co-payment)"));
+    const cl=el("div","cost-list");
+    TREATMENTS.forEach((tx,i)=>{ cl.appendChild(el("div","cost-item",`<div class="cost-name compare-name" style="--tc:${tx.color}"><button type="button" class="txlink" data-goto="${i}"><u>${tx.name}</u></button></div><div class="cost-amt">${tx.costKind?tx.costKind+" ":""}${tx.cost}</div><div class="cost-sub">${tx.costNote}</div>`)); });
+    cost.appendChild(cl);
+    cost.appendChild(el("p","note-s","* Costs differ by your insurance, age and income. Please check current amounts with your medical institution."));
+    w.appendChild(cost);
+
+    const cons=el("div","card sp-only"); cons.appendChild(el("h3",null,"Drawbacks"));
+    TREATMENTS.forEach(tx=>{ const it=el("div","compare-item"); it.style.setProperty("--tc",tx.color); it.appendChild(el("div","compare-name",tx.name)); it.appendChild(el("div","compare-text caution",tx.cons)); cons.appendChild(it); });
+    w.appendChild(cons);
+
+    const fq=el("div","card wide"); fq.appendChild(el("h3",null,"Frequently asked questions"));
+    fq.appendChild(el("p","note-s","Questions about things that are hard to picture, grouped by treatment. Tap a question to open the answer."));
+    const fcols=el("div","faq-cols"); fq.appendChild(fcols);
+    FAQ.forEach(g=>{ const gw=el("div"); fcols.appendChild(gw);
+      const fg=el("div","faq-group",g.g); fg.style.setProperty("--tc",FAQ_COLOR[g.g]); gw.appendChild(fg);
+      g.items.forEach(([q,a])=>{ const d=document.createElement("details"); d.className="faq"; d.appendChild(el("summary",null,q)); d.appendChild(el("p",null,a)); gw.appendChild(d); });
+    });
+    w.appendChild(fq);
+    return frag(w);
+  }
+
+  /* ---------- Step 4 ---------- */
+  function starsHTML(value, group){
+    let h='<div class="stars" role="group" aria-label="Rating">';
+    for(let i=1;i<=6;i++) h+=`<button type="button" class="star-btn ${i<=value?'on':''}" data-group="${group}" data-value="${i}" aria-label="${i} of 6"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>`;
+    return h+"</div>";
+  }
+  function renderStep4(){
+    const w=document.createDocumentFragment();
+    w.appendChild(el("div","eyebrow",'<span class="dot"></span>STEP 4 · Your priorities'));
+    w.appendChild(el("h2",null,"Organize your thoughts about treatment"));
+    w.appendChild(el("p","lede","Based on your current concerns and interests, give each item a weight from ★ (1) to ★★★★★★ (6). If something is not important or not a problem at all, you do not need to add any stars."));
+    w.appendChild(hero("img/talk.webp","A healthcare professional talking with a patient and family"));
+    w.appendChild(reassureBox("There is no right answer.<br>When you add stars, STEP 5 shows “What matters to you” and the treatments listed in light of it.<br>It is material for thinking things through with your healthcare team."));
+    w.appendChild(ratingCard("not important","important","(1) What do you want treatment to achieve? How important is each to you now?",IMPORTANCE_ITEMS,state.importance,"imp","importanceOther"));
+    w.appendChild(ratingCard("not a problem","a problem","(2) What do you want to avoid? How much of a problem is each for you now?",CONCERN_ITEMS,state.concern,"con","concernOther"));
+    return frag(w);
+  }
+  function ratingCard(lo, hi, question, items, arr, prefix, otherKey){
+    const card=el("div","card ratecard"); card.appendChild(el("h3",null,question));
+    card.appendChild(el("div","rate-scale-caption",`<span>No ★ = ${lo}</span><span>6 ★ = ${hi}</span><i class="rate-arrow" aria-hidden="true"></i>`));
+    const list=el("div","rate-list");
+    items.forEach((label,idx)=>{ const it=el("div","rate-item"); it.appendChild(el("div","rate-label",label)); it.appendChild(el("div",null,starsHTML(arr[idx],prefix+idx))); list.appendChild(it); });
+    card.appendChild(list);
+    card.appendChild(noteArea("Other (free text)",otherKey,""));
+    card.querySelectorAll(".star-btn").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const g=btn.dataset.group, idx=parseInt(g.replace(prefix,""),10), val=parseInt(btn.dataset.value,10);
+        arr[idx]=(arr[idx]===val)?0:val;
+        card.querySelectorAll(`.star-btn[data-group="${g}"]`).forEach(s=>s.classList.toggle("on",parseInt(s.dataset.value,10)<=arr[idx]));
+      });
+    });
+    return card;
+  }
+
+  /* ---------- Step 5 ---------- */
+  let lastSaveResult=null;
+  function renderStep5(){
+    const w=document.createDocumentFragment();
+    w.appendChild(el("div","eyebrow",'<span class="dot"></span>STEP 5 · Prepare to talk'));
+    w.appendChild(el("h2",null,"Summary: get ready to talk"));
+    w.appendChild(el("p","lede","To prepare for talking with your healthcare team about which treatment to try, write down the symptoms that concern you, the treatments you prefer, and what you want to ask."));
+    w.appendChild(reassureBox("Choosing a treatment is not something you have to do alone. Bring this summary and think it through together with your healthcare team. Feel free to ask about anything."));
+
+    w.appendChild(rankCard());
+    const sc=el("div","card wide");
+    sc.appendChild(el("h3",null,"Symptoms you checked"));
+    const checked=[...SYMPTOMS_SLEEP.filter((_,i)=>state.symptomsSleep[i]),...SYMPTOMS_WAKE.filter((_,i)=>state.symptomsWake[i])];
+    sc.appendChild(block(checked.length?pillRow(checked.map(t=>({text:t}))):el("div","empty-note","No symptoms checked")));
+    w.appendChild(sc);
+    const mc=el("div","card wide memo-card");
+    mc.appendChild(el("h3",null,"Notes"));
+    mc.appendChild(noteArea("Symptoms that concern you / treatments you prefer","symptomsHope","e.g. I would like to try CPAP but wonder about traveling with it"));
+    mc.appendChild(noteArea("What you want to ask your healthcare team","questions","e.g. I want to ask about costs and whether I can change treatment later"));
+    w.appendChild(mc);
+
+
+    const cp=el("div","card wide"); cp.appendChild(el("h3",null,"For people continuing CPAP or Zepbound"));
+    cp.appendChild(el("p",null,"CPAP therapy and medication (Zepbound) are treatments where your condition is checked regularly while you continue. We also have a “Treatment log” for recording hours of use and weight (Japanese only)."));
+    const a=document.createElement("a"); a.href="techo/"; a.textContent="Open the Treatment log (Japanese) →"; a.style.fontWeight="700";
+    cp.appendChild(a); w.appendChild(cp);
+    const sv=el("div","card wide no-print"); sv.appendChild(el("h3",null,"Bring it to your appointment"));
+    sv.appendChild(el("p",null,"Show this screen to your healthcare team at your appointment, or print it (or save as PDF) and bring it. What you entered is saved only on this device."));
+    const br=el("div","seg");
+    const pb=el("button",null,"Print / save as PDF"); pb.type="button"; pb.addEventListener("click",()=>{ try{ window.print(); }catch(e){} });
+    const cb=el("button",null,"Clear all entries"); cb.type="button";
+    br.appendChild(pb); br.appendChild(cb); sv.appendChild(br);
+    const cf=el("div","save-state idle","This cannot be undone. Press again to clear."); cf.hidden=true; sv.appendChild(cf);
+    cb.addEventListener("click",()=>{ if(cf.hidden){ cf.hidden=false; cb.textContent="Yes, clear"; return; } clearAll(); });
+    const sb=el("div","save-state idle",lastSaveResult?`Saved on this device (${lastSaveResult})`:"Press “Save on this device” to continue where you left off next time."); sb.id="saveStateBox"; sv.appendChild(sb);
+    w.appendChild(sv);
+    w.appendChild(resourcesCard());
+    return frag(w);
+  }
+  function currentBMI(){ const ht=parseFloat(state.bmi.height)/100, kg=parseFloat(state.bmi.weight); return (ht>0&&kg>0)?kg/(ht*ht):null; }
+  function fitFlags(tx){
+    const s=state.severity, b=currentBMI(), f=[];
+    const mild=s==="Mild", modsev=(s==="Moderate"||s==="Severe");
+    if(tx.id==="cpap"&&mild) f.push("Mainly for moderate to severe");
+    if(tx.id==="oa"&&s==="Severe") f.push("Mainly for mild to moderate (or people who cannot use CPAP)");
+    if(tx.id==="diet"&&b!==null&&b<25) f.push("For BMI 25 or higher");
+    if(tx.id==="drug"){ if(mild) f.push("For moderate or worse"); if(b!==null&&b<27) f.push("For BMI 27 or higher"); }
+    if(tx.id==="surgery"&&b!==null&&b<32) f.push("For BMI 35 or higher (32+ in some cases)");
+    if(tx.id==="position"&&modsev) f.push("Mainly for mild (or people who cannot use CPAP)");
+    if(tx.id==="hgns"){ if(b!==null&&b>=30) f.push("Conditions include BMI under 30"); if(mild) f.push("Conditions include 20+ apneas/hypopneas per hour"); }
+    return f;
+  }
+  function scoreOf(tx){
+    const plus=IMPORTANCE_ITEMS.map((label,i)=>({label,v:state.importance[i],c:tx.cert[i],p:state.importance[i]*tx.cert[i]})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p);
+    const minus=tx.concernLinks.map(j=>({label:CONCERN_ITEMS[j],v:state.concern[j],p:state.concern[j]*2})).filter(x=>x.v>0).sort((a,b)=>b.p-a.p);
+    const score=plus.reduce((s,x)=>s+x.p,0)-minus.reduce((s,x)=>s+x.p,0);
+    return {tx,plus,minus,score,flags:fitFlags(tx)};
+  }
+  function rankCard(){
+    const card=el("div","card wide");
+    card.appendChild(el("h3",null,"What matters to you"));
+    const imp=rankTop(IMPORTANCE_ITEMS,state.importance), con=rankTop(CONCERN_ITEMS,state.concern);
+    if(!imp.length&&!con.length){ card.appendChild(el("div","empty-note","When you add stars in STEP 4, your priorities and the treatments listed in light of them will appear here.")); return card; }
+    const stars=n=>"★".repeat(n)+"☆".repeat(6-n);
+    if(imp.length){
+      card.appendChild(el("h4",null,"What you value"));
+      const pl=el("div","prio");
+      imp.forEach((x,i)=>{ const it=el("div","prio-item",`<span class="prio-num">${i+1}</span><span></span><span class="stars-s">${stars(x.value)}</span>`); it.children[1].textContent=x.label; pl.appendChild(it); });
+      card.appendChild(pl);
+    }
+    if(con.length){
+      card.appendChild(el("h4",null,"What you want to avoid"));
+      const pl=el("div","prio");
+      con.forEach((x,i)=>{ const it=el("div","prio-item",`<span class="prio-num" style="background:var(--caution)">${i+1}</span><span></span><span class="stars-s">${stars(x.value)}</span>`); it.children[1].textContent=x.label; pl.appendChild(it); });
+      card.appendChild(pl);
+    }
+
+    card.appendChild(el("h3",null,"Treatments listed according to these priorities"));
+    card.appendChild(el("p","note-s","This is not a recommendation or a conclusion. It is a reference order calculated mechanically from your stars, the STEP 3 table (certainty of the effect) and the drawbacks of each treatment. Which treatments you can choose depends on eligibility and your health. Please take this result and discuss it with your healthcare team."));
+    const all=TREATMENTS.map(scoreOf);
+    const ok=all.filter(x=>!x.flags.length).sort((a,b)=>b.score-a.score);
+    const ng=all.filter(x=>x.flags.length).sort((a,b)=>b.score-a.score);
+    const maxS=Math.max(1,...all.map(x=>x.score));
+    const list=el("div","rank-list");
+    let prev=null, rank=0;
+    ok.forEach((x,i)=>{ if(x.score!==prev){ rank=i+1; prev=x.score; } list.appendChild(rankRow(x,rank,maxS)); });
+    card.appendChild(list);
+    if(ng.length){
+      card.appendChild(el("h4",null,"Treatments whose eligibility needs checking"));
+      card.appendChild(el("p","note-s","Based on the severity in STEP 1 or the BMI in STEP 2, you may not meet the conditions for these treatments. Your doctor decides whether you are actually eligible."));
+      const l2=el("div","rank-list"); ng.forEach(x=>l2.appendChild(rankRow(x,null,maxS))); card.appendChild(l2);
+    }
+    if(!state.severity||currentBMI()===null) card.appendChild(el("p","note-s",`* If you enter ${!state.severity?"severity in STEP 1":""}${!state.severity&&currentBMI()===null?", ":""}${currentBMI()===null?"BMI in STEP 2":""}, the eligibility guide will also be checked.`));
+    const calc=el("details","calc");
+    calc.innerHTML='<summary>How the score is calculated</summary><p class="note-s">Score = sum of (stars for what you value × ■ certainty of that treatment’s effect) − sum of (stars for “what you want to avoid” that are drawbacks of that treatment × 2).<br>Items with no ■ (no data) count as 0. “Unstable blood pressure / heart and circulation” is not a drawback of a specific treatment, so it is not included in the score.</p>';
+    card.appendChild(calc);
+    return card;
+  }
+  function rankRow(x,rank,maxS){
+    const tx=x.tx, r=el("div","rank"+(rank===null?" dim":""));
+    r.style.setProperty("--tc",tx.color);
+    const top=el("div","rank-top");
+    top.appendChild(el("div","rank-no",rank===null?"–":String(rank)));
+    top.insertAdjacentHTML("beforeend",illBox(tx.img,""));
+    top.appendChild(el("div","rank-name",tx.name));
+    top.appendChild(el("div","rank-score",`${x.score}<small> pts</small>`));
+    r.appendChild(top);
+    r.appendChild(el("div","rank-bar",`<i style="width:${Math.max(0,Math.round(x.score/maxS*100))}%"></i>`));
+    const why=el("div","rank-why");
+    const parts=[];
+    if(x.plus.length) parts.push("<b>+</b> "+x.plus.slice(0,3).map(p=>`${esc(p.label)} (★${p.v}×${sq(p.c)})`).join(", ")+(x.plus.length>3?` and ${x.plus.length-3} more`:""));
+    else parts.push("<b>+</b> No effect data for what you value");
+    if(x.minus.length) parts.push('<span class="minus">- '+x.minus.map(p=>`${esc(p.label)} (★${p.v})`).join(", ")+"</span>");
+    why.innerHTML=parts.join("<br>");
+    r.appendChild(why);
+    x.flags.forEach(f=>r.appendChild(el("div","flag","Eligibility to check: "+f)));
+    return r;
+  }
+  function rankTop(items,arr){ return items.map((label,i)=>({label,value:arr[i]})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value).slice(0,4); }
+  function pillRow(items){ const r=el("div","pill-row"); items.forEach(it=>{ const p=el("span","pill"+(it.top?" top":"")); p.textContent=it.text; r.appendChild(p); }); return r; }
+  function block(n){ const b=el("div","summary-block"); b.appendChild(n); return b; }
+
+  const RESOURCES=[
+    {qr:"qr/video.svg", href:"https://www.youtube.com/watch?v=xAW9FfrSav0", t:"Watch the video", d:"A video introducing the guide (YouTube, Japanese)"},
+    {qr:"qr/booklet.svg", href:"https://kango-net.luke.ac.jp/nursing/kenkyu/sas_202501.pdf", t:"Booklet (PDF)", d:"A printable booklet you can write in (January 2025 edition, Japanese)"},
+    {qr:"qr/site.svg", href:"https://kango-net.luke.ac.jp/nursing/kenkyu/post_21.html", t:"About the guide", d:"The guide on the St. Luke’s International University website (Japanese)"},
+    {qr:"qr/app.svg", href:"https://couyonojifu57-creator.github.io/osa-decision-aid/", t:"This web version", d:"Scan this QR code to open it on your phone (Japanese version)"}
+  ];
+  function resourcesCard(){
+    const c=el("div","card wide");
+    c.appendChild(el("h3",null,"Video and booklet (Japanese)"));
+    const g=el("div","res-grid");
+    RESOURCES.forEach(r=>{ const a=el("a","res",`<img src="${r.qr}" alt="${r.t} QR code"><div><b>${r.t}</b><span>${r.d}</span></div>`); a.href=r.href; a.target="_blank"; a.rel="noopener"; g.appendChild(a); });
+    c.appendChild(g);
+    c.appendChild(el("p","note-s","* The video and booklet (PDF) are Japanese versions. The booklet is the January 2025 edition. This web version is based on the revised edition (November 2026), which adds surgery for weight loss and hypoglossal nerve stimulation."));
+    return c;
+  }
+  function renderCover(){
+    const w=document.createDocumentFragment();
+    const c=el("div","cover");
+    c.innerHTML='<div class="cover-top"><p class="en">Decision Aid for Obstructive Sleep Apnea</p><h1>Choosing Treatment Together</h1><p class="sub">A guide for obstructive sleep apnea</p><p class="lead">Learn about obstructive sleep apnea <br>and choose the treatment that suits you</p></div><img class="cover-art" src="img/c_art.webp" alt="Watercolor speech bubbles and green hills"><div class="cover-note">This guide is based on the 2023 JCS guideline on sleep-disordered breathing in cardiovascular disease, the Clinical Practice Guideline for Sleep Apnea Syndrome (SAS) 2020, and the Optimal Use Promotion Guideline for tirzepatide (obstructive sleep apnea). English translation of the Japanese original.</div>';
+    w.appendChild(c);
+    const u=el("div","card wide howcard"); u.style.marginTop="16px";
+    u.appendChild(el("h3",null,"How to use this guide"));
+    u.appendChild(el("p","phr","This guide is for people diagnosed with obstructive sleep apnea, to choose a treatment that suits them while talking with their healthcare team.<br>Go through the steps in order from Step 1 to get ready for that conversation."));
+    const cols=["#885E2D","#267268","#82610B","#A8465F","#466993"];
+    const ol=el("ol","howto");
+    ["Learn about obstructive sleep apnea","Learn about the treatment options","Compare the features, benefits and drawbacks of each option","Organize your thoughts about treatment","Prepare to talk with your healthcare team"].forEach((t,i)=>{ const li=el("li",null,`<b style="background:${cols[i]}">Step ${i+1}</b><span>${t}</span>`); ol.appendChild(li); });
+    u.appendChild(ol);
+    u.insertAdjacentHTML("beforeend",'<div class="hero" style="margin:14px 0 0;box-shadow:none"><img src="img/howto.webp" alt="Reading the guide carefully and writing notes to prepare for the conversation (text in Japanese)"></div>');
+    w.appendChild(u);
+    w.appendChild(resourcesCard());
+    return frag(w);
+  }
+  const STEP_RENDERERS={0:renderCover,1:renderStep1,2:renderStep2,3:renderStep3,4:renderStep4,5:renderStep5};
+  btnBack.addEventListener("click",()=>{ if(state.step>0){ state.step--; render(); window.scrollTo({top:0,behavior:"smooth"}); } });
+  btnNext.addEventListener("click",()=>{ if(state.step<TOTAL_STEPS){ state.step++; render(); window.scrollTo({top:0,behavior:"smooth"}); } else doSave(); });
+  btnNext.addEventListener("click",()=>persist());
+
+  /* ---------- この端末だけに保存（localStorage） ---------- */
+  const KEY="osa-da-2026-11-en";
+  function persist(){
+    try{ localStorage.setItem(KEY, JSON.stringify({savedAt:new Date().toLocaleString("ja-JP"), state})); return true; }catch(e){ return false; }
+  }
+  function restore(){
+    try{
+      const raw=localStorage.getItem(KEY); if(!raw) return;
+      const d=JSON.parse(raw), s=d.state||{};
+      const fit=(src,len,def)=>Array.isArray(src)&&src.length===len?src:new Array(len).fill(def);
+      state.step=Math.min(TOTAL_STEPS,Math.max(0,parseInt(s.step,10)||0));
+      state.symptomsSleep=fit(s.symptomsSleep,SYMPTOMS_SLEEP.length,false).map(Boolean);
+      state.symptomsWake=fit(s.symptomsWake,SYMPTOMS_WAKE.length,false).map(Boolean);
+      state.importance=fit(s.importance,IMPORTANCE_ITEMS.length,0).map(v=>Math.max(0,Math.min(6,parseInt(v,10)||0)));
+      state.concern=fit(s.concern,CONCERN_ITEMS.length,0).map(v=>Math.max(0,Math.min(6,parseInt(v,10)||0)));
+      Object.keys(state.notes).forEach(k=>{ if(s.notes&&typeof s.notes[k]==="string") state.notes[k]=s.notes[k]; });
+      if(s.bmi){ state.bmi.height=String(s.bmi.height||""); state.bmi.weight=String(s.bmi.weight||""); }
+      if(["Mild","Moderate","Severe","Not sure"].includes(s.severity)) state.severity=s.severity;
+      lastSaveResult=d.savedAt||null;
+    }catch(e){}
+  }
+  function doSave(){
+    const box=document.getElementById("saveStateBox");
+    if(persist()){ lastSaveResult=new Date().toLocaleString("ja-JP"); if(box){ box.className="save-state ok"; box.textContent=`Saved on this device (${lastSaveResult})`; } }
+    else if(box){ box.className="save-state err"; box.textContent="Could not save. Saving may be turned off in your browser settings."; }
+  }
+  function clearAll(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  }
+  let pt=null;
+  document.addEventListener("input",()=>{ clearTimeout(pt); pt=setTimeout(persist,400); });
+  document.addEventListener("click",e=>{ if(e.target.closest(".star-btn,.seg button,.check-item")){ clearTimeout(pt); pt=setTimeout(persist,200); } });
+  restore();
+  render();
+}
+</script>
+<script>(function(){var b=document.getElementById("viewToggle");function lbl(){b.textContent=document.documentElement.classList.contains("pc")?"📱 Mobile view":"💻 Desktop view";}lbl();b.addEventListener("click",function(){var toSp=document.documentElement.classList.contains("pc");try{localStorage.setItem("osa-da-view",toSp?"sp":"pc")}catch(e){}window.__applyView();lbl();window.scrollTo({top:0});});matchMedia("(min-width:1000px)").addEventListener("change",lbl);})();</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!rl){rl=true;location.reload();}});}</script>
+</body></html>
