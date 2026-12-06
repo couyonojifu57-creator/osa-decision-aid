@@ -471,6 +471,11 @@
     body,.app{background:#fff}
     .card,.rank{box-shadow:none;break-inside:avoid}
     .print-only{display:block}
+    .app{min-height:0!important;display:block!important;max-width:none!important}
+    main{padding:0 4px!important}
+    .sidenav,.hills{display:none!important}
+    .step>div{display:flex!important;flex-direction:column}
+    .memo-card{order:99}
   }
   @media(max-width:420px){.rank-top{grid-template-columns:auto 56px minmax(0,1fr);}.rank .ill{width:56px;height:44px}.rank-score{grid-column:1/-1;text-align:left}.rank-score small{display:inline;margin-left:6px}}
 
@@ -1015,10 +1020,12 @@
     sc.appendChild(el("h3",null,"チェックした症状"));
     const checked=[...SYMPTOMS_SLEEP.filter((_,i)=>state.symptomsSleep[i]),...SYMPTOMS_WAKE.filter((_,i)=>state.symptomsWake[i])];
     sc.appendChild(block(checked.length?pillRow(checked.map(t=>({text:t}))):el("div","empty-note","チェックした症状はありません")));
-    sc.appendChild(el("h3",null,"メモ"));
-    sc.appendChild(noteArea("気になる症状・希望する治療法","symptomsHope","例：CPAPを試してみたいが、旅行時の扱いが気になる"));
-    sc.appendChild(noteArea("医療者に相談したいこと","questions","例：費用の負担や、途中で治療法を変更できるか聞きたい"));
     w.appendChild(sc);
+    const mc=el("div","card wide memo-card");
+    mc.appendChild(el("h3",null,"メモ"));
+    mc.appendChild(noteArea("気になる症状・希望する治療法","symptomsHope","例：CPAPを試してみたいが、旅行時の扱いが気になる"));
+    mc.appendChild(noteArea("医療者に相談したいこと","questions","例：費用の負担や、途中で治療法を変更できるか聞きたい"));
+    w.appendChild(mc);
 
 
     const cp=el("div","card wide"); cp.appendChild(el("h3",null,"CPAP・ゼップバウンドで治療を続ける方へ"));
