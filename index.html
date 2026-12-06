@@ -63,7 +63,7 @@
   .card h4{font-size:14px;margin:14px 0 6px;color:var(--accent-deep);}
   .card p{font-size:16px;line-height:1.8;color:var(--ink-soft);margin:0 0 8px;}
   .card p:last-child{margin-bottom:0;}
-  .note-s{font-size:13px!important;color:var(--muted)!important;line-height:1.7!important;}
+  .note-s{font-size:14.5px!important;color:var(--muted)!important;line-height:1.7!important;}
 
   .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;}
   .stat{flex:1 1 120px;background:var(--surface-2);border-radius:12px;padding:10px 12px;}
@@ -146,7 +146,7 @@
   .sq{display:inline-flex;gap:2px;}
   .sq i{width:9px;height:9px;border:1px solid var(--sq-on);border-radius:2px;display:block;}
   .sq i.on{background:var(--sq-on);}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-soft);margin:12px 0 4px;}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink-soft);margin:12px 0 4px;}
   .legend span{display:inline-flex;align-items:center;gap:6px;}
 
   .cost-list{display:flex;flex-direction:column;}
@@ -156,8 +156,8 @@
   .cost-amt{font-size:14px;font-weight:700;color:var(--accent-deep);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
   .cost-sub{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.6;}
 
-  .reassure{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.75;color:var(--accent-deep);}
-  .reassure .ic{flex:0 0 22px;width:22px;height:22px;}
+  .reassure{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:16.5px;line-height:1.8;color:var(--accent-deep);}
+  .reassure .ic{flex:0 0 24px;width:24px;height:24px;margin-top:2px}
   .reassure .ic svg{width:100%;height:100%;display:block;}
 
   .compare-item{padding:10px 0;border-bottom:1px solid var(--line);}
@@ -931,7 +931,7 @@
     w.appendChild(el("h2",null,"治療に関する自分の考えを整理する"));
     w.appendChild(el("p","lede","現在の困り事や関心に合わせて、★（1つ）〜★★★★★★（6つ）で重みづけしてみましょう。全く重要でない／問題でない場合は★をつけなくてかまいません。"));
     w.appendChild(hero("img/talk.webp","医療者と患者・家族が話し合う様子"));
-    w.appendChild(reassureBox("正解はありません。★をつけると、STEP 5で「あなたが優先していること」と、それに照らした治療法の並びが表示されます。<br>医療者と一緒に考えるための材料です。"));
+    w.appendChild(reassureBox("正解はありません。<br>★をつけると、STEP 5で「あなたが優先していること」と、それに照らした治療法の並びが表示されます。<br>医療者と一緒に考えるための材料です。"));
     w.appendChild(ratingCard("重要でない","重要である","（１）何を優先して治療したいか：今のあなたにとって、どのくらい重要ですか？",IMPORTANCE_ITEMS,state.importance,"imp","importanceOther"));
     w.appendChild(ratingCard("問題でない","問題である","（２）何を避けたいか：今のあなたにとって、どのくらい問題ですか？",CONCERN_ITEMS,state.concern,"con","concernOther"));
     return frag(w);
