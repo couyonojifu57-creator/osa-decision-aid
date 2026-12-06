@@ -11,8 +11,8 @@
   :root{
     --ink:#1E2439; --ink-soft:#3A4160; --muted:#636B85; --paper:#F4F6FB; --surface:#FFFFFF; --surface-2:#EEF1F8; --line:#DCE1EE;
     --accent:#3C6E8F; --accent-deep:#274A61; --accent-soft:#DCEAF0; --gold:#B98A3D; --gold-soft:#F4E9D6;
-    --good:#3F7D5C; --good-soft:#DFEEE6; --caution:#A15A3A; --caution-soft:#F3E4DA; --star-off:#D6DCEA; --star-on:#C98A3E;
-    --sq-on:#7FA6D9;
+    --good:#397153; --good-soft:#DFEEE6; --caution:#985537; --caution-soft:#F3E4DA; --star-off:#99A8CB; --star-on:#B07631;
+    --sq-on:#5085CB;
     --shadow: 0 1px 2px rgba(30,36,57,0.06), 0 8px 24px rgba(30,36,57,0.08);
     --radius: 16px; color-scheme: light;
   }
@@ -178,8 +178,8 @@
   .rate-label{font-size:15px;margin-bottom:6px;line-height:1.5;}
   .stars{display:flex;gap:2px;flex-wrap:wrap;}
   .star-btn{width:44px;height:44px;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-  .star-btn svg{width:26px;height:26px;fill:var(--star-off);transition:fill .12s;}
-  .star-btn.on svg{fill:var(--star-on);}
+  .star-btn svg{width:28px;height:28px;fill:#fff;stroke:var(--star-off);stroke-width:1.6;stroke-linejoin:round;transition:fill .12s;}
+  .star-btn.on svg{fill:var(--star-on);stroke:var(--star-on);}
   .star-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px;}
   .rate-scale-caption{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:16px;}
 
@@ -222,11 +222,11 @@
   .btn[disabled]{opacity:.45;cursor:not-allowed;}
 
   /* ===== colour: 冊子のSTEPタブ色 ===== */
-  main[data-step="1"]{--sc:#B07A3A;--sc-soft:#F3E8D7;}
-  main[data-step="2"]{--sc:#2F8F82;--sc-soft:#D9EFEB;}
-  main[data-step="3"]{--sc:#B8890F;--sc-soft:#F8EBC4;}
-  main[data-step="4"]{--sc:#B9566F;--sc-soft:#F6DDE2;}
-  main[data-step="5"]{--sc:#4A6F9C;--sc-soft:#DCE5F1;}
+  main[data-step="1"]{--sc:#885E2D;--sc-soft:#F3E8D7;}
+  main[data-step="2"]{--sc:#267268;--sc-soft:#D9EFEB;}
+  main[data-step="3"]{--sc:#82610B;--sc-soft:#F8EBC4;}
+  main[data-step="4"]{--sc:#A8465F;--sc-soft:#F6DDE2;}
+  main[data-step="5"]{--sc:#466993;--sc-soft:#DCE5F1;}
   :root[data-theme="dark"] main{--sc-soft:#2A2F45;}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) main{--sc-soft:#2A2F45;}}
   .progress-seg:nth-child(1)::after{background:#C9A06A}
@@ -290,8 +290,8 @@
 
   /* ===== 冊子の表紙の世界観：生成りの紙・白いページ・水彩・丸ゴシック ===== */
   :root{
-    --ink:#2E3557; --ink-soft:#474D6B; --muted:#7B7366; --paper:#F6EEE6; --surface:#FFFFFF; --surface-2:#F8F2EA; --line:#EADFD3;
-    --accent:#3E9688; --accent-deep:#2B7368; --accent-soft:#DFF1EC; --gold:#A3804F; --gold-soft:#F5EBDC;
+    --ink:#2E3557; --ink-soft:#3F445F; --muted:#6A6358; --paper:#F6EEE6; --surface:#FFFFFF; --surface-2:#F8F2EA; --line:#EADFD3;
+    --accent:#2E7066; --accent-deep:#246057; --accent-soft:#DFF1EC; --gold:#7D623D; --gold-soft:#F5EBDC;
     --teal-line:#7CC6B8; --pink-line:#F2B3C4;
     --shadow:0 1px 2px rgba(120,95,60,.06),0 10px 26px rgba(120,95,60,.09);
   }
@@ -320,9 +320,9 @@
   /* 表紙 */
   .cover{background:#fff;color:#2E3557;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative;}
   .cover-top{position:relative;padding:34px 26px 18px;}
-  .cover .en{font-size:14px;color:#6FB8AA;font-weight:700;margin:0 0 10px;letter-spacing:.01em}
-  .cover h1{font-size:clamp(26px,6.4vw,38px);line-height:1.25;color:#A3804F;margin:0 0 10px;}
-  .cover .sub{font-size:clamp(18px,4.4vw,24px);color:#6FB8AA;font-weight:700;margin:0 0 18px;}
+  .cover .en{font-size:14px;color:#3A756A;font-weight:700;margin:0 0 10px;letter-spacing:.01em}
+  .cover h1{font-size:clamp(26px,6.4vw,38px);line-height:1.25;color:#7D623D;margin:0 0 10px;}
+  .cover .sub{font-size:clamp(18px,4.4vw,24px);color:#3A756A;font-weight:700;margin:0 0 18px;}
   .cover .lead{font-size:16px;line-height:1.9;margin:0;}
   .cover-art{display:block;width:100%;height:auto;}
   .cover-note{font-size:13px;line-height:1.7;color:#5B6078;padding:12px 22px 18px;background:#fff;}
@@ -704,7 +704,7 @@
     btnNext.textContent = state.step===0 ? "はじめる" : state.step===TOTAL_STEPS ? "この端末に保存" : "次へ";
     main.dataset.step=state.step;
     const sn=document.getElementById("sideNav"); sn.innerHTML="";
-    [["表紙","#A3804F"],["STEP 1　知る","#C9A06A"],["STEP 2　選択肢を知る","#5FB3A6"],["STEP 3　比較する","#E0B83A"],["STEP 4　考えを整理する","#DB8AA0"],["STEP 5　話し合う準備","#7C9CC6"]].forEach(([t,c],i)=>{
+    [["表紙","#7D623D"],["STEP 1　知る","#C9A06A"],["STEP 2　選択肢を知る","#5FB3A6"],["STEP 3　比較する","#E0B83A"],["STEP 4　考えを整理する","#DB8AA0"],["STEP 5　話し合う準備","#7C9CC6"]].forEach(([t,c],i)=>{
       const b=el("button",i===state.step?"on":"",`<i></i><span>${t}</span>`); b.type="button"; b.style.setProperty("--c",c);
       b.addEventListener("click",()=>{ state.step=i; persist(); render(); window.scrollTo({top:0}); }); sn.appendChild(b);
     });
@@ -1094,7 +1094,7 @@
     const u=el("div","card wide howcard"); u.style.marginTop="16px";
     u.appendChild(el("h3",null,"この手引きの使い方"));
     u.appendChild(el("p",null,"「閉塞性睡眠時無呼吸症候群」と診断された方が、医療者と話し合いながら自分にあった治療法を選ぶためのものです。ステップ1から順に進むと、医療者との話し合いにむけた準備ができます。"));
-    const cols=["#B07A3A","#2F8F82","#B8890F","#B9566F","#4A6F9C"];
+    const cols=["#885E2D","#267268","#82610B","#A8465F","#466993"];
     const ol=el("ol","howto");
     ["閉塞性睡眠時無呼吸症候群について知る","治療の選択肢について知る","各選択肢の特徴や長所・短所を比べる","治療に関する自分の考えを整理する","医療者と話し合うための準備をする"].forEach((t,i)=>{ const li=el("li",null,`<b style="background:${cols[i]}">ステップ${i+1}</b><span>${t}</span>`); ol.appendChild(li); });
     u.appendChild(ol);
