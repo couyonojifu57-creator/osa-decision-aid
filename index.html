@@ -320,9 +320,6 @@
   /* 表紙 */
   .cover{background:#fff;color:#2E3557;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative;}
   .cover-top{position:relative;padding:34px 26px 18px;}
-  .cover-top::before,.cover-top::after{content:"";position:absolute;top:14px;height:72%;width:46%;border-top:2px solid;}
-  .cover-top::before{left:14px;border-left:2px solid;border-color:#7CC6B8;}
-  .cover-top::after{right:14px;border-right:2px solid;border-color:#F2B3C4;}
   .cover .en{font-size:14px;color:#6FB8AA;font-weight:700;margin:0 0 10px;letter-spacing:.01em}
   .cover h1{font-size:clamp(26px,6.4vw,38px);line-height:1.25;color:#A3804F;margin:0 0 10px;}
   .cover .sub{font-size:clamp(18px,4.4vw,24px);color:#6FB8AA;font-weight:700;margin:0 0 18px;}
@@ -366,10 +363,14 @@
     html.pc .cover{display:block}
     html.pc .cover-art{display:none}
     html.pc .cover-top{background:#fff url(img/c_wide.webp) right bottom/cover no-repeat;aspect-ratio:2200/891;min-height:400px;padding:60px 64px 40px}
-    html.pc .cover-top>*{max-width:520px;position:relative;z-index:1}
-    html.pc .cover-top::before{left:32px;top:32px;width:280px;height:300px}
-    html.pc .cover-top::after{left:324px;right:auto;top:32px;width:280px;height:300px}
-    html.pc .cover h1{font-size:42px;white-space:nowrap}
+    html.pc .cover-top>*{position:relative;z-index:1;text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 3px #fff}
+    html.pc .cover-top br{display:none}
+    html.pc .cover-top{background-position:40% bottom;min-height:360px}
+    html.pc .howcard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:28px;align-items:center}
+    html.pc .howcard>h3,html.pc .howcard>p{grid-column:1/-1}
+    html.pc .howcard>.howto{grid-column:1;margin:0}
+    html.pc .howcard>.hero{grid-column:2;margin:0!important}
+    html.pc .cover h1{font-size:clamp(30px,3vw,42px);white-space:nowrap}
     html.pc .cover .sub{font-size:26px;white-space:nowrap}
     html.pc .cover .lead{font-size:17px;white-space:nowrap;text-shadow:0 0 6px #fff,0 0 6px #fff}
     html.pc .seg button{flex:0 1 160px}
@@ -1088,7 +1089,7 @@
     const c=el("div","cover");
     c.innerHTML='<div class="cover-top"><p class="en">Decision Aid for Obstructive Sleep Apnea</p><h1>治療法を一緒に<br>選ぶための手引き</h1><p class="sub">閉塞性睡眠時無呼吸症候群</p><p class="lead">閉塞性睡眠時無呼吸症候群の特徴を知って<br>自分にあった治療法を選びましょう</p></div><img class="cover-art" src="img/c_art.webp" alt="水彩の吹き出しと緑の丘のイラスト"><div class="cover-note">この手引きは、2023年改訂版循環器領域における睡眠呼吸障害の診断・治療に関するガイドライン／睡眠時無呼吸症候群（SAS）の診療ガイドライン2020／最適使用推進ガイドライン チルゼパチド〜閉塞性睡眠時無呼吸症候群〜にもとづいて作成されています。</div>';
     w.appendChild(c);
-    const u=el("div","card"); u.style.marginTop="16px";
+    const u=el("div","card wide howcard"); u.style.marginTop="16px";
     u.appendChild(el("h3",null,"この手引きの使い方"));
     u.appendChild(el("p",null,"「閉塞性睡眠時無呼吸症候群」と診断された方が、医療者と話し合いながら自分にあった治療法を選ぶためのものです。ステップ1から順に進むと、医療者との話し合いにむけた準備ができます。"));
     const cols=["#B07A3A","#2F8F82","#B8890F","#B9566F","#4A6F9C"];
