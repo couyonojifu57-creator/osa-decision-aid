@@ -518,6 +518,14 @@
   html.pc br.sb{display:inline}
   html.pc main p,html.pc main li,html.pc .reassure{text-wrap:wrap}
   html.pc .card p.phr{max-width:none}
+  .txlink{all:unset;cursor:pointer;display:inline-flex;flex-direction:inherit;align-items:center;gap:inherit;color:inherit;font:inherit;border-radius:8px}
+  table.cert thead .txlink{flex-direction:column;gap:4px}
+  .txlink u{text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--tc,currentColor) 70%,transparent);text-underline-offset:4px;text-decoration-thickness:2px}
+  .txlink:hover u{text-decoration-style:solid}
+  .txlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .back3{position:fixed;right:16px;bottom:88px;z-index:30;border:none;border-radius:999px;background:var(--accent-deep);color:#fff;font:inherit;font-size:15px;font-weight:700;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+  .back3[hidden]{display:none}
+  @media print{.back3{display:none!important}}
 </style><script>(function(){var mq=matchMedia("(min-width:1000px)");function a(){var sp=false;try{sp=localStorage.getItem("osa-da-view")==="sp"}catch(e){}document.documentElement.classList.toggle("pc",mq.matches&&!sp);document.documentElement.classList.toggle("wide",mq.matches);}a();mq.addEventListener("change",a);window.__applyView=a;})();</script>
 </head><body>
 
@@ -764,6 +772,7 @@
       const b=el("button",i===state.step?"on":"",`<i></i><span>${t}</span>`); b.type="button"; b.style.setProperty("--c",c);
       b.addEventListener("click",()=>{ state.step=i; persist(); render(); window.scrollTo({top:0}); }); sn.appendChild(b);
     });
+    if(state.step!==2) from3=false; backPill.hidden=!(from3&&state.step===2);
     main.innerHTML="";
     const s=el("div","step"); s.appendChild(STEP_RENDERERS[state.step]()); main.appendChild(s);
   }
@@ -888,7 +897,7 @@
     return frag(w);
   }
   function txCard(tx){
-    const card=el("div","tx-card"+(tx.sub?" sub":""));
+    const card=el("div","tx-card"+(tx.sub?" sub":"")); card.dataset.tx=tx.id;
     card.style.setProperty("--tc",tx.color);
     const head=el("div","tx-head");
     head.insertAdjacentHTML("beforeend",illBox(tx.img,tx.short+"のイラスト"));
@@ -910,7 +919,19 @@
     body.appendChild(d); card.appendChild(body);
     return card;
   }
-  let txSel=0;
+  let txSel=0, from3=false;
+  function goTx(i){
+    txSel=i; from3=true; state.step=2; persist(); render();
+    requestAnimationFrame(()=>{
+      const pc=document.documentElement.classList.contains("pc");
+      const t=pc?main.querySelector(".md"):main.querySelector('.sp-only [data-tx="'+TREATMENTS[i].id+'"]');
+      if(t){ const y=t.getBoundingClientRect().top+window.scrollY-(pc?90:80); window.scrollTo({top:Math.max(0,y)}); } else window.scrollTo({top:0});
+    });
+  }
+  const backPill=document.createElement("button"); backPill.type="button"; backPill.className="back3 no-print"; backPill.textContent="← STEP 3 の比較表にもどる"; backPill.hidden=true;
+  backPill.addEventListener("click",()=>{ from3=false; state.step=3; persist(); render(); window.scrollTo({top:0}); });
+  document.body.appendChild(backPill);
+  main.addEventListener("click",e=>{ const b=e.target.closest("[data-goto]"); if(b) goTx(parseInt(b.dataset.goto,10)); });
   function masterDetail(){
     const md=el("div","md pc-only wide");
     const list=el("div","md-list"), pane=el("div");
@@ -945,12 +966,12 @@
     const w=document.createDocumentFragment();
     w.appendChild(el("div","eyebrow",'<span class="dot"></span>STEP 3 ・ 比較する'));
     w.appendChild(el("h2",null,"各選択肢の特徴や長所・短所を比べる"));
-    w.appendChild(el("p","lede","治療の選択肢には、それぞれ長所と短所があります。7つの治療法を並べて比較してみます。"));
+    w.appendChild(el("p","lede","治療の選択肢には、それぞれ長所と短所があります。7つの治療法を並べて比較してみます。治療法の名前を押すと、STEP 2 の説明を見られます。"));
 
     const cc=el("div","card wide");
     cc.appendChild(el("h3",null,"長所：効果の確信の大きさ"));
     cc.appendChild(el("p","note-s","■は、臨床研究のデータをもとに計算された、その治療法の効果の推定値に対する確信の大きさです。塗りつぶしのないところは、臨床研究のデータが十分にそろっておらず、推定できなかったことを示します。表は横にスクロールできます。"));
-    let t='<div class="scroll"><table class="cert"><thead><tr><th></th>'+TREATMENTS.map(x=>`<th style="--tc:${x.color}">${illBox(x.img,"")}${x.short.replace("＋",'<br class="sp">＋')}</th>`).join("")+'</tr></thead><tbody>';
+    let t='<div class="scroll"><table class="cert"><thead><tr><th></th>'+TREATMENTS.map((x,i)=>`<th style="--tc:${x.color}"><button type="button" class="txlink" data-goto="${i}" title="STEP 2 の説明を見る">${illBox(x.img,"")}<u>${x.short.replace("＋",'<br class="sp">＋')}</u></button></th>`).join("")+'</tr></thead><tbody>';
     OUTCOMES.forEach((o,i)=>{ t+=`<tr><th>${o}</th>`+TREATMENTS.map(x=>`<td>${sq(x.cert[i])}</td>`).join("")+'</tr>'; });
     t+='</tbody></table></div>';
     cc.appendChild(el("div",null,t));
@@ -959,16 +980,16 @@
     w.appendChild(cc);
 
     const ov=el("div","card wide pc-only"); ov.appendChild(el("h3",null,"適応・費用・短所"));
-    ov.appendChild(el("div",null,'<table class="wt ov"><thead><tr><th style="width:24%">治療法</th><th style="width:19%">適応（対象となる方）</th><th style="width:22%">費用（3割負担の目安）</th><th>短所</th></tr></thead><tbody>'+TREATMENTS.map(tx=>`<tr style="--tc:${tx.color}"><th><span></span>${tx.name.replace("（口腔内装置）","")}</th><td>${tx.fit}</td><td>${tx.costKind?tx.costKind+" ":""}${tx.cost}<small>${tx.costNote}</small></td><td>${tx.cons}</td></tr>`).join("")+'</tbody></table>'));
+    ov.appendChild(el("div",null,'<table class="wt ov"><thead><tr><th style="width:24%">治療法</th><th style="width:19%">適応（対象となる方）</th><th style="width:22%">費用（3割負担の目安）</th><th>短所</th></tr></thead><tbody>'+TREATMENTS.map((tx,i)=>`<tr style="--tc:${tx.color}"><th><span></span><button type="button" class="txlink" data-goto="${i}" title="STEP 2 の説明を見る"><u>${tx.name.replace("（口腔内装置）","")}</u></button></th><td>${tx.fit}</td><td>${tx.costKind?tx.costKind+" ":""}${tx.cost}<small>${tx.costNote}</small></td><td>${tx.cons}</td></tr>`).join("")+'</tbody></table>'));
     ov.appendChild(el("p","note-s","※費用は、加入している保険や年齢・所得によって異なります。最新の金額は医療機関で確認してください。"));
     w.appendChild(ov);
     const fit=el("div","card sp-only"); fit.appendChild(el("h3",null,"適応（対象となる方）"));
-    TREATMENTS.forEach(tx=>{ const it=el("div","compare-item"); it.style.setProperty("--tc",tx.color); it.appendChild(el("div","compare-name",tx.name)); it.appendChild(el("div","compare-text",tx.fit)); fit.appendChild(it); });
+    TREATMENTS.forEach((tx,i)=>{ const it=el("div","compare-item"); it.style.setProperty("--tc",tx.color); it.appendChild(el("div","compare-name",`<button type="button" class="txlink" data-goto="${i}"><u>${tx.name}</u></button>`)); it.appendChild(el("div","compare-text",tx.fit)); fit.appendChild(it); });
     w.appendChild(fit);
 
     const cost=el("div","card sp-only"); cost.appendChild(el("h3",null,"費用の目安（3割負担）"));
     const cl=el("div","cost-list");
-    TREATMENTS.forEach(tx=>{ cl.appendChild(el("div","cost-item",`<div class="cost-name compare-name" style="--tc:${tx.color}">${tx.name}</div><div class="cost-amt">${tx.costKind?tx.costKind+" ":""}${tx.cost}</div><div class="cost-sub">${tx.costNote}</div>`)); });
+    TREATMENTS.forEach((tx,i)=>{ cl.appendChild(el("div","cost-item",`<div class="cost-name compare-name" style="--tc:${tx.color}"><button type="button" class="txlink" data-goto="${i}"><u>${tx.name}</u></button></div><div class="cost-amt">${tx.costKind?tx.costKind+" ":""}${tx.cost}</div><div class="cost-sub">${tx.costNote}</div>`)); });
     cost.appendChild(cl);
     cost.appendChild(el("p","note-s","※費用は、加入している保険や年齢・所得によって異なります。最新の金額は医療機関で確認してください。"));
     w.appendChild(cost);
