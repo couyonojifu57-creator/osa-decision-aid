@@ -526,6 +526,23 @@
   .back3{position:fixed;right:16px;bottom:88px;z-index:30;border:none;border-radius:999px;background:var(--accent-deep);color:#fff;font:inherit;font-size:15px;font-weight:700;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
   .back3[hidden]{display:none}
   @media print{.back3{display:none!important}}
+  /* 確信度の表：記号を大きく、セルの濃さでも確かさを示す */
+  .sq{gap:3px}
+  .sq i{width:12px;height:12px;border-width:1.5px}
+  html.pc .sq i{width:14px;height:14px}
+  table.cert td{padding:9px 6px}
+  table.cert td.lv4,.cert-legend>.lv4{background:color-mix(in srgb,var(--sq-on) 34%,var(--surface))!important}
+  table.cert td.lv3,.cert-legend>.lv3{background:color-mix(in srgb,var(--sq-on) 22%,var(--surface))!important}
+  table.cert td.lv2,.cert-legend>.lv2{background:color-mix(in srgb,var(--sq-on) 12%,var(--surface))!important}
+  table.cert td.lv1,.cert-legend>.lv1{background:color-mix(in srgb,var(--sq-on) 5%,var(--surface))!important}
+  table.cert td.lv0,.cert-legend>.lv0{background:var(--surface)!important}
+  table.cert td{border-left:2px solid var(--surface)}
+  .cert-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .cert-legend b{flex:0 0 100%;font-size:15px;color:var(--ink)}
+  .cert-legend .sq{padding:0;border:none;background:none!important}
+  .cert-legend>span{gap:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}
+  .cert-notes{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:16px;color:var(--ink-soft);line-height:1.7}
+  html.pc .cert-notes{font-size:17px}
 </style><script>(function(){var mq=matchMedia("(min-width:1000px)");function a(){var sp=false;try{sp=localStorage.getItem("osa-da-view")==="sp"}catch(e){}document.documentElement.classList.toggle("pc",mq.matches&&!sp);document.documentElement.classList.toggle("wide",mq.matches);}a();mq.addEventListener("change",a);window.__applyView=a;})();</script>
 </head><body>
 
@@ -972,11 +989,11 @@
     cc.appendChild(el("h3",null,"長所：効果の確信の大きさ"));
     cc.appendChild(el("p","note-s","■は、臨床研究のデータをもとに計算された、その治療法の効果の推定値に対する確信の大きさです。塗りつぶしのないところは、臨床研究のデータが十分にそろっておらず、推定できなかったことを示します。表は横にスクロールできます。"));
     let t='<div class="scroll"><table class="cert"><thead><tr><th></th>'+TREATMENTS.map((x,i)=>`<th style="--tc:${x.color}"><button type="button" class="txlink" data-goto="${i}" title="STEP 2 の説明を見る">${illBox(x.img,"")}<u>${x.short.replace("＋",'<br class="sp">＋')}</u></button></th>`).join("")+'</tr></thead><tbody>';
-    OUTCOMES.forEach((o,i)=>{ t+=`<tr><th>${o}</th>`+TREATMENTS.map(x=>`<td>${sq(x.cert[i])}</td>`).join("")+'</tr>'; });
+    OUTCOMES.forEach((o,i)=>{ t+=`<tr><th>${o}</th>`+TREATMENTS.map(x=>`<td class="lv${x.cert[i]}">${sq(x.cert[i])}</td>`).join("")+'</tr>'; });
     t+='</tbody></table></div>';
     cc.appendChild(el("div",null,t));
-    cc.appendChild(el("div","legend",`<span>${sq(4)}強い確信がある</span><span>${sq(3)}中程度の確信がある</span><span>${sq(2)}限定的な確信がある</span><span>${sq(1)}ほとんど確信がもてない</span><span>${sq(0)}データなし</span>`));
-    cc.appendChild(el("p","note-s","※1 心血管障害に関連する各種の検査データの改善　※2 血液中に含まれる糖の濃度の改善　※3 血液中に含まれるコレステロールや中性脂肪（トリグリセライド）などの脂質の濃度の改善"));
+    cc.appendChild(el("div","legend cert-legend",`<b>見方</b><span class="lv4">${sq(4)}強い確信がある</span><span class="lv3">${sq(3)}中程度の確信がある</span><span class="lv2">${sq(2)}限定的な確信がある</span><span class="lv1">${sq(1)}ほとんど確信がもてない</span><span class="lv0">${sq(0)}データなし</span>`));
+    cc.appendChild(el("ul","cert-notes","<li>※1 心血管障害に関連する各種の検査データの改善</li><li>※2 血液中に含まれる糖の濃度の改善</li><li>※3 血液中に含まれるコレステロールや中性脂肪（トリグリセライド）などの脂質の濃度の改善</li>"));
     w.appendChild(cc);
 
     const ov=el("div","card wide pc-only"); ov.appendChild(el("h3",null,"適応・費用・短所"));
