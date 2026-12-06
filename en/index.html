@@ -576,6 +576,10 @@
   html:not(.pc).menu-open .sidenav button{display:flex;align-items:center;gap:10px;text-align:left;border:none;background:none;font:inherit;font-size:16px;color:var(--ink);padding:12px;border-radius:10px;cursor:pointer;min-height:48px}
   html:not(.pc).menu-open .sidenav button i{flex:0 0 12px;height:12px;border-radius:50%;background:var(--c)}
   html:not(.pc).menu-open .sidenav button.on{background:var(--surface-2);font-weight:700}
+  .menubtn{gap:6px}
+  .menubtn .menuic{width:15px;height:15px;flex:0 0 15px;display:block;transform:translateY(1px)}
+  .menubtn span{display:block;line-height:1}
+  .menubtn{padding:7px 13px}
   .menu-scrim{display:none}
   @media(max-width:400px){html:not(.pc) .topbar .brand .step-label{display:none}}
   html:not(.pc).menu-open .menu-scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.25)}
@@ -594,7 +598,7 @@
   <div class="topbar">
     <div class="brand">
       <div class="name serif">Choosing Treatment Together</div>
-      <div class="right"><a class="langlink" href="./" hreflang="ja" lang="ja">日本語</a><button type="button" class="viewtoggle" id="viewToggle"></button><button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="sideNav"><span aria-hidden="true">☰</span> Menu</button><div class="step-label" id="stepLabel">Step 1 / 5</div></div>
+      <div class="right"><a class="langlink" href="./" hreflang="ja" lang="ja">日本語</a><button type="button" class="viewtoggle" id="viewToggle"></button><button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="sideNav"><svg class="menuic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button><div class="step-label" id="stepLabel">Step 1 / 5</div></div>
     </div>
     <div class="progress-track" id="progressTrack"></div>
   </div>
