@@ -441,13 +441,8 @@
     html.pc .tx-wide{margin:0}
     html.pc .tx-wide .tx-head .ill{width:140px;height:100px;flex:0 0 140px}
     html.pc .tx-wide .tx-title{font-size:20px}
-    html.pc .tx-wide .tx-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;padding:18px 20px}
-    html.pc .tx-wide .tx-row{grid-template-columns:52px minmax(0,1fr)}
-    html.pc .tx-wide .tx-row:nth-child(1){grid-column:1;grid-row:1}
-    html.pc .tx-wide .tx-row:nth-child(2){grid-column:1;grid-row:2/span 2}
-    html.pc .tx-wide .tx-row:nth-child(3){grid-column:2;grid-row:1}
-    html.pc .tx-wide .tx-row:nth-child(4){grid-column:2;grid-row:2}
-    html.pc .tx-wide .tx-row:nth-child(5){grid-column:2;grid-row:3}
+    html.pc .tx-wide .tx-body{display:flex;flex-direction:column;gap:6px;padding:18px 22px}
+    html.pc .tx-wide .tx-row{grid-template-columns:64px minmax(0,1fr)}
     html.pc .tx-wide details.flow{grid-column:1/-1}
     html.pc .tx-wide .flow-list{flex-direction:row;gap:10px}
     html.pc .tx-wide .flow-stage{flex:1 1 0;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:10px}
@@ -512,11 +507,15 @@
   html.pc table.cert thead th{font-size:14.5px}
   html.pc table.ov td small{font-size:14.5px}
   html.pc .note-s{font-size:15.5px!important}
-  html.pc .card p,html.pc .step .lede,html.pc details.faq p,html.pc .reassure>span:last-child{max-width:42em}
   html.pc .rank-why{font-size:16px}
 
   :root[data-theme="dark"] main[data-step="1"]{--sc:#D9B27A}:root[data-theme="dark"] main[data-step="2"]{--sc:#6FC7B8}:root[data-theme="dark"] main[data-step="3"]{--sc:#E0C060}:root[data-theme="dark"] main[data-step="4"]{--sc:#E89AAE}:root[data-theme="dark"] main[data-step="5"]{--sc:#9DB8DE}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) main[data-step="1"]{--sc:#D9B27A}:root:not([data-theme="light"]) main[data-step="2"]{--sc:#6FC7B8}:root:not([data-theme="light"]) main[data-step="3"]{--sc:#E0C060}:root:not([data-theme="light"]) main[data-step="4"]{--sc:#E89AAE}:root:not([data-theme="light"]) main[data-step="5"]{--sc:#9DB8DE}}
+  .phr{word-break:keep-all;overflow-wrap:anywhere}
+  br.sb{display:none}
+  html.pc br.sb{display:inline}
+  html.pc main p,html.pc main li,html.pc .reassure{text-wrap:wrap}
+  html.pc .card p.phr{max-width:none}
 </style><script>(function(){var mq=matchMedia("(min-width:1000px)");function a(){var sp=false;try{sp=localStorage.getItem("osa-da-view")==="sp"}catch(e){}document.documentElement.classList.toggle("pc",mq.matches&&!sp);document.documentElement.classList.toggle("wide",mq.matches);}a();mq.addEventListener("change",a);window.__applyView=a;})();</script>
 </head><body>
 
@@ -767,6 +766,21 @@
     const s=el("div","step"); s.appendChild(STEP_RENDERERS[state.step]()); main.appendChild(s);
   }
 
+  /* 文の区切り（。）で改行：PC表示のみ有効（.sb は SP では非表示） */
+  function sentenceBreaks(root){
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+      if(!/。(?=[^」』）)\s])/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      const e=n.parentElement; if(!e||!e.closest("p,li,.reassure")||e.closest("table,button,label,textarea,.phr,.cover-note,.no-sb")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; }});
+    const list=[]; while(tw.nextNode()) list.push(tw.currentNode);
+    list.forEach(n=>{
+      const parts=n.nodeValue.split(/(?<=。)(?=[^」』）)\s])/), f=document.createDocumentFragment();
+      parts.forEach((t,i)=>{ if(i){ const b=document.createElement("br"); b.className="sb"; f.appendChild(b);} f.appendChild(document.createTextNode(t)); });
+      n.parentNode.replaceChild(f,n);
+    });
+  }
+  new MutationObserver(()=>sentenceBreaks(main)).observe(main,{childList:true,subtree:true});
+
   /* ---------- Step 1 ---------- */
   function renderStep1(){
     const w=document.createDocumentFragment();
@@ -777,7 +791,7 @@
     w.appendChild(reassureBox("この手引きは、睡眠ポリグラフ検査などの客観的な検査を受け、診断された方のためのものです。ひとりで決めるためのものではなく、ここで整理したことを持って、医療者と一緒に相談しながら治療法を選びます。"));
 
     const c=el("div","card");
-    c.appendChild(el("h3",null,"経験しやすい症状（あてはまるものを選んでください）"));
+    c.appendChild(el("h3","phr","経験しやすい症状<wbr>（あてはまるものを<wbr>選んでください）"));
     c.appendChild(el("div","subhead","眠っているとき"));
     const g1=el("div","check-grid"); SYMPTOMS_SLEEP.forEach((t,i)=>g1.appendChild(makeCheckItem(t,state.symptomsSleep,i))); c.appendChild(g1);
     c.appendChild(el("div","subhead","起きているとき"));
@@ -1150,7 +1164,7 @@
     w.appendChild(c);
     const u=el("div","card wide howcard"); u.style.marginTop="16px";
     u.appendChild(el("h3",null,"この手引きの使い方"));
-    u.appendChild(el("p",null,"「閉塞性睡眠時無呼吸症候群」と診断された方が、医療者と話し合いながら自分にあった治療法を選ぶためのものです。ステップ1から順に進むと、医療者との話し合いにむけた準備ができます。"));
+    u.appendChild(el("p","phr","「閉塞性睡眠時無呼吸症候群」と<wbr>診断された方が、<wbr>医療者と<wbr>話し合いながら<wbr>自分にあった<wbr>治療法を<wbr>選ぶための<wbr>ものです。<br>ステップ1から<wbr>順に進むと、<wbr>医療者との<wbr>話し合いに<wbr>むけた<wbr>準備ができます。"));
     const cols=["#885E2D","#267268","#82610B","#A8465F","#466993"];
     const ol=el("ol","howto");
     ["閉塞性睡眠時無呼吸症候群について知る","治療の選択肢について知る","各選択肢の特徴や長所・短所を比べる","治療に関する自分の考えを整理する","医療者と話し合うための準備をする"].forEach((t,i)=>{ const li=el("li",null,`<b style="background:${cols[i]}">ステップ${i+1}</b><span>${t}</span>`); ol.appendChild(li); });
