@@ -327,7 +327,7 @@ T = [
 ('閉塞性睡眠時無呼吸症候群について', 'About obstructive sleep apnea'),
 ('睡眠中にのどの奥の柔らかい部分や舌の根元が下がり、気道（息の通り道）をふさいでしまい、呼吸ができなくなってしまうことを言います。',
  'During sleep, the soft tissue at the back of the throat and the base of the tongue drop down and block the airway, so you cannot breathe.'),
-('健康な場合と、閉塞性睡眠時無呼吸症候群がある場合の気道の図', 'Diagram of the airway in a healthy person and in a person with obstructive sleep apnea (labels in Japanese)'),
+('健康な場合と、閉塞性睡眠時無呼吸症候群がある場合の気道の図', 'Diagram of the airway in a healthy person and in a person with obstructive sleep apnea'),
 ('この手引きは、睡眠ポリグラフ検査などの客観的な検査を受け、診断された方のためのものです。ひとりで決めるためのものではなく、ここで整理したことを持って、医療者と一緒に相談しながら治療法を選びます。',
  'This guide is for people who have been diagnosed after an objective test such as polysomnography (a sleep study). It is not for deciding on your own. You take what you organize here and choose a treatment together with your healthcare team.'),
 ('経験しやすい症状<wbr>（あてはまるものを<wbr>選んでください）', 'Common symptoms (select any that apply)'),
@@ -549,6 +549,8 @@ def build():
     s = s.replace('<meta charset=utf8>', '<meta charset=utf8><base href="../">', 1)
     # 言語切替
     s = s.replace('<a class="langlink" href="en/" hreflang="en" lang="en">English</a>', '<a class="langlink" href="./" hreflang="ja" lang="ja">日本語</a>', 1)
+    # 図は英語版の画像に差し替え
+    s = s.replace('airway.webp', 'airway_en.webp')
     # 英語は単語が長いので、表の見出しの折り返しを許す
     s = s.replace('</style>', '''  table.cert thead th,table.cert tbody th,table.wt th,table.wt td{white-space:normal!important;overflow-wrap:break-word}
   table.cert thead th:first-child{width:13em}

@@ -251,7 +251,7 @@
   .btn-primary{background:var(--accent-deep);}
   .hero{background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:12px;margin:0 0 16px;display:flex;justify-content:center;box-shadow:var(--shadow);}
   .hero img{max-height:190px;width:auto;max-width:100%;display:block;}
-  .hero img[src$="airway.webp"]{max-height:none;width:100%;max-width:760px;height:auto}
+  .hero img[src$="airway_en.webp"]{max-height:none;width:100%;max-width:760px;height:auto}
   .ill{background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
   .ill img{display:block;max-width:100%;max-height:100%;}
 
@@ -362,7 +362,7 @@
     html.pc .step>div>.eyebrow,html.pc .step>div>h2,html.pc .step>div>.lede,html.pc .step>div>.reassure,html.pc .step>div>.hero,html.pc .step>div>.group-label,html.pc .step>div>.wide,html.pc .step>div>.cover{grid-column:1/-1}
     html.pc .step>div>.lede{margin-top:-8px!important}
     html.pc .hero img{max-height:150px}
-    html.pc .hero img[src$="airway.webp"]{max-height:none}
+    html.pc .hero img[src$="airway_en.webp"]{max-height:none}
     html.pc .tx-card.sub{margin-left:0}
     html.pc .self-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
     html.pc .rank-list{display:flex;flex-direction:column;gap:12px}
@@ -836,7 +836,7 @@
     w.appendChild(el("div","eyebrow",'<span class="dot"></span>STEP 1 · Learn'));
     w.appendChild(el("h2",null,"About obstructive sleep apnea"));
     w.appendChild(el("p","lede","During sleep, the soft tissue at the back of the throat and the base of the tongue drop down and block the airway, so you cannot breathe."));
-    w.appendChild(hero("img/airway.webp","Diagram of the airway in a healthy person and in a person with obstructive sleep apnea (labels in Japanese)"));
+    w.appendChild(hero("img/airway_en.webp","Diagram of the airway in a healthy person and in a person with obstructive sleep apnea"));
     w.appendChild(reassureBox("This guide is for people who have been diagnosed after an objective test such as polysomnography (a sleep study). It is not for deciding on your own. You take what you organize here and choose a treatment together with your healthcare team."));
 
     const c=el("div","card");
