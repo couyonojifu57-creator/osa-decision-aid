@@ -22,6 +22,7 @@ T = [
 ('"この端末に保存"', '"Save on this device"'),
 ('"次へ"', '"Next"'),
 ('>戻る<', '>Back<'),
+('</span> 目次</button>', '</span> Menu</button>'),
 ('>次へ<', '>Next<'),
 ('["表紙","#7D623D"]', '["Home","#7D623D"]'),
 ('STEP 1　知る', 'STEP 1  Learn'),

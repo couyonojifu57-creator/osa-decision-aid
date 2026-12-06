@@ -569,6 +569,17 @@
   .nobr{display:inline-block}
   .res{flex-direction:column;text-align:center}
   .res img{width:110px;height:110px;flex:0 0 auto}
+  /* スマホ版：上の「目次」ボタンでステップ一覧を開く */
+  .menubtn{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:700;line-height:1.4;padding:4px 12px;border-radius:999px;cursor:pointer}
+  html.pc .menubtn{display:none}
+  html:not(.pc).menu-open .sidenav{display:flex;flex-direction:column;gap:4px;position:fixed;left:12px;right:12px;top:var(--menu-top,100px);z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:10px;max-width:420px;margin:0 auto}
+  html:not(.pc).menu-open .sidenav button{display:flex;align-items:center;gap:10px;text-align:left;border:none;background:none;font:inherit;font-size:16px;color:var(--ink);padding:12px;border-radius:10px;cursor:pointer;min-height:48px}
+  html:not(.pc).menu-open .sidenav button i{flex:0 0 12px;height:12px;border-radius:50%;background:var(--c)}
+  html:not(.pc).menu-open .sidenav button.on{background:var(--surface-2);font-weight:700}
+  .menu-scrim{display:none}
+  @media(max-width:400px){html:not(.pc) .topbar .brand .step-label{display:none}}
+  html:not(.pc).menu-open .menu-scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.25)}
+  @media print{.menubtn,.menu-scrim{display:none!important}}
 </style><script>(function(){var mq=matchMedia("(min-width:1000px)");function a(){var sp=false;try{sp=localStorage.getItem("osa-da-view")==="sp"}catch(e){}document.documentElement.classList.toggle("pc",mq.matches&&!sp);document.documentElement.classList.toggle("wide",mq.matches);}a();mq.addEventListener("change",a);window.__applyView=a;})();</script>
 </head><body>
 
@@ -577,7 +588,7 @@
   <div class="topbar">
     <div class="brand">
       <div class="name serif">治療法を一緒に<wbr>選ぶための手引き</div>
-      <div class="right"><a class="langlink" href="en/" hreflang="en" lang="en">English</a><button type="button" class="viewtoggle" id="viewToggle"></button><div class="step-label" id="stepLabel">ステップ 1 / 5</div></div>
+      <div class="right"><a class="langlink" href="en/" hreflang="en" lang="en">English</a><button type="button" class="viewtoggle" id="viewToggle"></button><button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="sideNav"><span aria-hidden="true">☰</span> 目次</button><div class="step-label" id="stepLabel">ステップ 1 / 5</div></div>
     </div>
     <div class="progress-track" id="progressTrack"></div>
   </div>
@@ -816,6 +827,7 @@
       b.addEventListener("click",()=>{ state.step=i; persist(); render(); window.scrollTo({top:0}); }); sn.appendChild(b);
     });
     if(state.step!==2) from3=false; backPill.hidden=!(from3&&state.step===2);
+    setMenu(false);
     main.innerHTML="";
     const s=el("div","step"); s.appendChild(STEP_RENDERERS[state.step]()); main.appendChild(s);
   }
@@ -1013,6 +1025,14 @@
       if(t){ const y=t.getBoundingClientRect().top+window.scrollY-(pc?90:80); window.scrollTo({top:Math.max(0,y)}); } else window.scrollTo({top:0});
     });
   }
+  const menuBtn=document.getElementById("menuBtn"), scrim=document.createElement("div"); scrim.className="menu-scrim"; document.body.appendChild(scrim);
+  function setMenu(open){
+    const tb=document.querySelector(".topbar"); if(tb) document.documentElement.style.setProperty("--menu-top",(tb.getBoundingClientRect().bottom+6)+"px");
+    document.documentElement.classList.toggle("menu-open",open); menuBtn.setAttribute("aria-expanded",open?"true":"false");
+  }
+  menuBtn.addEventListener("click",()=>setMenu(!document.documentElement.classList.contains("menu-open")));
+  scrim.addEventListener("click",()=>setMenu(false));
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") setMenu(false); });
   const backPill=document.createElement("button"); backPill.type="button"; backPill.className="back3 no-print"; backPill.textContent="← STEP 3 の比較表にもどる"; backPill.hidden=true;
   backPill.addEventListener("click",()=>{ from3=false; state.step=3; persist(); render(); window.scrollTo({top:0}); });
   document.body.appendChild(backPill);
