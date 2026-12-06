@@ -557,7 +557,10 @@
   html.pc .cert-notes{font-size:17px}
   .langlink{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-size:13.5px;padding:6px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
   .langlink:hover{color:var(--ink)}
-  .topbar .brand .right{display:flex;align-items:center;gap:10px}
+  .topbar .brand .right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .topbar .brand{align-items:center}
+  .topbar .brand .name{word-break:keep-all;min-width:0}
+  .langlink{flex:0 0 auto;line-height:1.4;padding:4px 12px}
   table.cert thead th,table.cert tbody th,table.wt th,table.wt td{white-space:normal!important;overflow-wrap:break-word}
   table.cert thead th:first-child{width:13em}
   html.pc table.cert thead th:first-child{width:15em}
@@ -798,7 +801,7 @@
   }
 
   function render(){
-    stepLabel.textContent = state.step===0 ? "Cover" : `Step ${state.step} / ${TOTAL_STEPS}`;
+    stepLabel.textContent = state.step===0 ? "Home" : `Step ${state.step} / ${TOTAL_STEPS}`;
     progressTrack.style.visibility = state.step===0 ? "hidden" : "visible";
     [...progressTrack.children].forEach((seg,i)=>{ seg.classList.remove("done","current"); if(i<state.step-1) seg.classList.add("done"); else if(i===state.step-1) seg.classList.add("current"); });
     btnBack.disabled = state.step===0;
@@ -806,7 +809,7 @@
     btnNext.textContent = state.step===0 ? "Start" : state.step===TOTAL_STEPS ? "Save on this device" : "Next";
     main.dataset.step=state.step;
     const sn=document.getElementById("sideNav"); sn.innerHTML="";
-    [["Cover","#7D623D"],["STEP 1  Learn","#C9A06A"],["STEP 2  Options","#5FB3A6"],["STEP 3  Compare","#E0B83A"],["STEP 4  Your priorities","#DB8AA0"],["STEP 5  Prepare to talk","#7C9CC6"]].forEach(([t,c],i)=>{
+    [["Home","#7D623D"],["STEP 1  Learn","#C9A06A"],["STEP 2  Options","#5FB3A6"],["STEP 3  Compare","#E0B83A"],["STEP 4  Your priorities","#DB8AA0"],["STEP 5  Prepare to talk","#7C9CC6"]].forEach(([t,c],i)=>{
       const b=el("button",i===state.step?"on":"",`<i></i><span>${t}</span>`); b.type="button"; b.style.setProperty("--c",c);
       b.addEventListener("click",()=>{ state.step=i; persist(); render(); window.scrollTo({top:0}); }); sn.appendChild(b);
     });
