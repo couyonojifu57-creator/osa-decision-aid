@@ -931,7 +931,7 @@
     w.appendChild(el("h2",null,"治療に関する自分の考えを整理する"));
     w.appendChild(el("p","lede","現在の困り事や関心に合わせて、★（1つ）〜★★★★★★（6つ）で重みづけしてみましょう。全く重要でない／問題でない場合は★をつけなくてかまいません。"));
     w.appendChild(hero("img/talk.webp","医療者と患者・家族が話し合う様子"));
-    w.appendChild(reassureBox("正解はありません。★をつけると、STEP 5で「あなたが優先していること」と、それに照らした治療法の並びが表示されます。医療者と一緒に考えるための材料です。"));
+    w.appendChild(reassureBox("正解はありません。★をつけると、STEP 5で「あなたが優先していること」と、それに照らした治療法の並びが表示されます。<br>医療者と一緒に考えるための材料です。"));
     w.appendChild(ratingCard("重要でない","重要である","（１）何を優先して治療したいか：今のあなたにとって、どのくらい重要ですか？",IMPORTANCE_ITEMS,state.importance,"imp","importanceOther"));
     w.appendChild(ratingCard("問題でない","問題である","（２）何を避けたいか：今のあなたにとって、どのくらい問題ですか？",CONCERN_ITEMS,state.concern,"con","concernOther"));
     return frag(w);
