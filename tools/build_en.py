@@ -330,7 +330,7 @@ T = [
 ('健康な場合と、閉塞性睡眠時無呼吸症候群がある場合の気道の図', 'Diagram of the airway in a healthy person and in a person with obstructive sleep apnea'),
 ('この手引きは、睡眠ポリグラフ検査などの客観的な検査を受け、診断された方のためのものです。ひとりで決めるためのものではなく、ここで整理したことを持って、医療者と一緒に相談しながら治療法を選びます。',
  'This guide is for people who have been diagnosed after an objective test such as polysomnography (a sleep study). It is not for deciding on your own. You take what you organize here and choose a treatment together with your healthcare team.'),
-('経験しやすい症状<wbr>（あてはまるものを<wbr>選んでください）', 'Common symptoms (select any that apply)'),
+('経験しやすい症状<wbr><span class=\\"nobr\\">（あてはまるものを選んでください）</span>', 'Common symptoms (select any that apply)'),
 ('眠っているとき', 'While asleep'),
 ('起きているとき', 'While awake'),
 ('症状の軽い／重いがあるのでしょうか？', 'How is severity graded?'),
@@ -565,7 +565,7 @@ def build():
     out = []
     for line in s.split('\n'):
         st = line.strip()
-        if st.startswith('/*') or 'nodeValue' in line or 'split(/(?<=' in line:
+        if st.startswith('/*') or 'nodeValue' in line or 'split(/(?<=' in line or 'i18n-skip' in line:
             out.append(line); continue
         for a, b in PUNCT:
             line = line.replace(a, b)
@@ -578,7 +578,7 @@ def build():
     left = []
     for i, line in enumerate(s.split('\n'), 1):
         st = line.strip()
-        if st.startswith('/*') or 'nodeValue' in line or 'split(/(?<=' in line: continue
+        if st.startswith('/*') or 'nodeValue' in line or 'split(/(?<=' in line or 'i18n-skip' in line: continue
         t = re.sub(r'/\*.*?\*/', '', line).replace('>日本語<', '')
         if re.search(r'[぀-ヿ一-鿿]', t):
             left.append((i, re.findall(r'[^"`’<>{}]*[぀-ヿ一-鿿][^"`’<>{}]*', t)))
