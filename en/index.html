@@ -1314,8 +1314,8 @@
     return frag(w);
   }
   const STEP_RENDERERS={0:renderCover,1:renderStep1,2:renderStep2,3:renderStep3,4:renderStep4,5:renderStep5};
-  btnBack.addEventListener("click",()=>{ if(state.step>0){ state.step--; render(); window.scrollTo({top:0,behavior:"smooth"}); } });
-  btnNext.addEventListener("click",()=>{ if(state.step<TOTAL_STEPS){ state.step++; render(); window.scrollTo({top:0,behavior:"smooth"}); } else doSave(); });
+  btnBack.addEventListener("click",()=>{ if(state.step>0){ state.step--; render(); window.scrollTo({top:0,behavior:document.documentElement.classList.contains("pc")?"smooth":"instant"}); } });
+  btnNext.addEventListener("click",()=>{ if(state.step<TOTAL_STEPS){ state.step++; render(); window.scrollTo({top:0,behavior:document.documentElement.classList.contains("pc")?"smooth":"instant"}); } else doSave(); });
   btnNext.addEventListener("click",()=>persist());
 
   /* ---------- この端末だけに保存（localStorage） ---------- */
